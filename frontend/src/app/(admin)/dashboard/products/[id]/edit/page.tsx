@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
 import { Text } from "@/components/atoms/Text";
@@ -10,11 +10,11 @@ import { Product } from "@/types/database";
 import { ApiRequestError } from "@/services/apiClient";
 
 interface Props {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }
 
 export default function EditProductPage({ params }: Props) {
-  const { id } = use(params);
+  const { id } = params;
   const router = useRouter();
 
   const [product, setProduct] = useState<Product | null>(null);

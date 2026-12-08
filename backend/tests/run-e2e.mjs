@@ -7,13 +7,18 @@ import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import os from "node:os";
+import { mkdtemp, rm } from "node:fs/promises";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 4000;
-const PG_PORT = 5432;
+const PORT = Number(process.env.E2E_API_PORT || 4400);
+const PG_PORT = Number(process.env.E2E_PG_PORT || 55432);
 const DB_USER = "nurqulbi";
 const DB_PASS = "nurqulbi_secret";
 const DB_NAME = "nurqulbi";
+const TEMP_ROOT = await mkdtemp(path.join(os.tmpdir(), "nurqulbi-e2e-"));
+const ADMIN_USERNAME = "e2e-admin";
+const ADMIN_PASSWORD = "e2e-only-password-change-me";
 const DATABASE_URL = `postgresql://${DB_USER}:${DB_PASS}@localhost:${PG_PORT}/${DB_NAME}`;
 const ENV = {
   ...process.env,
@@ -22,25 +27,29 @@ const ENV = {
   DATABASE_URL,
   JWT_SECRET: "e2e-test-secret-key-at-least-16-chars",
   JWT_EXPIRES_IN: "1d",
-  UPLOAD_DIR: "./uploads",
+  UPLOAD_DIR: path.join(TEMP_ROOT, "uploads"),
   CORS_ORIGIN: "http://localhost:3000",
+  SEED_ADMIN_USERNAME: ADMIN_USERNAME,
+  SEED_ADMIN_PASSWORD: ADMIN_PASSWORD,
+  API_ADMIN_USERNAME: ADMIN_USERNAME,
+  API_ADMIN_PASSWORD: ADMIN_PASSWORD,
 };
 
 let serverProc = null;
 const pg = new EmbeddedPostgres({
-  databaseDir: path.join(ROOT, ".pgdata-e2e"),
+  databaseDir: path.join(TEMP_ROOT, "postgres"),
   user: DB_USER,
   password: DB_PASS,
   port: PG_PORT,
   persistent: false,
 });
 
-function run(scriptArgs, label) {
+function run(scriptArgs, label, env = ENV) {
   const [script, ...args] = scriptArgs;
   console.log(`\n>> ${label}: node ${scriptArgs.join(" ")}`);
   const r = spawnSync(process.execPath, [script, ...args], {
     cwd: ROOT,
-    env: ENV,
+    env,
     stdio: "inherit",
     shell: false,
   });
@@ -73,6 +82,7 @@ async function cleanup() {
   } catch {
     /* already stopped */
   }
+  await rm(TEMP_ROOT, { recursive: true, force: true });
 }
 
 process.on("SIGINT", async () => {
@@ -88,14 +98,22 @@ try {
   await pg.createDatabase(DB_NAME);
   console.log(`>> postgres ready on :${PG_PORT}`);
 
-  console.log("\n═══ STEP 2/6: prisma db push ═══");
+  console.log("\n═══ STEP 2/6: apply database migrations ═══");
   run(
-    [path.join(ROOT, "node_modules", "prisma", "build", "index.js"), "db", "push", "--skip-generate"],
-    "db push"
+    [path.join(ROOT, "node_modules", "prisma", "build", "index.js"), "migrate", "deploy"],
+    "migrate deploy"
   );
 
   console.log("\n═══ STEP 3/6: seed database ═══");
   run([path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs"), "prisma/seed.ts"], "seed");
+  const withoutSeedCredentials = { ...ENV };
+  delete withoutSeedCredentials.SEED_ADMIN_USERNAME;
+  delete withoutSeedCredentials.SEED_ADMIN_PASSWORD;
+  run(
+    [path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs"), "prisma/seed.ts"],
+    "seed existing database without credentials",
+    withoutSeedCredentials
+  );
 
   console.log("\n═══ STEP 4/6: start API server ═══");
   serverProc = spawn(

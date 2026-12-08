@@ -120,14 +120,14 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
 
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField
-          label="Min. Order (porsi)"
+          label="Min. Order (porsi/box/paket)"
           name="minOrder"
           type="number"
           min={0}
           value={minOrder}
           onChange={(e) => setMinOrder(e.target.value)}
           placeholder="20"
-          hint="Minimum order shown on the package card"
+          hint="Unit follows the product category and appears on the public catalog"
         />
         <FormField
           label="Kalori (kkal)"

@@ -3,47 +3,69 @@ import { Container } from "@/components/fragments/Container";
 import { Text } from "@/components/atoms/Text";
 import { generateSeo } from "@/lib/seo";
 import { SITE } from "@/lib/constants";
+import { getPublicContent } from "@/features/content/server";
+import { getExternalUrl } from "@/lib/utils";
 
 export const metadata = generateSeo({
-  title: "About",
-  description: `Learn about ${SITE.fullName} — established since 1994 in Banyumanik, Semarang.`,
+  title: "Tentang Kami",
+  description: `Kenali profil dan produk ${SITE.fullName}.`,
   path: "/about",
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { content, error } = await getPublicContent();
+  const mapsUrl = getExternalUrl(content?.mapsUrl);
+
   return (
     <>
       <PageBanner
-        title="About us"
-        description="A culinary business established in 1994, serving families and events across Semarang."
+        title={`Tentang ${content?.businessName ?? SITE.name}`}
+        description={content?.tagline ?? "Kenali profil dan pilihan produk Nur'Qulbi."}
       />
 
       <Container size="narrow" className="py-14">
-        <Text variant="h3">Our story</Text>
+        {error && (
+          <p role="alert" className="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </p>
+        )}
+
+        <Text variant="h3">Profil usaha</Text>
+        <Text className="mt-4 whitespace-pre-line">
+          {content?.aboutText ?? "Informasi profil usaha belum ditambahkan oleh admin."}
+        </Text>
+
+        <Text variant="h3" className="mt-10">
+          Produk
+        </Text>
         <Text className="mt-4">
-          Nur&apos;Qulbi Catering, Snack &amp; Kue Kering has been operating since 1994 from
-          Jl. Ulin II No. 20, Banyumanik, Semarang. What began as a home-based kitchen has
-          grown into a trusted partner for weddings, corporate events, family gatherings,
-          and daily snack orders.
+          Katalog mencakup pilihan catering, nasi kotak, snack, dan kue kering. Ketersediaan
+          serta detail produk dapat dilihat pada halaman katalog.
         </Text>
 
-        <Text variant="h3" className="mt-10">
-          What we offer
-        </Text>
-        <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-600">
-          <li>Catering for events of various sizes</li>
-          <li>Snacks and dry cakes for daily needs and gifting</li>
-          <li>Boxed meals for meetings and seminars</li>
-          <li>Buffet and event packages with customizable menus</li>
-        </ul>
-
-        <Text variant="h3" className="mt-10">
-          Visit us
-        </Text>
-        <Text className="mt-4">{SITE.address}</Text>
-        <Text variant="small" className="mt-1">
-          Open Monday–Saturday, 08:00–17:00
-        </Text>
+        {(content?.address || content?.operatingHours || mapsUrl) && (
+          <>
+            <Text variant="h3" className="mt-10">
+              Kunjungi kami
+            </Text>
+            {content?.address && <Text className="mt-4">{content.address}</Text>}
+            {content?.operatingHours && (
+              <Text variant="small" className="mt-1">
+                Jam operasional: {content.operatingHours}
+              </Text>
+            )}
+            {mapsUrl && (
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block font-label text-label-sm text-brand-600 underline"
+              >
+                Buka lokasi di Google Maps
+              </a>
+            )}
+          </>
+        )}
       </Container>
     </>
   );

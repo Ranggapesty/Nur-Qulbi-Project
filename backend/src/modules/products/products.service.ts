@@ -29,7 +29,10 @@ async function resolveSlug(name: string, excludeId?: string): Promise<string> {
 
 export async function listPublished(query: unknown) {
   const parsed = productListQuerySchema.safeParse(query ?? {});
-  const { category, search } = parsed.success ? parsed.data : {};
+  if (!parsed.success) {
+    throw ApiError.badRequest("Invalid product query", parsed.error.flatten());
+  }
+  const { category, search } = parsed.data;
 
   const where: Prisma.ProductWhereInput = { isPublished: true };
   if (category) where.category = category;

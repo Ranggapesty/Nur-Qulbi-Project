@@ -5,7 +5,7 @@ import { TOKEN_STORAGE_KEY } from "@/lib/constants";
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
 export const apiClient: AxiosInstance = axios.create({
-  baseURL: `${API_URL}/api`,
+  baseURL: `${typeof window === "undefined" ? process.env.API_INTERNAL_URL ?? API_URL : API_URL}/api`,
   timeout: 15000,
   headers: { "Content-Type": "application/json" },
 });

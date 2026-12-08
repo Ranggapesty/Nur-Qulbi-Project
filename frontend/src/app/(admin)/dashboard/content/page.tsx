@@ -169,7 +169,7 @@ export default function DashboardContentPage() {
               name="whatsappNumber"
               value={form.whatsappNumber ?? ""}
               onChange={(e) => update("whatsappNumber", e.target.value)}
-              placeholder="6281234567890"
+              placeholder="Contoh: 628xxxxxxxxxx"
               hint="Country code format without +"
             />
             <FormField

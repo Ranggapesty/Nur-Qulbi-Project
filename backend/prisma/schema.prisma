@@ -8,55 +8,61 @@ datasource db {
 }
 
 model Admin {
-  id           String    @id @default(cuid())
-  username     String    @unique
-  passwordHash String
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id           String   @id @default(cuid())
+  username     String   @unique(map: "admins_username_key")
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admins")
 }
 
 model Product {
   id          String   @id @default(cuid())
   name        String
-  slug        String   @unique
+  slug        String   @unique(map: "products_slug_key")
   category    String?
   price       Decimal? @db.Decimal(12, 2)
   description String?
-  imageUrl    String?
-  minOrder    Int?
+  imageUrl    String?  @map("image_url")
+  minOrder    Int?     @map("min_order")
   calories    Int?
-  sortOrder   Int      @default(0)
-  isPublished Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  sortOrder   Int      @default(0) @map("sort_order")
+  isPublished Boolean  @default(true) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
 
-  @@index([isPublished, sortOrder])
+  @@index([isPublished, sortOrder], map: "products_is_published_sort_order_idx")
+  @@map("products")
 }
 
 model Gallery {
   id        String   @id @default(cuid())
-  imageUrl  String
+  imageUrl  String   @map("image_url")
   caption   String?
-  sortOrder Int      @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@index([sortOrder])
+  @@index([sortOrder], map: "gallery_images_sort_order_idx")
+  @@map("gallery_images")
 }
 
-model Content {
-  id               String   @id @default(cuid())
-  businessName     String   @default("Nur'Qulbi Catering, Snack & Kue Kering")
-  tagline          String?
-  aboutText        String?
-  address          String?
-  operatingHours   String?
-  whatsappNumber   String?
-  mapsUrl          String?
-  instagramUrl     String?
-  tiktokUrl        String?
-  linktreeUrl      String?
-  websiteUrl       String?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+model BusinessProfile {
+  id             String   @id @default(cuid())
+  businessName   String   @default("Nur'Qulbi Catering, Snack & Kue Kering") @map("business_name")
+  tagline        String?
+  aboutText      String?  @map("about_text")
+  address        String?
+  operatingHours String?  @map("operating_hours")
+  whatsappNumber String?  @map("whatsapp_number")
+  mapsUrl        String?  @map("maps_url")
+  instagramUrl   String?  @map("instagram_url")
+  tiktokUrl      String?  @map("tiktok_url")
+  linktreeUrl    String?  @map("linktree_url")
+  websiteUrl     String?  @map("website_url")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("business_profile")
 }

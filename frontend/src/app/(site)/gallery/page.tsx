@@ -36,14 +36,14 @@ export default function GalleryPage() {
   return (
     <>
       <PageBanner
-        title="Gallery"
-        description="Photos of our dishes, events, and behind-the-scenes moments."
+        title="Galeri"
+        description="Dokumentasi produk dan kegiatan Nur'Qulbi."
       />
 
       <Container className="py-12">
         {loading && (
           <div className="flex justify-center py-20">
-            <Spinner size="lg" label="Loading gallery" />
+            <Spinner size="lg" label="Memuat galeri" />
           </div>
         )}
 

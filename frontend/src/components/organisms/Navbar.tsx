@@ -29,19 +29,19 @@ export function Navbar() {
               href="/#paket"
               className="font-label text-label-sm uppercase text-ink hover:text-brand-600 transition-colors duration-state-change"
             >
-              PRASMANAN
-            </Link>
-            <Link
-              href="/#paket"
-              className="font-label text-label-sm uppercase text-ink hover:text-brand-600 transition-colors duration-state-change"
-            >
-              NASI BOX
-            </Link>
-            <Link
-              href="/products"
-              className="font-label text-label-sm uppercase text-ink hover:text-brand-600 transition-colors duration-state-change"
-            >
               MENU
+            </Link>
+            <Link
+              href="/#informasi"
+              className="font-label text-label-sm uppercase text-ink hover:text-brand-600 transition-colors duration-state-change"
+            >
+              TENTANG
+            </Link>
+            <Link
+              href="/#lokasi"
+              className="font-label text-label-sm uppercase text-ink hover:text-brand-600 transition-colors duration-state-change"
+            >
+              LOKASI
             </Link>
           </nav>
         </div>
@@ -121,21 +121,21 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="font-label text-label-sm uppercase text-ink"
               >
-                PRASMANAN
-              </Link>
-              <Link
-                href="/#paket"
-                onClick={() => setOpen(false)}
-                className="font-label text-label-sm uppercase text-ink"
-              >
-                NASI BOX
-              </Link>
-              <Link
-                href="/products"
-                onClick={() => setOpen(false)}
-                className="font-label text-label-sm uppercase text-ink"
-              >
                 MENU
+              </Link>
+              <Link
+                href="/#informasi"
+                onClick={() => setOpen(false)}
+                className="font-label text-label-sm uppercase text-ink"
+              >
+                TENTANG
+              </Link>
+              <Link
+                href="/#lokasi"
+                onClick={() => setOpen(false)}
+                className="font-label text-label-sm uppercase text-ink"
+              >
+                LOKASI
               </Link>
             </nav>
           </div>

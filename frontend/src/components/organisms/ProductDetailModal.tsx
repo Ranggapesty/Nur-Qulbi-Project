@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { Icon } from "@/components/atoms/Icon";
-import { formatRupiah } from "@/lib/utils";
+import { formatRupiah, getMediaUrl } from "@/lib/utils";
 import { useDetailModal } from "@/features/showcase/detailModal";
 
 function toDishList(description: string | null): string[] {
@@ -29,6 +29,7 @@ export function ProductDetailModal() {
   if (!product) return null;
 
   const dishes = toDishList(product.description);
+  const imageUrl = getMediaUrl(product.imageUrl);
 
   return (
     <div
@@ -45,10 +46,10 @@ export function ProductDetailModal() {
         <div className="flex items-start justify-between gap-gutter-sm md:gap-gutter-md">
           <div className="flex items-center gap-gutter-sm md:gap-gutter-md">
             <div className="dish-3d w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 overflow-hidden rounded-full ring-2 ring-brand-600 bg-white shrink-0">
-              {product.imageUrl ? (
+              {imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={product.imageUrl}
+                  src={imageUrl}
                   alt={product.name}
                   className="h-full w-full object-cover"
                 />
@@ -86,7 +87,7 @@ export function ProductDetailModal() {
 
         <div className="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
           <span className="font-headline text-title-md md:text-headline-md tabular-nums text-brand-600">
-            Mulai {product.price != null ? formatRupiah(product.price) : "Hubungi kami"} / porsi
+            Harga: {formatRupiah(product.price)}
           </span>
           <button
             type="button"

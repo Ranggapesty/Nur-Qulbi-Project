@@ -3,7 +3,7 @@ import { PRODUCT_CATEGORIES } from "../../config/constants";
 
 export const productInputSchema = z.object({
   name: z.string().min(1).max(200),
-  category: z.string().max(100).optional().nullable(),
+  category: z.enum(PRODUCT_CATEGORIES).optional().nullable(),
   price: z.coerce.number().nonnegative().optional().nullable(),
   description: z.string().max(5000).optional().nullable(),
   minOrder: z.coerce.number().int().nonnegative().optional().nullable(),
@@ -18,7 +18,7 @@ export const productInputSchema = z.object({
 export type ProductInput = z.infer<typeof productInputSchema>;
 
 export const productListQuerySchema = z.object({
-  category: z.string().max(100).optional(),
+  category: z.enum(PRODUCT_CATEGORIES).optional(),
   search: z.string().max(200).optional(),
 });
 
