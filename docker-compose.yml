@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nurqulbi-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nurqulbi
+      POSTGRES_PASSWORD: nurqulbi_secret
+      POSTGRES_DB: nurqulbi
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nurqulbi -d nurqulbi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nurqulbi-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://nurqulbi:nurqulbi_secret@postgres:5432/nurqulbi
+      JWT_SECRET: change-me-in-production-please-32chars
+      JWT_EXPIRES_IN: 1d
+      UPLOAD_DIR: /app/uploads
+      CORS_ORIGIN: http://localhost:3000
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+
+volumes:
+  pgdata:

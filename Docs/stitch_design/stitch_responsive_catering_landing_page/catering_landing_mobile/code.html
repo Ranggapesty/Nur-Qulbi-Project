@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RasaHijau Catering — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-backdrop': '#E6F4EE',
+        'warm-stone': '#F2F0EC',
+        'gold-star': '#C99A2E',
+        'emerald-pattern': '#005E3E',
+        'light-primary': '#00704A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005537',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#456553',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F4EE',
+        'light-on-secondary-container': '#183828',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F0EC',
+        'light-surface-container': '#E6F4EE',
+        'light-surface-container-high': '#E5E9E4',
+        'light-on-surface': '#181D19',
+        'light-on-surface-variant': '#49544C',
+        'light-outline': '#6F7A72',
+        'light-outline-variant': '#D4DCD6',
+        'dark-primary': '#7FD8AA',
+        'dark-on-primary': '#003823',
+        'dark-primary-container': '#00704A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#ABCFB9',
+        'dark-on-secondary': '#163627',
+        'dark-secondary-container': '#2D4D3C',
+        'dark-on-secondary-container': '#E6F4EE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-surface': '#101411',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B28',
+        'dark-on-surface': '#DFE4DE',
+        'dark-on-surface-variant': '#BEC9C0',
+        'dark-outline': '#88938B',
+        'dark-outline-variant': '#3F4942',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .card-3d-emerald {
+      background-image: linear-gradient(155deg, rgba(0, 75, 48, 0.0) 0%, rgba(0, 45, 28, 0.28) 100%);
+      box-shadow: 0 28px 54px -14px rgba(0, 112, 74, 0.42), 0 12px 24px -8px rgba(0, 56, 35, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+    .card-3d-stone {
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 60%);
+      box-shadow: 0 18px 34px -12px rgba(24, 29, 25, 0.12), 0 6px 12px -4px rgba(24, 29, 25, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dish-3d {
+      box-shadow: 0 22px 34px -10px rgba(0, 35, 22, 0.35), 0 8px 16px -6px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] flex flex-col justify-between overflow-x-hidden bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Soft Mint Backdrop Circle (Hero Accent) -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/3 w-[340px] h-[340px] rounded-full bg-mint-backdrop z-0"></div>
+
+    <!-- Top Navigation -->
+    <header class="relative z-20 w-full px-gutter-md pt-gutter-md pb-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+
+        <a href="#top" class="flex items-center gap-gutter-xs shrink-0 rounded-full" aria-label="RasaHijau Catering Beranda">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#00704A"></circle>
+            <circle cx="24" cy="24" r="20" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            <path d="M24 11C19.5 16 17 20.5 17 25.5C17 29.6 20.1 33 24 33C27.9 33 31 29.6 31 25.5C31 20.5 28.5 16 24 11Z" fill="#FFFFFF"></path>
+            <path d="M24 16V31M24 22L28 19M24 26L20 23" stroke="#00704A" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#paket" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-sm py-gutter-xs bg-light-surface-container text-light-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">KATALOG</span>
+          </a>
+
+          <button type="button" id="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Collapsible Mobile Menu Drawer -->
+      <div id="mobile-drawer" hidden class="mt-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md">
+          <form role="search" onsubmit="event.preventDefault();" class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+            <input type="search" aria-label="Cari menu catering" placeholder="CARI MENU" oninput="searchPackage(this.value)" class="w-full bg-transparent border-0 p-0 font-label text-label-sm uppercase text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Cari" class="text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            </button>
+          </form>
+          <nav aria-label="Navigasi seluler" class="flex items-center justify-between gap-gutter-md">
+            <a href="#paket" class="font-label text-label-sm uppercase text-light-on-surface"><span data-design-text-token="label-sm">PRASMANAN</span></a>
+            <a href="#paket" class="font-label text-label-sm uppercase text-light-on-surface"><span data-design-text-token="label-sm">NASI BOX</span></a>
+            <a href="#paket" class="font-label text-label-sm uppercase text-light-on-surface"><span data-design-text-token="label-sm">MENU</span></a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 w-full px-gutter-md pb-section">
+
+      <!-- Hero Section -->
+      <section class="flex flex-col gap-gutter-md pt-gutter-sm pb-20">
+        <h1 class="font-display text-display-lg-mobile text-light-primary text-balance">
+          <span data-design-text-token="display-lg-mobile">Hidangan terbaik untuk acaramu</span>
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          <span data-design-text-token="body-md">Sajian prasmanan, nasi box, dan tumpeng khas Nusantara yang diracik segar untuk berbagai momen spesial Anda.</span>
+        </p>
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <a href="#paket" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm uppercase shadow-md">
+            <span data-design-text-token="label-sm">JELAJAHI MENU</span>
+          </a>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-gold-star text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">MENU FAVORIT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Vertical Showcase -->
+      <section id="paket" aria-label="Pilihan Paket Catering" class="pt-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs mb-16" role="tablist" aria-label="Kategori paket">
+          <button type="button" onclick="filterCategory(&#39;semua&#39;, this)" class="cat-pill rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm uppercase">
+            <span data-design-text-token="label-sm">Semua</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;prasmanan&#39;, this)" class="cat-pill rounded-full bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm uppercase">
+            <span data-design-text-token="label-sm">Prasmanan</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;nasibox&#39;, this)" class="cat-pill rounded-full bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm uppercase">
+            <span data-design-text-token="label-sm">Nasi Box</span>
+          </button>
+        </div>
+
+        <div class="scene-3d grid grid-cols-1 gap-y-24">
+
+          <!-- Featured Active Emerald 3D Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-3d-emerald relative rounded-xl bg-light-primary text-light-on-primary p-gutter-lg pt-16 flex flex-col gap-gutter-md overflow-visible">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-xl overflow-hidden opacity-15">
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="emerald-stars-mobile" width="44" height="44" patternUnits="userSpaceOnUse">
+                    <path d="M22 4L25 17L38 22L25 27L22 40L19 27L6 22L19 17Z" fill="#FFFFFF"></path>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#emerald-stars-mobile)"></rect>
+              </svg>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between -mt-32 mb-gutter-xs">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="cyclePackage(-1)" aria-label="Paket sebelumnya" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-primary hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <img id="featured-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDY0-gAEqM4r0Bol3hZ1OI6Ui7ss0YHTp-swcSyEy1EYLmYB8RaiqqImYacg7Z2zzhfKCvuhspo9dSXEk4CSF9qBCpHnIIfN2U8535KjrwR_XdIEFyvatgkpcMYyuucdfwHlNUQ0MFKNihI1pCv5GHrIqvL8yRQcyEis8BYgiekier5BtMDhRk_bXwTe0XQH0xUJQD9rWwCRWS201s1OmSQwXpwao10MUOvu0BoVx9gadkD7sp-jGGV3bJLYYpNJ_he" alt="Paket Prasmanan Nusantara" class="dish-3d w-36 h-36 object-cover rounded-full ring-4 ring-light-surface bg-light-surface">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="cyclePackage(1)" aria-label="Paket berikutnya" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-primary hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <header class="relative z-10">
+              <h2 id="featured-title" class="font-headline text-headline-lg text-light-on-primary text-balance">
+                <span data-design-text-token="headline-lg">Paket Prasmanan Nusantara</span>
+              </h2>
+            </header>
+
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex items-center justify-between border-b border-light-outline-variant/30 py-gutter-sm text-light-on-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">Porsi</span>
+                <select id="select-porsi" aria-label="Pilih jumlah porsi" class="bg-transparent border-0 text-right font-body text-body-sm text-light-on-primary focus:ring-0 pr-6 cursor-pointer">
+                  <option value="25" class="text-light-on-surface">25 Orang</option>
+                  <option value="50" class="text-light-on-surface">50 Orang</option>
+                  <option value="100" class="text-light-on-surface">100 Orang</option>
+                </select>
+              </label>
+
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex items-center justify-between border-b border-light-outline-variant/30 py-gutter-sm text-light-on-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">Nasi</span>
+                <select id="select-nasi" aria-label="Pilih jenis nasi" class="bg-transparent border-0 text-right font-body text-body-sm text-light-on-primary focus:ring-0 pr-6 cursor-pointer">
+                  <option value="Nasi Putih" class="text-light-on-surface">Nasi Putih</option>
+                  <option value="Nasi Kuning" class="text-light-on-surface">Nasi Kuning</option>
+                  <option value="Nasi Uduk" class="text-light-on-surface">Nasi Uduk</option>
+                </select>
+              </label>
+
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex items-center justify-between py-gutter-sm text-light-on-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">Lauk</span>
+                <select id="select-lauk" aria-label="Pilih lauk utama" class="bg-transparent border-0 text-right font-body text-body-sm text-light-on-primary focus:ring-0 pr-6 cursor-pointer">
+                  <option value="Rendang &amp; Sate" class="text-light-on-surface">Rendang &amp; Sate</option>
+                  <option value="Ayam Bakar" class="text-light-on-surface">Ayam Bakar</option>
+                  <option value="Empal Gentong" class="text-light-on-surface">Empal Gentong</option>
+                </select>
+              </label>
+            </div>
+
+            <footer class="relative z-10 pt-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openDetailModal()" class="w-full inline-flex items-center justify-center rounded-full bg-light-surface text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-sm uppercase shadow-sm hover:bg-light-surface-container">
+                <span id="add-btn-label" data-design-text-token="label-sm">LIHAT DETAIL MENU</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Secondary Card: Nasi Box Rendang -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" onclick="selectPackage(0)" class="card-3d-stone cursor-pointer rounded-xl bg-light-surface-container-low text-light-on-surface p-gutter-lg pt-16 flex flex-col gap-gutter-md">
+            <div class="flex justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvXDY6_AmV2rc3CPZ6dsiODyfYwX5RhdbeKnRALRf7y6TGaSEzj-qzudofPFje7F5yoghBNA3E48KZclYkVpzSOG1kmAALxYRf097QlJL2GSBTeo8I7RPhyBTcEReOtruKftfNXoGIrZwjhQuma57Eyq1V6Q4-IVGKT0BqDgxwJWMVnKKpkt5o2difrsVrQFIGkruqeH3zVGEq4jPhtypOhOw04wWBRhgsDxJ-W1hlfpv97Rkjcq2iKlkBVNlJGg" alt="Nasi Box Rendang" class="dish-3d w-36 h-36 object-cover rounded-full -mt-32 ring-4 ring-light-surface bg-light-surface">
+            </div>
+            <header class="text-center">
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance"><span data-design-text-token="headline-md">Nasi Box Rendang</span></h2>
+            </header>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant/40">
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Min. Order</span><span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">20 Box</span></div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Kalori</span><span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">680 kkal</span></div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Harga</span><span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">Rp 48.000</span></div>
+            </div>
+          </article>
+
+          <!-- Secondary Card: Tumpeng Mini Kuning -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" onclick="selectPackage(2)" class="card-3d-stone cursor-pointer rounded-xl bg-light-surface-container-low text-light-on-surface p-gutter-lg pt-16 flex flex-col gap-gutter-md">
+            <div class="flex justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBU0rpYYPOrMh2St650bkD59IBlFvIIPHrD2_trxY_ZTLndmipSkujnRQLTbhDu67kGoRqITmza3sRPepmbJ_s0Wz5szLixPHd-qWtaayIA1t2LhNPI2kCK2rBzLgGwXrfMt25Eg0PpjeQ0MYPWqMks7a9SqJBvljrrvrwezHm4bUSO4l9LmpEpgI2Cjg9l4zrDE9O2fzMxim0Jl5kc0IY0lH2_kp-QWiQNWK5_c55Z4rg7Ga7hrIxDWjQkjolQ" alt="Tumpeng Mini Kuning" class="dish-3d w-36 h-36 object-cover rounded-full -mt-32 ring-4 ring-light-surface bg-light-surface">
+            </div>
+            <header class="text-center">
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance"><span data-design-text-token="headline-md">Tumpeng Mini Kuning</span></h2>
+            </header>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant/40">
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Min. Order</span><span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">15 Box</span></div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Kalori</span><span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">620 kkal</span></div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Harga</span><span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">Rp 45.000</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Keunggulan Layanan Mobile -->
+      <section aria-label="Keunggulan Layanan" class="mt-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="card-3d-stone rounded-xl bg-light-surface-container p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-lg bg-light-surface shadow-sm flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">verified</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">100% Halal &amp; Higienis</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Bahan segar pilihan setiap pagi.</p>
+          </div>
+        </div>
+        <div class="card-3d-stone rounded-xl bg-light-surface-container p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-lg bg-light-surface shadow-sm flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">local_shipping</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Gratis Ongkir Area Kota</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pengiriman terjadwal tepat waktu.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kalkulator Estimasi Mobile -->
+      <section aria-label="Simulasi Biaya Acara" class="card-3d-stone mt-gutter-xl rounded-xl bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Estimasi Biaya Acara</h2>
+        <select id="est-event" onchange="updateEstimate()" aria-label="Pilih jenis acara" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:ring-0">
+          <option value="55000">Prasmanan (Rp 55rb/org)</option>
+          <option value="45000">Syukuran (Rp 45rb/org)</option>
+          <option value="25000">Rapat (Rp 25rb/org)</option>
+        </select>
+        <div class="flex items-center justify-between rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs">
+          <button type="button" onclick="stepGuests(-10)" aria-label="Kurangi tamu" class="w-8 h-8 rounded-full text-light-primary font-headline text-title-md">-</button>
+          <span id="est-guests" class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">50 Orang</span>
+          <button type="button" onclick="stepGuests(10)" aria-label="Tambah tamu" class="w-8 h-8 rounded-full text-light-primary font-headline text-title-md">+</button>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/60">
+          <span id="est-total" class="font-display text-headline-md tabular-nums text-light-primary" data-design-text-token="headline-md">Rp 2.750.000</span>
+          <button type="button" onclick="openDetailModal()" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase shadow-sm">
+            <span data-design-text-token="label-sm">DETAIL</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full bg-mint-backdrop px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs">
+      <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">RasaHijau Catering</span>
+      <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Info: 0812-8890-4410</span>
+    </footer>
+
+    <!-- Interactive Product Detail Modal -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 p-gutter-md">
+      <div class="w-full rounded-xl bg-light-surface text-light-on-surface p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img id="modal-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDY0-gAEqM4r0Bol3hZ1OI6Ui7ss0YHTp-swcSyEy1EYLmYB8RaiqqImYacg7Z2zzhfKCvuhspo9dSXEk4CSF9qBCpHnIIfN2U8535KjrwR_XdIEFyvatgkpcMYyuucdfwHlNUQ0MFKNihI1pCv5GHrIqvL8yRQcyEis8BYgiekier5BtMDhRk_bXwTe0XQH0xUJQD9rWwCRWS201s1OmSQwXpwao10MUOvu0BoVx9gadkD7sp-jGGV3bJLYYpNJ_he" alt="Detail Paket" class="dish-3d w-14 h-14 object-cover rounded-full ring-2 ring-light-primary">
+            <div>
+              <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Detail Sajian</span>
+              <h2 id="modal-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Paket Prasmanan Nusantara</h2>
+            </div>
+          </div>
+          <button type="button" onclick="closeDetailModal()" aria-label="Tutup detail menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span></button>
+        </div>
+        <div id="modal-dishes" class="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"></div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+          <span id="modal-price" class="font-headline text-title-md tabular-nums text-light-primary" data-design-text-token="title-md">Mulai Rp 55.000 / porsi</span>
+          <button type="button" onclick="closeDetailModal()" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase"><span data-design-text-token="label-sm">TUTUP</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="540370a0105c8332===../../images/catering_rendang_bowl.jpg|||f0a28aa12940f2c7===../../images/catering_prasmanan_feast.jpg|||6fc073778a0dcde9===../../images/catering_tumpeng_mini.jpg|||601feddc8a76c3be===../../images/catering_snack_platter.jpg">
+    const packages = [
+      { title: "Nasi Box Rendang", img: "https://lh3.googleusercontent.com/aida/ALJJyrBvXDY6_AmV2rc3CPZ6dsiODyfYwX5RhdbeKnRALRf7y6TGaSEzj-qzudofPFje7F5yoghBNA3E48KZclYkVpzSOG1kmAALxYRf097QlJL2GSBTeo8I7RPhyBTcEReOtruKftfNXoGIrZwjhQuma57Eyq1V6Q4-IVGKT0BqDgxwJWMVnKKpkt5o2difrsVrQFIGkruqeH3zVGEq4jPhtypOhOw04wWBRhgsDxJ-W1hlfpv97Rkjcq2iKlkBVNlJGg", price: 48000, cat: "nasibox", dishes: ["Nasi Putih Pulen", "Rendang Daging Empuk", "Sayur Nangka", "Sambal Ijo & Kerupuk"] },
+      { title: "Paket Prasmanan Nusantara", img: "https://lh3.googleusercontent.com/aida/ALJJyrDY0-gAEqM4r0Bol3hZ1OI6Ui7ss0YHTp-swcSyEy1EYLmYB8RaiqqImYacg7Z2zzhfKCvuhspo9dSXEk4CSF9qBCpHnIIfN2U8535KjrwR_XdIEFyvatgkpcMYyuucdfwHlNUQ0MFKNihI1pCv5GHrIqvL8yRQcyEis8BYgiekier5BtMDhRk_bXwTe0XQH0xUJQD9rWwCRWS201s1OmSQwXpwao10MUOvu0BoVx9gadkD7sp-jGGV3bJLYYpNJ_he", price: 55000, cat: "prasmanan", dishes: ["Nasi Putih / Kuning", "Rendang & Sate Ayam", "Telur Balado", "Sop Kimlo & Buah"] },
+      { title: "Tumpeng Mini Kuning", img: "https://lh3.googleusercontent.com/aida/ALJJyrBU0rpYYPOrMh2St650bkD59IBlFvIIPHrD2_trxY_ZTLndmipSkujnRQLTbhDu67kGoRqITmza3sRPepmbJ_s0Wz5szLixPHd-qWtaayIA1t2LhNPI2kCK2rBzLgGwXrfMt25Eg0PpjeQ0MYPWqMks7a9SqJBvljrrvrwezHm4bUSO4l9LmpEpgI2Cjg9l4zrDE9O2fzMxim0Jl5kc0IY0lH2_kp-QWiQNWK5_c55Z4rg7Ga7hrIxDWjQkjolQ", price: 45000, cat: "nasibox", dishes: ["Nasi Kuning Gurih", "Ayam Goreng Lengkuas", "Perkedel & Telur Rawis", "Urap Sayur"] },
+      { title: "Snack Box Nusantara", img: "https://lh3.googleusercontent.com/aida/ALJJyrAxSbTXZF31iCZGLT3b4JCzdtvT9KW31wEmr4ilhTj2A8ZDcFB5gTSL_eurrK022GVmn_qpX-jaAuiuB6pcvIFE5fKHL86GoPuC60QDVSpX3YXlOH17VQ7olPSyM-f-0ubY-9G9J4z1eyOF-8p0R-QZrw935Ul-ceTqYG1mLBQLM7CYtQ-k90pZEfM-Ide4RN0gvzp5oDPTYK6dkZQaUkO0-UbasPrm8Y4pEHIlp5m6dNARA51OUMbBgA7gNTPpYg", price: 25000, cat: "snack", dishes: ["Risoles Ragout", "Lemper Ayam", "Kue Lapis Pandan", "Tartlet Buah"] }
+    ];
+    let activeIdx = 1;
+    let guestCount = 50;
+
+    function formatRupiah(n) { return "Rp " + n.toLocaleString("id-ID"); }
+    function selectPackage(idx) {
+      activeIdx = idx;
+      const pkg = packages[activeIdx];
+      document.getElementById("featured-title").querySelector("span").textContent = pkg.title;
+      const imgEl = document.getElementById("featured-img");
+      imgEl.src = pkg.img;
+      imgEl.alt = pkg.title;
+    }
+    function cyclePackage(dir) { activeIdx = (activeIdx + dir + packages.length) % packages.length; selectPackage(activeIdx); }
+    function searchPackage(q) {
+      const term = (q || "").trim().toLowerCase();
+      if (!term) return;
+      const idx = packages.findIndex((p) => p.title.toLowerCase().includes(term) || p.dishes.some((d) => d.toLowerCase().includes(term)));
+      if (idx >= 0) selectPackage(idx);
+    }
+    function filterCategory(cat, btn) {
+      document.querySelectorAll(".cat-pill").forEach((el) => {
+        el.classList.remove("bg-light-primary", "text-light-on-primary");
+        el.classList.add("bg-light-surface-container-low", "text-light-on-surface");
+      });
+      btn.classList.remove("bg-light-surface-container-low", "text-light-on-surface");
+      btn.classList.add("bg-light-primary", "text-light-on-primary");
+      const matchIdx = packages.findIndex((p) => cat === "semua" || p.cat === cat);
+      if (matchIdx >= 0) selectPackage(matchIdx);
+    }
+    function updateEstimate() {
+      const rate = parseInt(document.getElementById("est-event").value, 10);
+      document.getElementById("est-guests").textContent = guestCount + " Orang";
+      document.getElementById("est-total").textContent = formatRupiah(rate * guestCount);
+    }
+    function stepGuests(d) { guestCount = Math.max(20, Math.min(500, guestCount + d)); updateEstimate(); }
+    function openDetailModal() {
+      const pkg = packages[activeIdx];
+      document.getElementById("modal-title").textContent = pkg.title;
+      document.getElementById("modal-img").src = pkg.img;
+      document.getElementById("modal-price").textContent = "Mulai " + formatRupiah(pkg.price) + " / porsi";
+      document.getElementById("modal-dishes").innerHTML = pkg.dishes.map((d) =>
+        '<div class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface"><span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">check_circle</span><span>' + d + '</span></div>'
+      ).join("");
+      document.getElementById("detail-modal").classList.remove("hidden");
+    }
+    function closeDetailModal() { document.getElementById("detail-modal").classList.add("hidden"); }
+    const menuToggle = document.getElementById("mobile-menu-toggle");
+    const drawer = document.getElementById("mobile-drawer");
+    if (menuToggle && drawer) {
+      menuToggle.addEventListener("click", () => {
+        const isHidden = drawer.hasAttribute("hidden");
+        if (isHidden) { drawer.removeAttribute("hidden"); menuToggle.setAttribute("aria-expanded", "true"); }
+        else { drawer.setAttribute("hidden", ""); menuToggle.setAttribute("aria-expanded", "false"); }
+      });
+    }
+  </script>
+
+
+</body></html>
