@@ -4,18 +4,36 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main(): Promise<void> {
-  const username = process.env.SEED_ADMIN_USERNAME || "admin";
-  const password = process.env.SEED_ADMIN_PASSWORD || "admin123";
+  const adminCount = await prisma.admin.count();
+  if (adminCount > 1) {
+    throw new Error("Expected at most one admin account; remove extra accounts before seeding.");
+  }
 
-  const passwordHash = await bcrypt.hash(password, 10);
+  const username = process.env.SEED_ADMIN_USERNAME?.trim();
+  const password = process.env.SEED_ADMIN_PASSWORD;
+  if (username || password) {
+    if (!username || username.length > 100) {
+      throw new Error("Set SEED_ADMIN_USERNAME (1-100 characters) with the admin password.");
+    }
+    if (!password || password.length < 12 || password.length > 200) {
+      throw new Error("Set SEED_ADMIN_PASSWORD (12-200 characters) with the admin username.");
+    }
 
-  await prisma.admin.upsert({
-    where: { username },
-    update: { passwordHash },
-    create: { username, passwordHash },
-  });
+    const passwordHash = await bcrypt.hash(password, 10);
+    if (adminCount === 0) {
+      await prisma.admin.create({ data: { username, passwordHash } });
+    } else {
+      const existing = await prisma.admin.findFirstOrThrow();
+      await prisma.admin.update({
+        where: { id: existing.id },
+        data: { username, passwordHash },
+      });
+    }
+  } else if (adminCount === 0) {
+    throw new Error("Set SEED_ADMIN_USERNAME and SEED_ADMIN_PASSWORD to create the initial admin.");
+  }
 
-  await prisma.content.upsert({
+  await prisma.businessProfile.upsert({
     where: { id: "main" },
     update: {},
     create: {
@@ -23,11 +41,12 @@ async function main(): Promise<void> {
       businessName: "Nur'Qulbi Catering, Snack & Kue Kering",
       tagline: "Serving delicious food since 1994",
       aboutText:
-        "Nur'Qulbi Catering, Snack & Kue Kering has been operating since 1994 in Banyumanik, Semarang. We provide catering, snacks, dry cakes, boxed meals, and event or buffet packages.",
+        "Nur'Qulbi Catering, Snack & Kue Kering has been operating since 1994 in Banyumanik, Semarang. We offer snack and boxed meal options for gatherings and special occasions.",
       address: "Jl. Ulin II No. 20, Banyumanik, Semarang",
       operatingHours: "Mon–Sat, 08:00–17:00",
-      whatsappNumber: "6281234567890",
-      mapsUrl: "https://maps.google.com/?q=Banyumanik+Semarang",
+      whatsappNumber: "6285150739030",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Jl.%20Ulin%20II%20No.%2020%2C%20Banyumanik%2C%20Semarang",
       instagramUrl: null,
       tiktokUrl: null,
       linktreeUrl: null,
@@ -81,21 +100,12 @@ async function main(): Promise<void> {
   for (const product of products) {
     await prisma.product.upsert({
       where: { slug: product.slug },
-      update: {
-        name: product.name,
-        category: product.category,
-        price: product.price,
-        description: product.description,
-        minOrder: product.minOrder,
-        calories: product.calories,
-        sortOrder: product.sortOrder,
-      },
+      update: {},
       create: product,
     });
   }
 
-  console.log("✅ Seed completed");
-  console.log(`   Admin: ${username} / ${password}`);
+  console.log("Seed completed.");
 }
 
 main()

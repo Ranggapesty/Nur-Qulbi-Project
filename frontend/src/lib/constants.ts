@@ -3,14 +3,8 @@ export const SITE = {
   fullName: "Nur'Qulbi Catering, Snack & Kue Kering",
   tagline: "Serving delicious food since 1994",
   description:
-    "Catering, snacks, dry cakes, boxed meals, and event packages in Banyumanik, Semarang. Established since 1994.",
+    "Snack and boxed meals in Banyumanik, Semarang. Established since 1994; orders are confirmed directly via WhatsApp.",
   url: "https://nurqulbicatering.com",
-  address: "Jl. Ulin II No. 20, Banyumanik, Semarang",
-  whatsappNumber: "6281234567890",
-  instagramUrl: "https://instagram.com/",
-  tiktokUrl: "https://tiktok.com/",
-  linktreeUrl: "https://linktr.ee/",
-  mapsEmbedUrl: "https://maps.google.com/?q=Banyumanik+Semarang",
 } as const;
 
 export const NAV_LINKS = [
@@ -24,11 +18,16 @@ export const NAV_LINKS = [
 export const PRODUCT_CATEGORIES = [
   { value: "catering", label: "Catering" },
   { value: "snack", label: "Snack" },
-  { value: "dry-cake", label: "Dry Cake" },
-  { value: "boxed-meal", label: "Boxed Meal" },
-  { value: "event-package", label: "Event Package" },
-  { value: "buffet", label: "Buffet" },
-  { value: "other", label: "Other" },
+  { value: "dry-cake", label: "Kue Kering" },
+  { value: "boxed-meal", label: "Nasi Kotak" },
+  { value: "event-package", label: "Paket Acara" },
+  { value: "buffet", label: "Prasmanan" },
+  { value: "other", label: "Lainnya" },
 ] as const;
+
+export const PUBLIC_PRODUCT_CATEGORY_VALUES = ["snack", "boxed-meal"] as const;
+export const PUBLIC_PRODUCT_CATEGORIES = PRODUCT_CATEGORIES.filter((category) =>
+  PUBLIC_PRODUCT_CATEGORY_VALUES.some((value) => value === category.value)
+);
 
 export const TOKEN_STORAGE_KEY = "nurqulbi_admin_token";

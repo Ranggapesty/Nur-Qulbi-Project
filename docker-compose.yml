@@ -34,10 +34,29 @@ services:
       JWT_EXPIRES_IN: 1d
       UPLOAD_DIR: /app/uploads
       CORS_ORIGIN: http://localhost:3000
+      SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
     ports:
       - "4000:4000"
     volumes:
       - ./backend/uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000
+    container_name: nurqulbi-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      API_INTERNAL_URL: http://backend:4000
+    ports:
+      - "3000:3000"
 
 volumes:
   pgdata:

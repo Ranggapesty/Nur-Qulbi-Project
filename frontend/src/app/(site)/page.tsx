@@ -1,44 +1,38 @@
-import { HeroSection } from "@/components/organisms/HeroSection";
 import { ProductShowcase } from "@/components/organisms/ProductShowcase";
-import { BenefitsStrip } from "@/components/organisms/BenefitsStrip";
-import { EstimatorSection } from "@/components/organisms/EstimatorSection";
-import { ProductDetailModal } from "@/components/organisms/ProductDetailModal";
-import { CardTilt } from "@/components/fragments/CardTilt";
-import { DetailModalProvider } from "@/features/showcase/detailModal";
+import { HeroSection } from "@/components/organisms/HeroSection";
+import { StoreInfoSection } from "@/components/organisms/StoreInfoSection";
 import { productsApi } from "@/features/products/services/productsApi";
+import { getPublicContent } from "@/features/content/server";
+import { ApiRequestError } from "@/services/apiClient";
+import { PUBLIC_PRODUCT_CATEGORY_VALUES } from "@/lib/constants";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
-async function getProducts() {
+async function getProducts(): Promise<{ products: Awaited<ReturnType<typeof productsApi.list>>; error: string | null }> {
   try {
-    return await productsApi.list();
-  } catch {
-    return [];
+    const products = await productsApi.list();
+    return {
+      products: products.filter((product) =>
+        PUBLIC_PRODUCT_CATEGORY_VALUES.some((category) => category === product.category)
+      ),
+      error: null,
+    };
+  } catch (error) {
+    const message =
+      error instanceof ApiRequestError
+        ? error.message
+        : "Tidak dapat menghubungi layanan backend.";
+    return { products: [], error: `Katalog gagal dimuat: ${message}` };
   }
 }
 
 export default async function HomePage() {
-  const products = await getProducts();
-
+  const [productResult, { content }] = await Promise.all([getProducts(), getPublicContent()]);
   return (
-    <DetailModalProvider>
-      <CardTilt />
-
-      {/* Soft mint backdrop circle (hero accent) — ukuran per device seperti referensi */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/3 w-[340px] h-[340px] md:-top-20 md:-translate-x-1/4 md:w-[480px] md:h-[480px] lg:-top-24 lg:w-[680px] lg:h-[680px] rounded-full bg-mint z-0"
-      />
-
-      <HeroSection />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-gutter-md md:px-gutter-lg lg:px-gutter-xl pb-12 md:pb-16 lg:pb-section">
-        <ProductShowcase products={products} />
-        <BenefitsStrip />
-        <EstimatorSection products={products} />
-      </div>
-
-      <ProductDetailModal />
-    </DetailModalProvider>
+    <>
+      <HeroSection content={content} />
+      <ProductShowcase products={productResult.products} error={productResult.error} />
+      <StoreInfoSection content={content} />
+    </>
   );
 }

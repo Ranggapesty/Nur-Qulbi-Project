@@ -5,12 +5,12 @@ import { ContentInput } from "./content.validation";
 const MAIN_ID = "main";
 
 export async function get() {
-  const existing = await prisma.content.findUnique({ where: { id: MAIN_ID } });
+  const existing = await prisma.businessProfile.findUnique({ where: { id: MAIN_ID } });
   if (existing) return existing;
-  return prisma.content.create({ data: { id: MAIN_ID } });
+  return prisma.businessProfile.create({ data: { id: MAIN_ID } });
 }
 
 export async function update(input: ContentInput) {
   await get();
-  return prisma.content.update({ where: { id: MAIN_ID }, data: input });
+  return prisma.businessProfile.update({ where: { id: MAIN_ID }, data: input });
 }

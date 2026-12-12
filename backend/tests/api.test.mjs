@@ -6,6 +6,9 @@
 import { randomBytes } from "node:crypto";
 
 const BASE = process.env.API_URL || "http://localhost:4000/api";
+const API_ORIGIN = new URL(BASE).origin;
+const ADMIN_USERNAME = process.env.API_ADMIN_USERNAME || "admin";
+const ADMIN_PASSWORD = process.env.API_ADMIN_PASSWORD || "admin123";
 const results = [];
 let token = "";
 let productId = "";
@@ -89,7 +92,7 @@ await test("GET /health → 200 + success", async () => {
 
 await test("POST /auth/login valid → 200 + token", async () => {
   const r = await req("POST", "/auth/login", {
-    body: { username: "admin", password: "admin123" },
+    body: { username: ADMIN_USERNAME, password: ADMIN_PASSWORD },
   });
   expect(r.status === 200, `status ${r.status}`);
   token = r.json?.data?.token;
@@ -112,7 +115,7 @@ await test("POST /auth/login empty body → 400", async () => {
 await test("GET /auth/me with token → 200 + admin", async () => {
   const r = await req("GET", "/auth/me", { headers: { Authorization: `Bearer ${token}` } });
   expect(r.status === 200, `status ${r.status}`);
-  expect(r.json?.data?.user?.username === "admin", "username=admin");
+  expect(r.json?.data?.user?.username === ADMIN_USERNAME, "admin username");
 });
 
 await test("GET /auth/me without token → 401", async () => {
@@ -151,6 +154,11 @@ await test("GET /products?category=buffet → filtered", async () => {
   expect(r.json.data.every((p) => p.category === "buffet"), "wrong category");
 });
 
+await test("GET /products with unsupported category → 400", async () => {
+  const r = await req("GET", "/products?category=unlisted");
+  expect(r.status === 400, `status ${r.status}`);
+});
+
 await test("GET /products/:slug valid → 200 detail", async () => {
   const r = await req("GET", `/products/${productSlug}`);
   expect(r.status === 200, `status ${r.status}`);
@@ -173,6 +181,14 @@ await test("POST /products no auth → 401", async () => {
 await test("POST /products invalid body → 400", async () => {
   const r = await req("POST", "/products", {
     body: { name: "" },
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 400, `status ${r.status}`);
+});
+
+await test("POST /products unsupported category → 400", async () => {
+  const r = await req("POST", "/products", {
+    body: { name: "Kategori Tidak Valid", category: "unlisted" },
     headers: { Authorization: `Bearer ${token}` },
   });
   expect(r.status === 400, `status ${r.status}`);
@@ -294,7 +310,7 @@ await test("Uploaded file accessible via GET /uploads/...", async () => {
   const list = await req("GET", "/gallery");
   const item = list.json.data.find((g) => g.id === galleryId);
   expect(!!item, "gallery item missing");
-  const res = await fetch(`http://localhost:4000${item.imageUrl}`);
+  const res = await fetch(`${API_ORIGIN}${item.imageUrl}`);
   expect(res.status === 200, `static file status ${res.status}`);
   expect(res.headers.get("content-type")?.includes("image"), "not an image content-type");
 });
@@ -391,7 +407,7 @@ await test("POST /auth/login rate limit (11x) → 429", async () => {
   let saw429 = false;
   for (let i = 0; i < 12; i++) {
     const r = await req("POST", "/auth/login", {
-      body: { username: "admin", password: "rate-limit-test" },
+      body: { username: ADMIN_USERNAME, password: "rate-limit-test" },
     });
     if (r.status === 429) {
       saw429 = true;

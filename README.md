@@ -28,15 +28,24 @@ Web MPTI/
 - Node.js 20+
 - Docker & Docker Compose
 
-### 1. Start database + backend (Docker)
+### 1. Start the full stack (Docker)
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
 
-This starts PostgreSQL and the API on `http://localhost:4000`.
+This starts the frontend at [http://localhost:3000](http://localhost:3000), the API at `http://localhost:4000`, and PostgreSQL on port `5432`. The backend applies pending Prisma migrations automatically on startup.
+The frontend uses `http://localhost:4000` for browser requests and the Compose-only `http://backend:4000` address for server-side rendering.
 
-### 2. Backend (local development, optional)
+### 2. Local development (optional)
+
+Start only the database first:
+
+```bash
+docker compose up -d postgres
+```
+
+In one terminal, run the backend:
 
 ```bash
 cd backend
@@ -47,7 +56,7 @@ npm run seed
 npm run dev
 ```
 
-### 3. Frontend
+In another terminal, run the frontend:
 
 ```bash
 cd frontend
@@ -58,16 +67,20 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Default Admin
+## Initial Admin Setup
 
-Created by `npm run seed`:
+For a fresh database, copy the root `.env.example` to `.env` and set a private `SEED_ADMIN_PASSWORD` with at least 12 characters before starting Docker. Then initialize the database:
 
-- Username: `admin`
-- Password: `admin123`
+```bash
+docker compose up -d --build
+docker compose exec backend npm run seed
+```
 
-> Change these credentials before production deployment.
+The seed creates the initial admin when none exists. If both seed variables are set when rerunning it, they rotate credentials for the existing single admin; without them, existing credentials are unchanged. The seed never prints passwords and there is no admin registration. It also inserts the initial business profile and sample products; replace sample data with approved partner information before launch. For local backend development, set the same seed variables in `backend/.env`.
 
 ## API Overview
+
+The landing page combines the business profile, published snack and boxed-meal products, configured social links, WhatsApp contact, and an embedded map based on the profile address. Public product listings and detail pages are limited to snack and boxed-meal categories; other categories remain manageable by the admin but are not shown to visitors. There is no cart, checkout, or online payment; customers choose a quantity and continue to WhatsApp with the product and quantity prefilled. Contact, social, and map details are managed in the business profile.
 
 | Method | Endpoint | Access | Description |
 |--------|----------|--------|-------------|
@@ -98,3 +111,9 @@ Created by `npm run seed`:
 - **Vertical slice modules**: `modules/<domain>/` contains routes, controller, service, validation
 - Request flow: `routes → validation → controller → service → prisma → response`
 - Cross-cutting code lives in `shared/`, `middlewares/`, `lib/`
+
+### Database Naming
+
+PostgreSQL tables use readable `snake_case` names: `admins`, `products`, `gallery_images`, and `business_profile`. Database columns also use `snake_case`; Prisma and API fields retain `camelCase`. The public profile endpoint remains `/api/content` for compatibility with the frontend.
+
+The naming migration uses in-place renames, so its rollback is the reverse set of renames; it does not drop or transform stored rows.

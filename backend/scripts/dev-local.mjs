@@ -24,6 +24,8 @@ const ENV = {
   JWT_EXPIRES_IN: "1d",
   UPLOAD_DIR: "./uploads",
   CORS_ORIGIN: "http://localhost:3000",
+  SEED_ADMIN_USERNAME: "admin",
+  SEED_ADMIN_PASSWORD: "dev-local-password-change-me",
 };
 
 function run(scriptArgs, label) {
@@ -109,7 +111,7 @@ try {
 
   console.log("\n──────────────────────────────────────────");
   console.log(`  API running:  http://localhost:${PORT}/api`);
-  console.log(`  Admin login:  admin / admin123`);
+  console.log("  Admin account seeded with development-only credentials.");
   console.log("  Press Ctrl+C to stop.");
   console.log("──────────────────────────────────────────\n");
 } catch (err) {
