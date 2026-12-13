@@ -5,6 +5,14 @@ export const contentApi = {
   get: () => http.get<Content>("/content"),
 
   update: (payload: Partial<Content>) => http.put<Content>("/content", payload),
+
+  uploadOwnerPhoto: (image: File) => {
+    const fd = new FormData();
+    fd.append("image", image);
+    return http.post<Content>("/content/owner-photo", fd, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
 };
 
 export const galleryApi = {

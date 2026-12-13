@@ -19,3 +19,9 @@ export const update = asyncHandler(async (req: Request, res: Response) => {
   const updated = await contentService.update(parsed.data);
   sendSuccess(res, updated, "Content updated");
 });
+
+export const uploadOwnerPhoto = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.file) throw ApiError.badRequest("Image file is required");
+  const updated = await contentService.updateOwnerPhoto(req.file.filename);
+  sendSuccess(res, updated, "Owner photo updated");
+});

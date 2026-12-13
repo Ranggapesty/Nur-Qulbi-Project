@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/atoms/Button";
 import { Badge } from "@/components/atoms/Badge";
 import { Icon } from "@/components/atoms/Icon";
-import { Text } from "@/components/atoms/Text";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Spinner } from "@/components/atoms/Spinner";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { EmptyState } from "@/components/fragments/EmptyState";
@@ -33,7 +33,7 @@ export default function AdminProductsPage() {
       setConfirmOpen(false);
       setDeletingId(null);
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Failed to delete product");
+      alert(err instanceof Error ? err.message : "Gagal menghapus produk");
     } finally {
       setBusy(false);
     }
@@ -41,24 +41,23 @@ export default function AdminProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <Text variant="h3">Products</Text>
-          <Text variant="small" className="mt-1">
-            Create, edit, and remove catalog items.
-          </Text>
-        </div>
-        <Link href="/dashboard/products/new">
-          <Button>
-            <Icon name="plus" size={16} />
-            New product
-          </Button>
-        </Link>
-      </div>
+      <AdminPageHeader
+        title="Produk"
+        description="Kelola katalog yang tampil di website publik."
+        help="Produk berstatus Draft tetap tersimpan tetapi tidak terlihat pengunjung. Gunakan tombol Edit untuk mengubah detail dan foto."
+        actions={
+          <Link href="/dashboard/products/new">
+            <Button>
+              <Icon name="plus" size={16} />
+              Tambah produk
+            </Button>
+          </Link>
+        }
+      />
 
       {loading && (
         <div className="flex justify-center py-16">
-          <Spinner size="lg" label="Loading products" />
+          <Spinner size="lg" label="Memuat produk" />
         </div>
       )}
 
@@ -68,29 +67,27 @@ export default function AdminProductsPage() {
 
       {!loading && !error && products.length === 0 && (
         <EmptyState
-          title="No products yet"
-          description="Create your first product to show it on the website."
+          title="Belum ada produk"
+          description="Tambahkan produk pertama agar tampil di website."
           action={
             <Link href="/dashboard/products/new">
               <Button>
-                <Icon name="plus" size={16} />
-                New product
-              </Button>
+                <Icon name="plus" size={16} />Tambah produk</Button>
             </Link>
           }
         />
       )}
 
       {!loading && products.length > 0 && (
-        <div className="card-3d-stone overflow-hidden rounded-xl bg-warmstone">
+        <div className="surface-card overflow-hidden">
           <table className="min-w-full divide-y divide-outline-variant/40 text-sm">
             <thead className="bg-white/60">
               <tr>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Product</th>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Category</th>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Price</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Produk</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Kategori</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Harga</th>
                 <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Status</th>
-                <th className="px-4 py-3 text-right font-label text-label-sm uppercase tracking-widest text-ink-variant">Actions</th>
+                <th className="px-4 py-3 text-right font-label text-label-sm uppercase tracking-widest text-ink-variant">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/40">
@@ -108,7 +105,7 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <Badge tone={product.isPublished ? "success" : "neutral"}>
-                      {product.isPublished ? "Published" : "Draft"}
+                      {product.isPublished ? "Tayang" : "Draf"}
                     </Badge>
                   </td>
                   <td className="px-4 py-3">
@@ -137,8 +134,8 @@ export default function AdminProductsPage() {
 
       <ConfirmDialog
         open={confirmOpen}
-        title="Delete product?"
-        message="This action cannot be undone. The product will be removed from the website."
+        title="Hapus produk?"
+        message="Tindakan ini tidak bisa dibatalkan. Produk akan dihapus dari website."
         loading={busy}
         onConfirm={handleDelete}
         onCancel={() => setConfirmOpen(false)}
@@ -146,3 +143,5 @@ export default function AdminProductsPage() {
     </div>
   );
 }
+
+

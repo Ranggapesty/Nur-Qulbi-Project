@@ -25,9 +25,7 @@ export const PRODUCT_CATEGORIES = [
   { value: "other", label: "Lainnya" },
 ] as const;
 
-export const PUBLIC_PRODUCT_CATEGORY_VALUES = ["snack", "boxed-meal"] as const;
-export const PUBLIC_PRODUCT_CATEGORIES = PRODUCT_CATEGORIES.filter((category) =>
-  PUBLIC_PRODUCT_CATEGORY_VALUES.some((value) => value === category.value)
-);
+export const PUBLIC_PRODUCT_CATEGORIES = PRODUCT_CATEGORIES;
+export const PUBLIC_PRODUCT_CATEGORY_VALUES = PRODUCT_CATEGORIES.map((category) => category.value);
 
 export const TOKEN_STORAGE_KEY = "nurqulbi_admin_token";

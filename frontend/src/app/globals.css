@@ -11,10 +11,20 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-white text-ink antialiased;
+    @apply bg-white font-body text-body-md text-ink antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    font-optical-sizing: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
   }
 
   ::selection {
@@ -65,15 +75,73 @@
   .label-caps {
     @apply font-label text-label-sm uppercase tracking-widest;
   }
+
+  .surface-card {
+    @apply rounded-2xl border border-hairline bg-white shadow-soft;
+  }
+
+  .hover-lift {
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-surface-enter;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-soft-lg;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      rgba(230, 233, 227, 0.6) 25%,
+      rgba(255, 255, 255, 0.9) 50%,
+      rgba(230, 233, 227, 0.6) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 600ms cubic-bezier(0.2, 0, 0, 1),
+      transform 600ms cubic-bezier(0.2, 0, 0, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-3d-emerald,
   .card-3d-stone,
   .dish-3d,
-  .animate-float-slow {
+  .animate-float-slow,
+  .reveal {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    opacity: 1 !important;
   }
 }

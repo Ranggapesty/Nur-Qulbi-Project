@@ -49,20 +49,99 @@ model Gallery {
 }
 
 model BusinessProfile {
-  id             String   @id @default(cuid())
-  businessName   String   @default("Nur'Qulbi Catering, Snack & Kue Kering") @map("business_name")
-  tagline        String?
-  aboutText      String?  @map("about_text")
-  address        String?
-  operatingHours String?  @map("operating_hours")
-  whatsappNumber String?  @map("whatsapp_number")
-  mapsUrl        String?  @map("maps_url")
-  instagramUrl   String?  @map("instagram_url")
-  tiktokUrl      String?  @map("tiktok_url")
-  linktreeUrl    String?  @map("linktree_url")
-  websiteUrl     String?  @map("website_url")
-  createdAt      DateTime @default(now()) @map("created_at")
-  updatedAt      DateTime @updatedAt @map("updated_at")
+  id              String   @id @default(cuid())
+  businessName    String   @default("Nur'Qulbi Catering, Snack & Kue Kering") @map("business_name")
+  tagline         String?
+  aboutText       String?  @map("about_text")
+  address         String?
+  operatingHours  String?  @map("operating_hours")
+  whatsappNumber  String?  @map("whatsapp_number")
+  mapsUrl         String?  @map("maps_url")
+  instagramUrl    String?  @map("instagram_url")
+  facebookUrl     String?  @map("facebook_url")
+  tiktokUrl       String?  @map("tiktok_url")
+  linktreeUrl     String?  @map("linktree_url")
+  websiteUrl      String?  @map("website_url")
+  historyText     String?  @map("history_text")
+  establishedYear Int?     @map("established_year")
+  ownerName       String?  @map("owner_name")
+  ownerTitle      String?  @map("owner_title")
+  ownerMessage    String?  @map("owner_message")
+  ownerPhotoUrl   String?  @map("owner_photo_url")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
 
   @@map("business_profile")
+}
+
+model TimelineEvent {
+  id          String   @id @default(cuid())
+  year        Int
+  title       String
+  description String?
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder], map: "timeline_events_sort_order_idx")
+  @@map("timeline_events")
+}
+
+model Certificate {
+  id         String   @id @default(cuid())
+  title      String
+  issuer     String?
+  issuedYear Int?     @map("issued_year")
+  imageUrl   String   @map("image_url")
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder], map: "certificates_sort_order_idx")
+  @@map("certificates")
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  event       String?
+  rating      Int      @default(5)
+  message     String
+  photoUrl    String?  @map("photo_url")
+  isPublished Boolean  @default(true) @map("is_published")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isPublished, sortOrder], map: "testimonials_is_published_sort_order_idx")
+  @@map("testimonials")
+}
+
+model FaqItem {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder], map: "faqs_sort_order_idx")
+  @@map("faqs")
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  productName String?  @map("product_name")
+  quantity    Int?     @map("quantity")
+  eventDate   String?  @map("event_date")
+  message     String?
+  source      String   @default("landing")
+  status      String   @default("new")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([status, createdAt], map: "inquiries_status_created_at_idx")
+  @@map("inquiries")
 }

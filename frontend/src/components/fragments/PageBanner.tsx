@@ -1,32 +1,39 @@
-import { Text } from "@/components/atoms/Text";
+import { Reveal } from "@/components/atoms/Reveal";
 import { Container } from "./Container";
 
 export interface PageBannerProps {
   title: string;
   description?: string;
+  eyebrow?: string;
 }
 
-export function PageBanner({ title, description }: PageBannerProps) {
+export function PageBanner({
+  title,
+  description,
+  eyebrow = "Nur'Qulbi Catering",
+}: PageBannerProps) {
   return (
-    <section className="relative overflow-hidden border-b border-outline-variant/40 bg-mint py-14">
+    <section className="relative overflow-hidden border-b border-hairline bg-canvas">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-white/60"
+        className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-brand-100/60 blur-3xl"
       />
-      <Container className="relative">
-        <span className="label-caps text-brand-600">Nur&apos;Qulbi Catering</span>
-        <Text
-          as="h1"
-          variant="h1"
-          className="mt-2 font-display text-display-lg-mobile font-extrabold text-brand-600 lg:text-display-lg"
-        >
-          {title}
-        </Text>
-        {description && (
-          <Text variant="body" className="mt-3 max-w-2xl text-ink-variant">
-            {description}
-          </Text>
-        )}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-[#F0D8A5]/25 blur-3xl"
+      />
+      <Container className="relative py-9 md:py-12">
+        <Reveal>
+          <span className="label-caps text-brand-600">{eyebrow}</span>
+          <h1 className="mt-2 font-display text-display-md font-bold text-balance text-ink">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-2.5 max-w-2xl font-body text-body-md text-ink-variant text-pretty">
+              {description}
+            </p>
+          )}
+        </Reveal>
       </Container>
     </section>
   );

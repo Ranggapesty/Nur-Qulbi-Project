@@ -1,7 +1,20 @@
 import Link from "next/link";
-import { Content } from "@/types/database";
+import { Icon } from "@/components/atoms/Icon";
+import { SocialLinks } from "@/components/molecules/SocialLinks";
+import { getSocialLinks } from "@/lib/social";
 import { SITE } from "@/lib/constants";
-import { getExternalUrl, getWhatsAppUrl } from "@/lib/utils";
+import { getWhatsAppUrl } from "@/lib/utils";
+import { Content } from "@/types/database";
+import { BrandCrest } from "./Navbar";
+
+const QUICK_LINKS = [
+  { href: "/#paket", label: "Menu" },
+  { href: "/#sejarah", label: "Sejarah" },
+  { href: "/#galeri", label: "Galeri" },
+  { href: "/#testimoni", label: "Testimoni" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#peminat", label: "Pesan" },
+];
 
 export function Footer({
   content,
@@ -12,57 +25,109 @@ export function Footer({
 }) {
   const year = new Date().getFullYear();
   const whatsappUrl = getWhatsAppUrl(content?.whatsappNumber);
-  const socialLinks = [
-    { label: "Instagram", url: getExternalUrl(content?.instagramUrl) },
-    { label: "TikTok", url: getExternalUrl(content?.tiktokUrl) },
-    { label: "Linktree", url: getExternalUrl(content?.linktreeUrl) },
-  ].filter((link) => link.url);
+  const socialLinks = getSocialLinks(content);
 
   return (
-    <footer className="relative z-10 w-full bg-mint border-t-0 md:border-t border-outline-variant/40">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xs md:gap-gutter-md lg:gap-gutter-lg">
-        <div className="flex flex-col gap-gutter-xs">
-          <span className="font-headline text-title-md text-brand-600">
-            {content?.businessName ?? SITE.name}
-          </span>
-          {content?.address && (
-            <span className="font-body text-body-sm text-ink-variant">{content.address}</span>
-          )}
-          {content?.operatingHours && (
-            <span className="font-body text-body-sm text-ink-variant">
-              Jam operasional: {content.operatingHours}
-            </span>
-          )}
-        </div>
-        <div className="flex flex-col items-start gap-gutter-sm md:items-end">
-          {whatsappUrl ? (
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-mono-sm text-ink hover:text-brand-600">
-              WhatsApp: {content?.whatsappNumber}
-            </a>
-          ) : (
-            <Link href="/contact" className="font-body text-body-sm text-ink hover:text-brand-600">
-              Hubungi kami
+    <footer className="relative z-10 border-t border-hairline bg-canvas">
+      <div className="mx-auto max-w-7xl px-gutter-md py-10 md:px-gutter-lg lg:px-gutter-xl lg:py-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_.8fr_1fr]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <BrandCrest size={40} />
+              <div>
+                <p className="font-headline text-title-md font-bold text-brand-700">
+                  {content?.businessName ?? SITE.name}
+                </p>
+                <p className="font-body text-body-sm text-ink-variant">
+                  {content?.tagline ?? SITE.tagline}
+                </p>
+              </div>
             </Link>
-          )}
-          {socialLinks.length > 0 && (
-            <nav aria-label="Media sosial" className="flex flex-wrap gap-gutter-md">
-              {socialLinks.map((link) =>
-                link.url ? (
-                  <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="font-label text-label-sm text-ink-variant hover:text-brand-600">
-                    {link.label}
-                  </a>
-                ) : null
+
+            <div className="mt-4 space-y-1.5">
+              {content?.address && (
+                <p className="flex items-start gap-2 font-body text-body-sm text-ink-variant">
+                  <Icon name="location" size={15} className="mt-0.5 shrink-0 text-brand-500" />
+                  {content.address}
+                </p>
               )}
-            </nav>
-          )}
-          {contentError && (
-            <p role="status" className="max-w-sm text-right font-body text-body-sm text-ink-variant">
-              Informasi usaha sedang tidak tersedia.
+              {content?.operatingHours && (
+                <p className="flex items-start gap-2 font-body text-body-sm text-ink-variant">
+                  <Icon name="restaurant" size={15} className="mt-0.5 shrink-0 text-brand-500" />
+                  Jam operasional: {content.operatingHours}
+                </p>
+              )}
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 font-mono text-mono-sm text-ink transition-colors hover:text-brand-600"
+                >
+                  <Icon name="whatsapp" size={15} className="shrink-0 text-brand-500" />
+                  {content?.whatsappNumber}
+                </a>
+              )}
+            </div>
+          </div>
+
+          <nav aria-label="Navigasi footer">
+            <p className="font-label text-label-sm uppercase tracking-wider text-ink">Navigasi</p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-1">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="font-label text-label-sm uppercase tracking-wider text-ink">
+              Terhubung dengan kami
             </p>
-          )}
-          <span className="font-body text-body-sm text-ink-variant">
-            © {year} {content?.businessName ?? SITE.name}
-          </span>
+            <p className="mt-2 font-body text-body-sm leading-6 text-ink-variant">
+              Ikuti cerita, menu baru, dan dokumentasi acara kami.
+            </p>
+            <SocialLinks links={socialLinks} className="mt-3" />
+
+            {contentError && (
+              <p role="status" className="mt-4 font-body text-body-sm text-ink-variant">
+                Informasi usaha sedang tidak tersedia.
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-2 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-body text-body-sm text-ink-variant">
+            &copy; {year} {content?.businessName ?? SITE.name}. Semua hak dilindungi.
+          </p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/products"
+              className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+            >
+              Katalog
+            </Link>
+            <Link
+              href="/contact"
+              className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+            >
+              Kontak
+            </Link>
+            <Link
+              href="/dashboard"
+              className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+            >
+              Admin
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

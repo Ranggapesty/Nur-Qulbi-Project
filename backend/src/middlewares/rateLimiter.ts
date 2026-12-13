@@ -16,3 +16,11 @@ export const apiLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: MESSAGES.RATE_LIMITED },
 });
+
+export const inquiryLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: MESSAGES.RATE_LIMITED },
+});

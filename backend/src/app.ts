@@ -13,6 +13,11 @@ import authRoutes from "./modules/auth/auth.routes";
 import productsRoutes from "./modules/products/products.routes";
 import galleryRoutes from "./modules/gallery/gallery.routes";
 import contentRoutes from "./modules/content/content.routes";
+import timelineRoutes from "./modules/timeline/timeline.routes";
+import certificatesRoutes from "./modules/certificates/certificates.routes";
+import testimonialsRoutes from "./modules/testimonials/testimonials.routes";
+import faqsRoutes from "./modules/faqs/faqs.routes";
+import inquiriesRoutes from "./modules/inquiries/inquiries.routes";
 
 import { sendSuccess } from "./shared/utils/response";
 import { logger } from "./lib/logger";
@@ -47,6 +52,11 @@ export function createApp(): express.Application {
   app.use(`${API_PREFIX}/products`, productsRoutes);
   app.use(`${API_PREFIX}/gallery`, galleryRoutes);
   app.use(`${API_PREFIX}/content`, contentRoutes);
+  app.use(`${API_PREFIX}/timeline`, timelineRoutes);
+  app.use(`${API_PREFIX}/certificates`, certificatesRoutes);
+  app.use(`${API_PREFIX}/testimonials`, testimonialsRoutes);
+  app.use(`${API_PREFIX}/faqs`, faqsRoutes);
+  app.use(`${API_PREFIX}/inquiries`, inquiriesRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

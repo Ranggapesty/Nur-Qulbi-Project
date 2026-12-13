@@ -40,7 +40,7 @@ export default function GalleryPage() {
         description="Dokumentasi produk dan kegiatan Nur'Qulbi."
       />
 
-      <Container className="py-12">
+      <Container className="py-8 md:py-10">
         {loading && (
           <div className="flex justify-center py-20">
             <Spinner size="lg" label="Memuat galeri" />

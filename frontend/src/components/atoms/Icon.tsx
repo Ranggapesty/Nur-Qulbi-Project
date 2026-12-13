@@ -21,7 +21,22 @@ export type IconName =
   | "trash"
   | "verified"
   | "whatsapp"
-  | "edit";
+  | "edit"
+  | "facebook"
+  | "instagram"
+  | "tiktok"
+  | "linktree"
+  | "map"
+  | "info"
+  | "chevron-down"
+  | "chevron-up"
+  | "inbox"
+  | "package"
+  | "layout-dashboard"
+  | "log-out"
+  | "sparkles"
+  | "quote"
+  | "users";
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   name: IconName;
@@ -115,6 +130,96 @@ const paths: Record<IconName, JSX.Element> = {
       fill="currentColor"
       stroke="none"
     />
+  ),
+  facebook: (
+    <path
+      d="M14 8.5V7c0-.7.3-1 .9-1H16V3h-2.2C11.5 3 10 4.6 10 7v1.5H8V12h2v9h3v-9h2.4l.4-3.5H13Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  tiktok: (
+    <path
+      d="M16.5 3c.3 2.1 1.6 3.6 3.5 4v3c-1.3 0-2.5-.4-3.6-1.1v5.9c0 3.3-2.5 5.8-5.7 5.8S5 18.1 5 14.9c0-3 2.3-5.5 5.4-5.8v3.1c-1.4.3-2.4 1.4-2.4 2.7 0 1.6 1.2 2.8 2.8 2.8s2.8-1.2 2.8-2.8V3h2.9Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  linktree: (
+    <>
+      <circle cx="12" cy="5" r="2" />
+      <circle cx="5" cy="19" r="2" />
+      <circle cx="19" cy="19" r="2" />
+      <path d="M12 7v4m0 0-5.2 6M12 11l5.2 6" />
+    </>
+  ),
+  map: (
+    <>
+      <path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2Z" />
+      <path d="M9 3v16M15 5v16" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </>
+  ),
+  "chevron-down": <path d="m6 9 6 6 6-6" />,
+  "chevron-up": <path d="m18 15-6-6-6 6" />,
+  inbox: (
+    <>
+      <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+      <path d="M5.5 5h13l3.5 7v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7L5.5 5Z" />
+    </>
+  ),
+  package: (
+    <>
+      <path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z" />
+      <path d="M3 7.5 12 12l9-4.5M12 12v9" />
+    </>
+  ),
+  "layout-dashboard": (
+    <>
+      <rect x="3" y="3" width="7" height="9" rx="1.5" />
+      <rect x="14" y="3" width="7" height="5" rx="1.5" />
+      <rect x="14" y="11" width="7" height="10" rx="1.5" />
+      <rect x="3" y="15" width="7" height="6" rx="1.5" />
+    </>
+  ),
+  "log-out": (
+    <>
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="m16 17 5-5-5-5M21 12H9" />
+    </>
+  ),
+  sparkles: (
+    <path
+      d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Zm7 12 .9 2.3 2.3.9-2.3.9-.9 2.4-.9-2.4-2.3-.9 2.3-.9L19 15Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  quote: (
+    <path
+      d="M7.5 6C5 6 3 8 3 10.5S5 15 7.5 15c.4 0 .8 0 1.2-.1-.6 1.7-1.8 3-3.7 3.6L6 21c3.7-1 6-4.1 6-8.2C12 9.2 10.2 6 7.5 6Zm10 0C15 6 13 8 13 10.5s2 4.5 4.5 4.5c.4 0 .8 0 1.2-.1-.6 1.7-1.8 3-3.7 3.6L16 21c3.7-1 6-4.1 6-8.2C22 9.2 20.2 6 17.5 6Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  users: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
   ),
 };
 

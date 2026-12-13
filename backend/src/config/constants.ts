@@ -11,5 +11,8 @@ export const PRODUCT_CATEGORIES = [
   "other",
 ] as const;
 
+export const INQUIRY_STATUSES = ["new", "contacted", "closed"] as const;
+export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
+
 export const MAX_UPLOAD_SIZE_MB = 5;
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"] as const;

@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
-import { Text } from "@/components/atoms/Text";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Spinner } from "@/components/atoms/Spinner";
 import { productsApi } from "@/features/products/services/productsApi";
 import { Product } from "@/types/database";
@@ -32,7 +32,7 @@ export default function EditProductPage({ params }: Props) {
         if (cancelled) return;
         const found = list.find((p) => p.id === id);
         if (found) setProduct(found);
-        else setError("Product not found");
+        else setError("Produk tidak ditemukan");
       })
       .catch((err: Error) => {
         if (!cancelled) setError(err.message);
@@ -53,7 +53,7 @@ export default function EditProductPage({ params }: Props) {
       await productsApi.update(id, data);
       router.push("/dashboard/products");
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Failed to update product");
+      setError(err instanceof ApiRequestError ? err.message : "Gagal memperbarui produk");
       setSubmitting(false);
     }
   }
@@ -61,7 +61,7 @@ export default function EditProductPage({ params }: Props) {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Spinner size="lg" label="Loading product" />
+        <Spinner size="lg" label="Memuat produk" />
       </div>
     );
   }
@@ -70,7 +70,7 @@ export default function EditProductPage({ params }: Props) {
     return (
       <div className="mx-auto max-w-2xl">
         <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error ?? "Product not found"}
+          {error ?? "Produk tidak ditemukan"}
         </p>
       </div>
     );
@@ -78,12 +78,7 @@ export default function EditProductPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <Text variant="h3">Edit product</Text>
-        <Text variant="small" className="mt-1">
-          Update {product.name}. Leave the photo empty to keep the current image.
-        </Text>
-      </div>
+      <AdminPageHeader title="Edit Produk" description={`Perbarui detail ${product.name}.`} help="Biarkan foto kosong untuk mempertahankan gambar saat ini. Perubahan langsung tampil setelah disimpan." />
 
       <ProductForm
         initial={product}
@@ -94,3 +89,5 @@ export default function EditProductPage({ params }: Props) {
     </div>
   );
 }
+
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -23,7 +23,7 @@ export default function LoginPage() {
     setError(null);
 
     if (!username.trim() || !password) {
-      setError("Username and password are required");
+      setError("Username dan password wajib diisi");
       return;
     }
 
@@ -32,7 +32,7 @@ export default function LoginPage() {
       await login(username.trim(), password);
       router.replace("/dashboard");
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Login failed");
+      setError(err instanceof ApiRequestError ? err.message : "Gagal masuk. Periksa kembali data Anda.");
     } finally {
       setSubmitting(false);
     }
@@ -41,16 +41,14 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <div className="mb-6 text-center">
-        <span className="label-caps text-brand-600">Admin Access</span>
+        <span className="label-caps text-brand-600">Akses Admin</span>
         <Text
           as="h1"
           variant="h2"
           className="mt-2 font-display font-extrabold text-brand-600"
-        >
-          Sign in
-        </Text>
+        >Masuk</Text>
         <Text variant="small" className="mt-2 text-ink-variant">
-          Manage website content for Nur&apos;Qulbi Catering.
+          Kelola konten website Nur&apos;Qulbi Catering.
         </Text>
       </div>
 
@@ -88,9 +86,10 @@ export default function LoginPage() {
           loading={submitting}
         >
           {!submitting && <Icon name="check" size={16} />}
-          Sign in
+          Masuk
         </Button>
       </form>
     </AuthLayout>
   );
 }
+

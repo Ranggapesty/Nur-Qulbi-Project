@@ -14,3 +14,11 @@ export async function update(input: ContentInput) {
   await get();
   return prisma.businessProfile.update({ where: { id: MAIN_ID }, data: input });
 }
+
+export async function updateOwnerPhoto(imageFilename: string) {
+  await get();
+  return prisma.businessProfile.update({
+    where: { id: MAIN_ID },
+    data: { ownerPhotoUrl: `/uploads/${imageFilename}` },
+  });
+}
