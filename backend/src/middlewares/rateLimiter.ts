@@ -24,3 +24,11 @@ export const inquiryLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: MESSAGES.RATE_LIMITED },
 });
+
+export const uploadLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: MESSAGES.RATE_LIMITED },
+});

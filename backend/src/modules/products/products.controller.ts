@@ -18,6 +18,11 @@ export const list = asyncHandler(async (req: Request, res: Response) => {
   sendSuccess(res, products);
 });
 
+export const listAll = asyncHandler(async (_req: Request, res: Response) => {
+  const products = await productsService.listAll();
+  sendSuccess(res, products);
+});
+
 export const detail = asyncHandler(async (req: Request, res: Response) => {
   const product = await productsService.getBySlug(req.params.slug);
   sendSuccess(res, product);

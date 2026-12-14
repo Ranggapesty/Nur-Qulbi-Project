@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/fragments/EmptyState";
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { ImageLightbox, LightboxItem } from "@/components/molecules/ImageLightbox";
 import { GalleryItem } from "@/types/database";
 import { getMediaUrl } from "@/lib/utils";
@@ -58,9 +59,10 @@ export function GalleryMasonry({ items }: GalleryMasonryProps) {
               >
                 <div className="relative overflow-hidden bg-warmstone">
                   {imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <ResponsiveImage
                       src={imageUrl}
+                      mediaPath={item.imageUrl}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       alt={item.caption ?? "Foto galeri Nur'Qulbi"}
                       className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"

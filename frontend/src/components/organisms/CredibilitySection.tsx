@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Reveal } from "@/components/atoms/Reveal";
 import { ImageLightbox, LightboxItem } from "@/components/molecules/ImageLightbox";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
@@ -97,7 +98,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
             <div
               role="tablist"
               aria-label="Pilih galeri atau sertifikat"
-              className="inline-flex rounded-full border border-hairline bg-white p-1 shadow-soft"
+              className="inline-flex max-w-full overflow-x-auto rounded-full border border-hairline bg-white p-1 shadow-soft scrollbar-none"
             >
               {tabs.map((item) => {
                 const active = tab === item.value;
@@ -114,7 +115,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                     aria-controls={`credibility-panel-${item.value}`}
                     disabled={disabled}
                     onClick={() => selectTab(item.value)}
-                    className={`focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-sm uppercase tracking-wider transition-all duration-300 ${
+                    className={`focus-ring inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 font-label text-label-sm uppercase transition-all duration-300 ${
                       active
                         ? "bg-brand-600 text-white shadow-soft"
                         : "text-ink-variant hover:bg-brand-50 hover:text-brand-700"
@@ -123,7 +124,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                     <Icon name={item.icon} size={15} />
                     {item.label}
                     <span
-                      className={`rounded-full px-1.5 text-[10px] font-bold ${
+                      className={`rounded-full px-1.5 text-[11px] font-bold ${
                         active ? "bg-white/20 text-white" : "bg-warmstone text-ink-variant"
                       }`}
                     >
@@ -161,9 +162,10 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                       >
                         <div className="relative overflow-hidden bg-warmstone">
                           {imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <ResponsiveImage
                               src={imageUrl}
+                              mediaPath={item.imageUrl}
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                               alt={item.caption ?? "Foto galeri Nur'Qulbi"}
                               loading="lazy"
                               className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -209,9 +211,10 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                       >
                         <div className="relative aspect-[4/3] overflow-hidden bg-warmstone">
                           {imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <ResponsiveImage
                               src={imageUrl}
+                              mediaPath={item.imageUrl}
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                               alt={item.title}
                               loading="lazy"
                               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -221,7 +224,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                               <Icon name="verified" size={44} />
                             </div>
                           )}
-                          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-label text-[10px] uppercase tracking-wider text-brand-700 shadow-soft">
+                          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-label text-label-sm uppercase text-brand-700 shadow-soft">
                             Tersertifikasi
                           </span>
                         </div>

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { requireAuth } from "../../middlewares/requireAuth";
-import { upload } from "../../middlewares/upload";
+import { uploadLimiter } from "../../middlewares/rateLimiter";
+import { uploadImage } from "../../middlewares/upload";
 import * as contentController from "./content.controller";
 
 const router = Router();
@@ -10,7 +11,8 @@ router.put("/", requireAuth, contentController.update);
 router.post(
   "/owner-photo",
   requireAuth,
-  upload.single("image"),
+  uploadLimiter,
+  uploadImage("image"),
   contentController.uploadOwnerPhoto
 );
 

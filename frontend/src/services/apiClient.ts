@@ -1,8 +1,9 @@
 import axios, { AxiosError, AxiosInstance } from "axios";
 import { ApiResponse } from "@/types/api";
-import { TOKEN_STORAGE_KEY } from "@/lib/constants";
+import { clearSession, getStoredToken } from "@/lib/authSession";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+export const UPLOAD_TIMEOUT_MS = 60_000;
 
 export const apiClient: AxiosInstance = axios.create({
   baseURL: `${typeof window === "undefined" ? process.env.API_INTERNAL_URL ?? API_URL : API_URL}/api`,
@@ -12,13 +13,27 @@ export const apiClient: AxiosInstance = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
-    const token = window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    const token = getStoredToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
   }
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    const isLoginRequest = error.config?.url?.includes("/auth/login");
+    if (typeof window !== "undefined" && error.response?.status === 401 && !isLoginRequest) {
+      clearSession();
+      if (window.location.pathname !== "/login") {
+        window.location.assign("/login");
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 export class ApiRequestError extends Error {
   readonly status: number;
@@ -31,9 +46,14 @@ export class ApiRequestError extends Error {
   }
 }
 
-async function unwrap<T>(promise: Promise<{ data: ApiResponse<T> }>): Promise<T> {
+async function unwrap<T>(
+  promise: Promise<{ status: number; data: ApiResponse<T> | undefined }>
+): Promise<T> {
   try {
-    const { data } = await promise;
+    const { data, status } = await promise;
+    if (status === 204 || data == null) {
+      return undefined as T;
+    }
     if (!data.success) {
       throw new ApiRequestError(data.message ?? "Request failed", 400, data.details);
     }

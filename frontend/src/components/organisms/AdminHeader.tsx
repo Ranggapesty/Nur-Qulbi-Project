@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/atoms/Icon";
 import { AuthUser } from "@/types/database";
-import { TOKEN_STORAGE_KEY } from "@/lib/constants";
+import { readSession } from "@/lib/authSession";
 
 const TITLES: Record<string, string> = {
   "/dashboard": "Ringkasan",
@@ -34,19 +34,13 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
   const title = resolveTitle(pathname);
 
   useEffect(() => {
-    const raw = window.localStorage.getItem(TOKEN_STORAGE_KEY);
-    if (!raw) return;
-    try {
-      const parsed = JSON.parse(raw) as { user?: AuthUser };
-      if (parsed.user) setUser(parsed.user);
-    } catch {
-      /* ignore malformed storage */
-    }
+    const session = readSession();
+    if (session?.user) setUser(session.user);
   }, []);
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-hairline bg-white/90 px-4 backdrop-blur-md sm:px-5">
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <button
           type="button"
           onClick={onMenu}
@@ -56,14 +50,14 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
           <Icon name="menu" size={19} />
         </button>
         <div className="min-w-0">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
-            <span className="font-label text-[11px] uppercase tracking-[.14em] text-ink-variant/60">
+          <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 sm:flex">
+            <span className="font-label text-label-sm uppercase text-ink-variant/60">
               Admin
             </span>
             <span aria-hidden className="text-ink-variant/30">
               /
             </span>
-            <span className="truncate font-label text-[11px] uppercase tracking-[.14em] text-brand-600">
+            <span className="truncate font-label text-label-sm uppercase text-brand-600">
               {title}
             </span>
           </nav>
@@ -75,7 +69,7 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
         <Link
           href="/"
           target="_blank"
-          className="focus-ring hidden items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 font-label text-[11px] uppercase tracking-wider text-ink-variant transition-colors hover:border-brand-200 hover:text-brand-700 sm:inline-flex"
+          className="focus-ring hidden items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 font-label text-label-sm uppercase text-ink-variant transition-colors hover:border-brand-200 hover:text-brand-700 sm:inline-flex"
         >
           <Icon name="external-link" size={13} />
           Website

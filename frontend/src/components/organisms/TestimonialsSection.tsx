@@ -1,4 +1,5 @@
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Testimonial } from "@/types/database";
 import { getMediaUrl } from "@/lib/utils";
 
@@ -55,9 +56,10 @@ export function TestimonialsSection({ items }: { items: Testimonial[] }) {
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-outline-variant/50 pt-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-50 text-brand-700">
                     {photoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <ResponsiveImage
                         src={photoUrl}
+                        mediaPath={item.photoUrl}
+                        sizes="48px"
                         alt={item.name}
                         width={44}
                         height={44}
@@ -71,7 +73,7 @@ export function TestimonialsSection({ items }: { items: Testimonial[] }) {
                     )}
                   </span>
                   <div>
-                    <p className="font-label text-label-sm font-semibold uppercase tracking-wider text-ink">
+                    <p className="font-label text-label-sm font-semibold uppercase text-ink">
                       {item.name}
                     </p>
                     {item.event && (

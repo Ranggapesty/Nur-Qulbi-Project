@@ -3,23 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { authApi } from "../services/authApi";
 import { AuthUser } from "@/types/database";
-import { TOKEN_STORAGE_KEY } from "@/lib/constants";
-
-interface StoredSession {
-  token?: string;
-  user?: AuthUser;
-}
-
-function readSession(): StoredSession | null {
-  if (typeof window === "undefined") return null;
-  const raw = window.localStorage.getItem(TOKEN_STORAGE_KEY);
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as StoredSession;
-  } catch {
-    return null;
-  }
-}
+import { readSession } from "@/lib/authSession";
 
 export function useAuth() {
   const [user, setUser] = useState<AuthUser | null>(null);

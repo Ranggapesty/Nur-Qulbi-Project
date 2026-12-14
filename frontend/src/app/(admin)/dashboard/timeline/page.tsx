@@ -91,10 +91,13 @@ export default function AdminTimelinePage() {
   async function handleDelete() {
     if (!deleteId) return;
     setDeleting(true);
+    setError(null);
+    setNotice(null);
     try {
       await timelineApi.remove(deleteId);
       setDeleteId(null);
       await load();
+      setNotice("Riwayat berhasil dihapus.");
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Gagal menghapus riwayat");
     } finally {
@@ -111,12 +114,12 @@ export default function AdminTimelinePage() {
       />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error}
         </p>
       )}
       {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
       <form onSubmit={handleSubmit} className="surface-card space-y-4 p-5">
@@ -207,7 +210,12 @@ export default function AdminTimelinePage() {
                   <Icon name="edit" size={14} />
                   Edit
                 </Button>
-                <Button size="sm" variant="danger" onClick={() => setDeleteId(item.id)}>
+                <Button
+                  size="sm"
+                  variant="danger"
+                  onClick={() => setDeleteId(item.id)}
+                  aria-label={`Hapus riwayat ${item.title}`}
+                >
                   <Icon name="trash" size={14} />
                 </Button>
               </div>

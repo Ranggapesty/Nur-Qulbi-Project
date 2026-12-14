@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button";
@@ -90,10 +90,13 @@ export default function AdminFaqsPage() {
   async function handleDelete() {
     if (!deleteId) return;
     setDeleting(true);
+    setError(null);
+    setNotice(null);
     try {
       await faqsApi.remove(deleteId);
       setDeleteId(null);
       await load();
+      setNotice("FAQ berhasil dihapus.");
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Gagal menghapus FAQ");
     } finally {
@@ -110,12 +113,12 @@ export default function AdminFaqsPage() {
       />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error}
         </p>
       )}
       {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
       <form onSubmit={handleSubmit} className="surface-card space-y-4 p-5">
@@ -184,7 +187,12 @@ export default function AdminFaqsPage() {
                     <Icon name="edit" size={14} />
                     Edit
                   </Button>
-                  <Button size="sm" variant="danger" onClick={() => setDeleteId(item.id)}>
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    onClick={() => setDeleteId(item.id)}
+                    aria-label={`Hapus FAQ ${item.question}`}
+                  >
                     <Icon name="trash" size={14} />
                   </Button>
                 </div>

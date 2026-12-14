@@ -1,4 +1,5 @@
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Reveal } from "@/components/atoms/Reveal";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { Content, TimelineEvent } from "@/types/database";
@@ -42,7 +43,7 @@ export function AboutSection({ content, events }: AboutSectionProps) {
           />
         </Reveal>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-10">
+        <div className="mt-8 grid gap-6 md:grid-cols-[.85fr_1.15fr] md:gap-7 lg:grid-cols-[.82fr_1.18fr] lg:gap-10">
           {hasOwner && (
             <Reveal delay={80} className="lg:sticky lg:top-24 lg:self-start">
               <article
@@ -51,9 +52,10 @@ export function AboutSection({ content, events }: AboutSectionProps) {
               >
                 <div className="relative overflow-hidden rounded-xl bg-brand-50">
                   {photoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <ResponsiveImage
                       src={photoUrl}
+                      mediaPath={content?.ownerPhotoUrl}
+                      sizes="(min-width: 768px) 45vw, 100vw"
                       alt={name ? `Foto ${name}` : "Foto pemilik Nur'Qulbi"}
                       width={480}
                       height={560}
@@ -65,7 +67,7 @@ export function AboutSection({ content, events }: AboutSectionProps) {
                       <Icon name="image" size={42} />
                     </div>
                   )}
-                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 font-label text-[10px] uppercase tracking-[.14em] text-brand-700 shadow-soft backdrop-blur">
+                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 font-label text-label-sm uppercase text-brand-700 shadow-soft backdrop-blur">
                     <Icon name="quote" size={12} className="mr-1 inline" />
                     Sapa pemilik
                   </span>
@@ -84,7 +86,7 @@ export function AboutSection({ content, events }: AboutSectionProps) {
                       {name ?? "Pemilik"}
                     </p>
                     {content?.ownerTitle && (
-                      <p className="mt-0.5 font-label text-[10px] uppercase tracking-[.14em] text-brand-600">
+                      <p className="mt-0.5 font-label text-label-sm uppercase text-brand-600">
                         {content.ownerTitle}
                       </p>
                     )}
@@ -97,7 +99,7 @@ export function AboutSection({ content, events }: AboutSectionProps) {
           <div className="min-w-0">
             {historyText && (
               <Reveal delay={140}>
-                <p className="whitespace-pre-line font-body text-body-md leading-7 text-ink-variant text-pretty">
+                <p className="whitespace-pre-line font-body text-body-md text-ink-variant text-pretty">
                   {historyText}
                 </p>
               </Reveal>
@@ -114,7 +116,7 @@ export function AboutSection({ content, events }: AboutSectionProps) {
                       />
                       <article className="rounded-xl border border-hairline bg-canvas/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-soft">
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-label text-[10px] font-semibold uppercase tracking-wider text-brand-700">
+                          <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-label text-label-sm font-semibold uppercase text-brand-700">
                             {event.year}
                           </span>
                           <h3 className="font-headline text-title-md font-bold text-ink">

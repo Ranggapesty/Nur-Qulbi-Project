@@ -1,44 +1,59 @@
+import type { RequestHandler } from "express";
 import multer from "multer";
-import path from "path";
-import fs from "fs";
-import { env } from "../config/env";
 import { ALLOWED_IMAGE_TYPES, MAX_UPLOAD_SIZE_MB } from "../config/constants";
-import { ApiError } from "../shared/utils/ApiError";
+import { deleteUploadFiles, saveOptimizedImage, uploadRoot } from "../lib/imageStorage";
 import { MESSAGES } from "../shared/constants";
+import { ApiError } from "../shared/utils/ApiError";
 
-const uploadRoot = path.resolve(env.UPLOAD_DIR);
-
-if (!fs.existsSync(uploadRoot)) {
-  fs.mkdirSync(uploadRoot, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
-    cb(null, uploadRoot);
-  },
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || ".jpg";
-    const base = path
-      .basename(file.originalname, ext)
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 40);
-    const unique = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    cb(null, `${base || "image"}-${unique}${ext}`);
-  },
-});
+const storage = multer.memoryStorage();
 
 export const upload = multer({
   storage,
-  limits: { fileSize: MAX_UPLOAD_SIZE_MB * 1024 * 1024 },
+  limits: {
+    fileSize: MAX_UPLOAD_SIZE_MB * 1024 * 1024,
+    files: 1,
+    fields: 20,
+  },
   fileFilter: (_req, file, cb) => {
-    if ((ALLOWED_IMAGE_TYPES as readonly string[]).includes(file.mimetype)) {
-      cb(null, true);
-    } else {
+    if (!ALLOWED_IMAGE_TYPES.includes(file.mimetype as (typeof ALLOWED_IMAGE_TYPES)[number])) {
       cb(ApiError.badRequest(MESSAGES.UPLOAD_INVALID_TYPE));
+      return;
     }
+    cb(null, true);
   },
 });
+
+export function uploadImage(field: string): RequestHandler[] {
+  return [
+    upload.single(field),
+    async (req, res, next) => {
+      const file = req.file;
+      if (!file) {
+        next();
+        return;
+      }
+
+      try {
+        const saved = await saveOptimizedImage(file.buffer, file.originalname);
+
+        file.filename = saved.filename;
+        file.path = saved.path;
+        file.destination = uploadRoot;
+        file.mimetype = "image/webp";
+        file.size = saved.size;
+
+        res.once("finish", () => {
+          if (res.statusCode >= 400) {
+            void deleteUploadFiles(saved.files);
+          }
+        });
+
+        next();
+      } catch (error) {
+        next(error);
+      }
+    },
+  ];
+}
 
 export { uploadRoot };

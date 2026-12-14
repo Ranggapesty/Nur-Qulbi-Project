@@ -180,8 +180,8 @@ export default function DashboardContentPage() {
           role="alert"
           className={
             message.type === "success"
-              ? "sticky top-20 z-20 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 shadow-soft"
-              : "sticky top-20 z-20 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-soft"
+              ? "sticky top-20 z-20 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-body-sm text-emerald-800 shadow-soft"
+              : "sticky top-20 z-20 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-700 shadow-soft"
           }
         >
           {message.text}

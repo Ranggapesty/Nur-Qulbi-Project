@@ -1,4 +1,5 @@
 import { prisma } from "../../config/database";
+import { deleteUploadByUrl } from "../../lib/imageStorage";
 import { ApiError } from "../../shared/utils/ApiError";
 import { MESSAGES } from "../../shared/constants";
 import { CertificateInput } from "./certificates.validation";
@@ -26,7 +27,7 @@ export async function update(id: string, data: CertificateInput, imageFilename?:
   const existing = await prisma.certificate.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.CERTIFICATE_NOT_FOUND);
 
-  return prisma.certificate.update({
+  const updated = await prisma.certificate.update({
     where: { id },
     data: {
       title: data.title,
@@ -36,10 +37,17 @@ export async function update(id: string, data: CertificateInput, imageFilename?:
       ...(imageFilename ? { imageUrl: `/uploads/${imageFilename}` } : {}),
     },
   });
+
+  if (imageFilename) {
+    await deleteUploadByUrl(existing.imageUrl);
+  }
+
+  return updated;
 }
 
 export async function remove(id: string) {
   const existing = await prisma.certificate.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.CERTIFICATE_NOT_FOUND);
   await prisma.certificate.delete({ where: { id } });
+  await deleteUploadByUrl(existing.imageUrl);
 }

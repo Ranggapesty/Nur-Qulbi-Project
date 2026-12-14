@@ -15,8 +15,8 @@ async function main(): Promise<void> {
     if (!username || username.length > 100) {
       throw new Error("Set SEED_ADMIN_USERNAME (1-100 characters) with the admin password.");
     }
-    if (!password || password.length < 12 || password.length > 200) {
-      throw new Error("Set SEED_ADMIN_PASSWORD (12-200 characters) with the admin username.");
+    if (!password || password.length < 8 || password.length > 200) {
+      throw new Error("Set SEED_ADMIN_PASSWORD (8-200 characters) with the admin username.");
     }
 
     const passwordHash = await bcrypt.hash(password, 10);

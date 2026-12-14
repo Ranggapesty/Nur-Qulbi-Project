@@ -14,26 +14,33 @@ import { productsApi } from "@/features/products/services/productsApi";
 import { formatRupiah } from "@/lib/utils";
 
 export default function AdminProductsPage() {
-  const { products, loading, error, refetch } = useProducts();
+  const { products, loading, error, refetch } = useProducts({ admin: true });
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   function askDelete(id: string) {
     setDeletingId(id);
+    setActionError(null);
+    setNotice(null);
     setConfirmOpen(true);
   }
 
   async function handleDelete() {
     if (!deletingId) return;
     setBusy(true);
+    setActionError(null);
+    setNotice(null);
     try {
       await productsApi.remove(deletingId);
       await refetch();
       setConfirmOpen(false);
       setDeletingId(null);
+      setNotice("Produk berhasil dihapus.");
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Gagal menghapus produk");
+      setActionError(err instanceof Error ? err.message : "Gagal menghapus produk");
     } finally {
       setBusy(false);
     }
@@ -55,6 +62,15 @@ export default function AdminProductsPage() {
         }
       />
 
+      {actionError && (
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+          {actionError}
+        </p>
+      )}
+      {notice && (
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
+      )}
+
       {loading && (
         <div className="flex justify-center py-16">
           <Spinner size="lg" label="Memuat produk" />
@@ -62,7 +78,7 @@ export default function AdminProductsPage() {
       )}
 
       {!loading && error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{error}</p>
       )}
 
       {!loading && !error && products.length === 0 && (
@@ -79,15 +95,15 @@ export default function AdminProductsPage() {
       )}
 
       {!loading && products.length > 0 && (
-        <div className="surface-card overflow-hidden">
-          <table className="min-w-full divide-y divide-outline-variant/40 text-sm">
+        <div className="surface-card overflow-x-auto">
+          <table className="min-w-[720px] divide-y divide-outline-variant/40 text-body-sm">
             <thead className="bg-white/60">
               <tr>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Produk</th>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Kategori</th>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Harga</th>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase tracking-widest text-ink-variant">Status</th>
-                <th className="px-4 py-3 text-right font-label text-label-sm uppercase tracking-widest text-ink-variant">Aksi</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Produk</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Kategori</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Harga</th>
+                <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Status</th>
+                <th className="px-4 py-3 text-right font-label text-label-sm uppercase text-ink-variant">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/40">
@@ -120,6 +136,7 @@ export default function AdminProductsPage() {
                         size="sm"
                         variant="danger"
                         onClick={() => askDelete(product.id)}
+                        aria-label={`Hapus produk ${product.name}`}
                       >
                         <Icon name="trash" size={14} />
                       </Button>
@@ -138,7 +155,11 @@ export default function AdminProductsPage() {
         message="Tindakan ini tidak bisa dibatalkan. Produk akan dihapus dari website."
         loading={busy}
         onConfirm={handleDelete}
-        onCancel={() => setConfirmOpen(false)}
+        onCancel={() => {
+          if (busy) return;
+          setConfirmOpen(false);
+          setDeletingId(null);
+        }}
       />
     </div>
   );

@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon, IconName } from "@/components/atoms/Icon";
-import { TOKEN_STORAGE_KEY, SITE } from "@/lib/constants";
+import { SITE } from "@/lib/constants";
+import { clearSession } from "@/lib/authSession";
 import { cn } from "@/lib/utils";
 import { BrandCrest } from "./Navbar";
 import { inquiriesApi } from "@/features/inquiries/services/inquiriesApi";
@@ -37,6 +38,7 @@ const groups: NavGroup[] = [
     items: [
       { href: "/dashboard/content", label: "Profil Usaha", icon: "edit" },
       { href: "/dashboard/timeline", label: "Sejarah", icon: "sparkles" },
+      { href: "/dashboard/gallery", label: "Galeri", icon: "image" },
       { href: "/dashboard/certificates", label: "Sertifikat", icon: "verified" },
       { href: "/dashboard/testimonials", label: "Testimoni", icon: "star" },
       { href: "/dashboard/faqs", label: "FAQ", icon: "info" },
@@ -76,7 +78,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
   }, [pathname]);
 
   function handleLogout() {
-    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    clearSession();
     router.replace("/login");
   }
 
@@ -92,13 +94,13 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-hairline bg-white transition-transform duration-300 ease-out md:sticky md:top-0 md:z-30 md:h-screen md:w-64 md:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-hairline bg-white transition-transform duration-300 ease-out md:sticky md:top-0 md:z-30 md:h-screen md:w-64 md:max-w-none md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
         aria-label="Navigasi admin"
       >
         <div className="flex h-16 items-center gap-2.5 border-b border-hairline px-4">
-          <BrandCrest size={30} />
+          <BrandCrest size={32} />
           <div className="min-w-0 flex-1">
             <p className="truncate font-headline text-title-md font-bold text-brand-700">
               {SITE.name}
@@ -118,7 +120,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
         <nav className="flex-1 space-y-3 overflow-y-auto p-3" aria-label="Admin">
           {groups.map((group) => (
             <div key={group.title}>
-              <p className="px-3 pb-1 pt-1.5 font-label text-[11px] uppercase tracking-[.14em] text-ink-variant/60">
+              <p className="px-3 pb-1 pt-1.5 font-label text-label-sm uppercase text-ink-variant/60">
                 {group.title}
               </p>
               <div className="space-y-0.5">

@@ -1,4 +1,5 @@
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Content } from "@/types/database";
 import { getMediaUrl } from "@/lib/utils";
 
@@ -21,9 +22,10 @@ export function OwnerSection({ content }: { content: Content | null }) {
           <div className="absolute inset-4 rounded-[2rem] bg-brand-200/40 blur-2xl" />
           <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-brand-50 shadow-[0_30px_80px_-40px_rgba(0,70,44,.45)]">
             {photoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <ResponsiveImage
                 src={photoUrl}
+                mediaPath={content?.ownerPhotoUrl}
+                sizes="(min-width: 768px) 45vw, 100vw"
                 alt={name ? `Foto ${name}` : "Foto pemilik Nur'Qulbi"}
                 width={480}
                 height={560}
@@ -58,7 +60,7 @@ export function OwnerSection({ content }: { content: Content | null }) {
           <div className="mt-6">
             <p className="font-headline text-headline-md text-ink">{name ?? "Pemilik"}</p>
             {content?.ownerTitle && (
-              <p className="mt-1 font-label text-label-sm uppercase tracking-wider text-brand-600">
+              <p className="mt-1 font-label text-label-sm uppercase text-brand-600">
                 {content.ownerTitle}
               </p>
             )}

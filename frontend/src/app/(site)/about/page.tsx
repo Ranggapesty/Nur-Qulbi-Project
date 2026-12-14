@@ -43,7 +43,7 @@ export default async function AboutPage() {
 
       {error && (
         <Container className="pt-5">
-          <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 font-body text-body-sm text-red-700">
             {error}
           </p>
         </Container>
@@ -121,7 +121,7 @@ export default async function AboutPage() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Link
                     href="/#peminat"
-                    className="focus-ring inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-label text-label-sm uppercase tracking-wider text-brand-700 transition-transform duration-300 hover:-translate-y-0.5"
+                    className="focus-ring inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-label text-label-sm uppercase text-brand-700 transition-transform duration-300 hover:-translate-y-0.5"
                   >
                     Isi formulir
                     <Icon name="arrow-right" size={15} />

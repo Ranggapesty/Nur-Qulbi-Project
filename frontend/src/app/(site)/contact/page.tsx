@@ -24,7 +24,7 @@ export default async function ContactPage() {
       {error && (
         <p
           role="alert"
-          className="mx-auto mt-5 max-w-3xl rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mx-auto mt-5 max-w-3xl rounded-lg bg-red-50 px-4 py-3 font-body text-body-sm text-red-700"
         >
           {error}
         </p>

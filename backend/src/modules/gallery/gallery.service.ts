@@ -1,4 +1,5 @@
 import { prisma } from "../../config/database";
+import { deleteUploadByUrl } from "../../lib/imageStorage";
 import { ApiError } from "../../shared/utils/ApiError";
 import { MESSAGES } from "../../shared/constants";
 import { GalleryInput } from "./gallery.validation";
@@ -24,7 +25,7 @@ export async function update(id: string, data: GalleryInput, imageFilename?: str
   const existing = await prisma.gallery.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.GALLERY_NOT_FOUND);
 
-  return prisma.gallery.update({
+  const updated = await prisma.gallery.update({
     where: { id },
     data: {
       caption: data.caption ?? existing.caption,
@@ -32,10 +33,17 @@ export async function update(id: string, data: GalleryInput, imageFilename?: str
       ...(imageFilename ? { imageUrl: `/uploads/${imageFilename}` } : {}),
     },
   });
+
+  if (imageFilename) {
+    await deleteUploadByUrl(existing.imageUrl);
+  }
+
+  return updated;
 }
 
 export async function remove(id: string) {
   const existing = await prisma.gallery.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.GALLERY_NOT_FOUND);
   await prisma.gallery.delete({ where: { id } });
+  await deleteUploadByUrl(existing.imageUrl);
 }

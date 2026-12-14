@@ -188,7 +188,7 @@ export function InquiryFormCard({ content }: { content: Content | null }) {
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+            <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 font-body text-body-sm text-red-700">
               {error}
             </p>
           )}

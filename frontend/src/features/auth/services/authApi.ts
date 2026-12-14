@@ -1,14 +1,11 @@
 import { http } from "@/services/apiClient";
 import { AuthUser, LoginResponse } from "@/types/database";
-import { TOKEN_STORAGE_KEY } from "@/lib/constants";
+import { clearSession, saveSession } from "@/lib/authSession";
 
 export const authApi = {
   login: async (username: string, password: string) => {
     const data = await http.post<LoginResponse>("/auth/login", { username, password });
-    window.localStorage.setItem(
-      TOKEN_STORAGE_KEY,
-      JSON.stringify({ token: data.token, user: data.user })
-    );
+    saveSession(data.token, data.user);
     return data;
   },
 
@@ -16,7 +13,7 @@ export const authApi = {
     try {
       await http.post("/auth/logout");
     } finally {
-      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+      clearSession();
     }
   },
 

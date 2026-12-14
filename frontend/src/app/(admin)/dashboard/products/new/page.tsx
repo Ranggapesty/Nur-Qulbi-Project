@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -29,7 +29,7 @@ export default function NewProductPage() {
       <AdminPageHeader title="Produk Baru" description="Tambahkan menu atau paket baru ke katalog." help="Hanya nama yang wajib. Lengkapi harga, kategori, dan foto agar produk mudah dipesan. Simpan sebagai Draft jika belum siap tayang." />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error}
         </p>
       )}

@@ -38,7 +38,7 @@ export function createApp(): express.Application {
   app.use(express.urlencoded({ extended: true }));
 
   // Persistent uploaded images (photos survive container restarts via volume)
-  app.use("/uploads", express.static(path.resolve(uploadRoot), { maxAge: "7d", immutable: true }));
+  app.use("/uploads", express.static(path.resolve(uploadRoot), { maxAge: "1y", immutable: true }));
 
   app.use(apiLimiter);
 

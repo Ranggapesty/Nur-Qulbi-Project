@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/database";
+import { deleteUploadByUrl } from "../../lib/imageStorage";
 import { ApiError } from "../../shared/utils/ApiError";
 import { MESSAGES } from "../../shared/constants";
 import { slugify } from "../../shared/utils/slugify";
@@ -45,6 +46,14 @@ export async function listPublished(query: unknown) {
 
   const products = await prisma.product.findMany({
     where,
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+  });
+
+  return products.map(serialize);
+}
+
+export async function listAll() {
+  const products = await prisma.product.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
   });
 
@@ -101,6 +110,10 @@ export async function update(id: string, data: ProductInput, imageFilename?: str
     },
   });
 
+  if (imageFilename) {
+    await deleteUploadByUrl(existing.imageUrl);
+  }
+
   return serialize(updated);
 }
 
@@ -108,4 +121,5 @@ export async function remove(id: string) {
   const existing = await prisma.product.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.PRODUCT_NOT_FOUND);
   await prisma.product.delete({ where: { id } });
+  await deleteUploadByUrl(existing.imageUrl);
 }

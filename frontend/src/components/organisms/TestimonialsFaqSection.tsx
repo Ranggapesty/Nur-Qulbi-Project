@@ -1,4 +1,5 @@
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Reveal } from "@/components/atoms/Reveal";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { Content, FaqItem, Testimonial } from "@/types/database";
@@ -102,9 +103,10 @@ export function TestimonialsFaqSection({
                         <figcaption className="mt-3.5 flex items-center gap-2.5 border-t border-hairline pt-3">
                           <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-50 text-brand-700">
                             {photoUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
+                              <ResponsiveImage
                                 src={photoUrl}
+                                mediaPath={item.photoUrl}
+                                sizes="40px"
                                 alt={item.name}
                                 width={36}
                                 height={36}
@@ -118,7 +120,7 @@ export function TestimonialsFaqSection({
                             )}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate font-label text-label-sm font-semibold uppercase tracking-wider text-ink">
+                            <p className="truncate font-label text-label-sm font-semibold uppercase text-ink">
                               {item.name}
                             </p>
                             {item.event && (

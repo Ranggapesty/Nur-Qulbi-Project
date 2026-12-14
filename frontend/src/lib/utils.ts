@@ -1,6 +1,36 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 import { API_URL } from "@/services/apiClient";
+
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "display-lg",
+            "display-md",
+            "display-lg-mobile",
+            "headline-lg",
+            "headline-md",
+            "title-md",
+            "title-sm",
+            "body-md",
+            "body-sm",
+            "label-lg",
+            "label-sm",
+            "mono-sm",
+          ],
+        },
+      ],
+      "font-family": [
+        {
+          font: ["display", "headline", "body", "title", "label", "mono", "sans"],
+        },
+      ],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
@@ -13,6 +43,18 @@ export function formatRupiah(value: number | null | undefined): string {
     currency: "IDR",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+export function parseRupiahInput(value: string | number | null | undefined): string {
+  return String(value ?? "")
+    .replace(/\D/g, "")
+    .replace(/^0+(?=\d)/, "");
+}
+
+export function formatRupiahInput(value: string | number | null | undefined): string {
+  const digits = parseRupiahInput(value);
+  if (!digits) return "";
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
 export function formatDate(value: string | Date): string {
@@ -32,6 +74,17 @@ export function getMediaUrl(path: string | null | undefined): string | null {
   } catch {
     return null;
   }
+}
+
+export function getMediaSrcSet(path: string | null | undefined): string | null {
+  if (!path || !path.startsWith("/uploads/") || !/\.webp$/i.test(path)) return null;
+
+  const masterUrl = getMediaUrl(path);
+  if (!masterUrl) return null;
+
+  const baseUrl = masterUrl.replace(/\.webp$/i, "");
+  const variants = [320, 640, 1200].map((width) => `${baseUrl}-${width}.webp ${width}w`);
+  return [...variants, `${masterUrl} 1920w`].join(", ");
 }
 
 export function getExternalUrl(value: string | null | undefined): string | null {

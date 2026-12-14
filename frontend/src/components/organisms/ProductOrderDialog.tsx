@@ -53,7 +53,7 @@ export function ProductOrderDialog({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="font-label text-label-sm uppercase tracking-widest text-brand-600">
+            <span className="font-label text-label-sm uppercase text-brand-600">
               Pesan langsung
             </span>
             <h2 id="product-order-title" className="mt-2 font-headline text-headline-md">
@@ -110,7 +110,7 @@ export function ProductOrderDialog({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-label text-label-sm uppercase tracking-widest text-white transition-colors hover:bg-brand-700"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-label text-label-sm uppercase text-white transition-colors hover:bg-brand-700"
             >
               <Icon name="whatsapp" size={18} />
               Lanjutkan ke WhatsApp

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -78,7 +78,7 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
           />
           <Link
             href="/products"
-            className="focus-ring inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-hairline bg-white px-4 py-2.5 font-label text-label-sm uppercase tracking-wider text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 md:self-auto"
+            className="focus-ring inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-hairline bg-white px-4 py-2.5 font-label text-label-sm uppercase text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 md:self-auto"
           >
             Lihat katalog lengkap
             <Icon name="arrow-right" size={15} />
@@ -87,12 +87,12 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
 
         {products.length > 0 && (
           <Reveal delay={80} className="mt-6">
-            <nav aria-label="Filter kategori produk" className="flex flex-wrap gap-2">
+            <nav aria-label="Filter kategori produk" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               <button
                 type="button"
                 aria-pressed={category === "all"}
                 onClick={() => setCategory("all")}
-                className={`focus-ring rounded-full px-4 py-2 font-label text-label-sm uppercase tracking-wider transition-all duration-300 ${
+                className={`focus-ring shrink-0 rounded-full px-4 py-2 font-label text-label-sm uppercase transition-all duration-300 ${
                   category === "all"
                     ? "bg-brand-600 text-white shadow-soft"
                     : "border border-hairline bg-white text-ink-variant hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
@@ -106,7 +106,7 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
                   type="button"
                   aria-pressed={category === option.value}
                   onClick={() => setCategory(option.value)}
-                  className={`focus-ring rounded-full px-4 py-2 font-label text-label-sm uppercase tracking-wider transition-all duration-300 ${
+                  className={`focus-ring shrink-0 rounded-full px-4 py-2 font-label text-label-sm uppercase transition-all duration-300 ${
                     category === option.value
                       ? "bg-brand-600 text-white shadow-soft"
                       : "border border-hairline bg-white text-ink-variant hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"

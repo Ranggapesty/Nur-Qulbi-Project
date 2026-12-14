@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -56,7 +56,7 @@ export default function LoginPage() {
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-700"
           >
             {error}
           </p>
@@ -82,7 +82,7 @@ export default function LoginPage() {
 
         <Button
           type="submit"
-          className="w-full rounded-full py-3 font-label text-label-sm uppercase tracking-widest"
+          className="w-full rounded-full py-3 font-label text-label-sm uppercase"
           loading={submitting}
         >
           {!submitting && <Icon name="check" size={16} />}

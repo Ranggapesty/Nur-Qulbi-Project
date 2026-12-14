@@ -1,10 +1,11 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { type ChangeEvent, FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
 import { Spinner } from "@/components/atoms/Spinner";
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { FormField } from "@/components/molecules/FormField";
@@ -12,6 +13,7 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { CertificatePayload, certificatesApi } from "@/features/certificates/services/certificatesApi";
 import { Certificate } from "@/types/database";
 import { ApiRequestError } from "@/services/apiClient";
+import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageUpload";
 import { getMediaUrl } from "@/lib/utils";
 
 const emptyForm: CertificatePayload = { title: "", issuer: "", issuedYear: "", sortOrder: "0" };
@@ -46,6 +48,25 @@ export default function AdminCertificatesPage() {
 
   function update<K extends keyof CertificatePayload>(key: K, value: CertificatePayload[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const selected = event.target.files?.[0];
+    if (!selected) {
+      update("image", undefined);
+      return;
+    }
+
+    const validationError = validateImageFile(selected);
+    if (validationError) {
+      setError(validationError);
+      update("image", undefined);
+      event.target.value = "";
+      return;
+    }
+
+    setError(null);
+    update("image", selected);
   }
 
   function reset() {
@@ -98,10 +119,13 @@ export default function AdminCertificatesPage() {
   async function handleDelete() {
     if (!deleteId) return;
     setDeleting(true);
+    setError(null);
+    setNotice(null);
     try {
       await certificatesApi.remove(deleteId);
       setDeleteId(null);
       await load();
+      setNotice("Sertifikat berhasil dihapus.");
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Gagal menghapus sertifikat");
     } finally {
@@ -118,12 +142,12 @@ export default function AdminCertificatesPage() {
       />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error}
         </p>
       )}
       {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
       <form onSubmit={handleSubmit} className="surface-card space-y-4 p-5">
@@ -176,7 +200,7 @@ export default function AdminCertificatesPage() {
         <div className="space-y-1.5">
           <label
             htmlFor="certificate-image"
-            className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+            className="block font-label text-label-sm uppercase text-ink-variant"
           >
             Foto sertifikat {editingId ? "(opsional)" : "*"}
           </label>
@@ -184,8 +208,8 @@ export default function AdminCertificatesPage() {
             ref={fileRef}
             id="certificate-image"
             type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(e) => update("image", e.target.files?.[0])}
+            accept={IMAGE_ACCEPT_ATTRIBUTE}
+            onChange={handleImageChange}
             className="block w-full font-body text-body-sm text-ink-variant file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-label file:text-label-sm file:uppercase file:text-brand-600 hover:file:bg-mint"
           />
         </div>
@@ -211,8 +235,14 @@ export default function AdminCertificatesPage() {
               <div key={item.id} className="surface-card overflow-hidden">
                 <div className="aspect-[3/4] bg-white">
                   {imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={imageUrl} alt={item.title} className="h-full w-full object-cover" />
+                    <ResponsiveImage
+                      src={imageUrl}
+                      mediaPath={item.imageUrl}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
                   ) : (
                     <div className="grid h-full w-full place-items-center text-ink-variant">
                       <Icon name="image" size={28} />
@@ -231,7 +261,12 @@ export default function AdminCertificatesPage() {
                       <Icon name="edit" size={14} />
                       Edit
                     </Button>
-                    <Button size="sm" variant="danger" onClick={() => setDeleteId(item.id)}>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      onClick={() => setDeleteId(item.id)}
+                      aria-label={`Hapus sertifikat ${item.title}`}
+                    >
                       <Icon name="trash" size={14} />
                     </Button>
                   </div>

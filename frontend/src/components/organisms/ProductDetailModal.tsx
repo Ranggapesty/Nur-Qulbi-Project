@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { formatRupiah, getMediaUrl } from "@/lib/utils";
 import { useDetailModal } from "@/features/showcase/detailModal";
 
@@ -47,9 +48,10 @@ export function ProductDetailModal() {
           <div className="flex items-center gap-gutter-sm md:gap-gutter-md">
             <div className="dish-3d w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 overflow-hidden rounded-full ring-2 ring-brand-600 bg-white shrink-0">
               {imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <ResponsiveImage
                   src={imageUrl}
+                  mediaPath={product.imageUrl}
+                  sizes="80px"
                   alt={product.name}
                   className="h-full w-full object-cover"
                 />

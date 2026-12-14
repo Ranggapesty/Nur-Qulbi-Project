@@ -1,11 +1,12 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { type ChangeEvent, FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
 import { Spinner } from "@/components/atoms/Spinner";
 import { Icon } from "@/components/atoms/Icon";
 import { Badge } from "@/components/atoms/Badge";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
@@ -13,6 +14,7 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { TestimonialPayload, testimonialsApi } from "@/features/testimonials/services/testimonialsApi";
 import { Testimonial } from "@/types/database";
 import { ApiRequestError } from "@/services/apiClient";
+import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageUpload";
 import { getMediaUrl } from "@/lib/utils";
 
 const emptyForm: TestimonialPayload = {
@@ -54,6 +56,25 @@ export default function AdminTestimonialsPage() {
 
   function update<K extends keyof TestimonialPayload>(key: K, value: TestimonialPayload[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const selected = event.target.files?.[0];
+    if (!selected) {
+      update("photo", undefined);
+      return;
+    }
+
+    const validationError = validateImageFile(selected);
+    if (validationError) {
+      setError(validationError);
+      update("photo", undefined);
+      event.target.value = "";
+      return;
+    }
+
+    setError(null);
+    update("photo", selected);
   }
 
   function reset() {
@@ -104,10 +125,13 @@ export default function AdminTestimonialsPage() {
   async function handleDelete() {
     if (!deleteId) return;
     setDeleting(true);
+    setError(null);
+    setNotice(null);
     try {
       await testimonialsApi.remove(deleteId);
       setDeleteId(null);
       await load();
+      setNotice("Testimoni berhasil dihapus.");
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Gagal menghapus testimoni");
     } finally {
@@ -124,12 +148,12 @@ export default function AdminTestimonialsPage() {
       />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error}
         </p>
       )}
       {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
       <form onSubmit={handleSubmit} className="surface-card space-y-4 p-5">
@@ -162,7 +186,7 @@ export default function AdminTestimonialsPage() {
           <div className="space-y-1.5">
             <label
               htmlFor="rating"
-              className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+              className="block font-label text-label-sm uppercase text-ink-variant"
             >
               Rating
             </label>
@@ -205,7 +229,7 @@ export default function AdminTestimonialsPage() {
           <div className="space-y-1.5">
             <label
               htmlFor="testimonial-photo"
-              className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+              className="block font-label text-label-sm uppercase text-ink-variant"
             >
               Foto pembeli (opsional)
             </label>
@@ -213,8 +237,8 @@ export default function AdminTestimonialsPage() {
               ref={fileRef}
               id="testimonial-photo"
               type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(e) => update("photo", e.target.files?.[0])}
+              accept={IMAGE_ACCEPT_ATTRIBUTE}
+              onChange={handleImageChange}
               className="block w-full font-body text-body-sm text-ink-variant file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-label file:text-label-sm file:uppercase file:text-brand-600 hover:file:bg-mint"
             />
             <p className="font-body text-body-sm text-ink-variant">
@@ -254,8 +278,14 @@ export default function AdminTestimonialsPage() {
                 <div className="flex items-center gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-brand-700">
                     {photoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={photoUrl} alt={item.name} className="h-full w-full object-cover" />
+                      <ResponsiveImage
+                        src={photoUrl}
+                        mediaPath={item.photoUrl}
+                        sizes="48px"
+                        alt={item.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
                     ) : (
                       <span className="font-headline text-headline-md">
                         {item.name.charAt(0).toUpperCase()}
@@ -286,7 +316,12 @@ export default function AdminTestimonialsPage() {
                     <Icon name="edit" size={14} />
                     Edit
                   </Button>
-                  <Button size="sm" variant="danger" onClick={() => setDeleteId(item.id)}>
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    onClick={() => setDeleteId(item.id)}
+                    aria-label={`Hapus testimoni ${item.name}`}
+                  >
                     <Icon name="trash" size={14} />
                   </Button>
                 </div>

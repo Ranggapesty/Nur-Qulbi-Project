@@ -71,7 +71,7 @@ export function StoreInfoSection({ content }: { content: Content | null }) {
                   href={mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 font-label text-label-sm uppercase tracking-wider text-white transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 font-label text-label-sm uppercase text-white transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   Buka di Google Maps
                   <Icon name="external-link" size={15} />
@@ -92,7 +92,7 @@ export function StoreInfoSection({ content }: { content: Content | null }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-wider text-brand-600 transition-colors hover:text-brand-800"
+                  className="mt-4 inline-flex items-center gap-2 font-label text-label-sm uppercase text-brand-600 transition-colors hover:text-brand-800"
                 >
                   Chat WhatsApp
                   <Icon name="arrow-right" size={16} />
@@ -114,9 +114,9 @@ export function StoreInfoSection({ content }: { content: Content | null }) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-full border border-outline-variant bg-white px-4 py-2.5 font-label text-label-sm uppercase tracking-wider text-ink transition-all hover:-translate-y-1 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                      className="group inline-flex items-center gap-2 rounded-full border border-outline-variant bg-white px-4 py-2.5 font-label text-label-sm uppercase text-ink transition-all hover:-translate-y-1 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
                     >
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-50 text-[10px] font-bold text-brand-700 transition-colors group-hover:bg-white">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-50 text-[11px] font-bold text-brand-700 transition-colors group-hover:bg-white">
                         {link.shortLabel}
                       </span>
                       {link.label}

@@ -1,4 +1,5 @@
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Certificate } from "@/types/database";
 import { getMediaUrl } from "@/lib/utils";
 
@@ -40,9 +41,10 @@ export function CertificatesSection({ items }: { items: Certificate[] }) {
               >
                 <div className="relative aspect-[3/4] overflow-hidden bg-warmstone">
                   {imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <ResponsiveImage
                       src={imageUrl}
+                      mediaPath={item.imageUrl}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       alt={item.title}
                       loading="lazy"
                       className="h-full w-full object-cover"

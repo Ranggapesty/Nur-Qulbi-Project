@@ -19,8 +19,8 @@ export function ConfirmDialog({
   open,
   title,
   message,
-  confirmLabel = "Delete",
-  cancelLabel = "Cancel",
+  confirmLabel = "Hapus",
+  cancelLabel = "Batal",
   loading,
   onConfirm,
   onCancel,
@@ -29,7 +29,11 @@ export function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/40" onClick={onCancel} aria-hidden />
+      <div
+        className="absolute inset-0 bg-black/40"
+        onClick={loading ? undefined : onCancel}
+        aria-hidden
+      />
       <div
         role="dialog"
         aria-modal

@@ -28,7 +28,7 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
       <div className={cn("space-y-1.5", className)}>
         <label
           htmlFor={fieldId}
-          className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+          className="block font-label text-label-sm uppercase text-ink-variant"
         >
           {label}
           {required && <span className="ml-0.5 text-red-500">*</span>}
@@ -42,7 +42,7 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
           {...props}
         />
         {error && (
-          <p id={`${fieldId}-error`} className="text-xs text-red-600">
+          <p id={`${fieldId}-error`} className="font-body text-body-sm text-red-600">
             {error}
           </p>
         )}
@@ -60,7 +60,7 @@ export const FormTextareaField = forwardRef<HTMLTextAreaElement, FormTextareaFie
       <div className={cn("space-y-1.5", className)}>
         <label
           htmlFor={fieldId}
-          className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+          className="block font-label text-label-sm uppercase text-ink-variant"
         >
           {label}
           {required && <span className="ml-0.5 text-red-500">*</span>}
@@ -79,7 +79,7 @@ export const FormTextareaField = forwardRef<HTMLTextAreaElement, FormTextareaFie
           {...props}
         />
         {error && (
-          <p id={`${fieldId}-error`} className="text-xs text-red-600">
+          <p id={`${fieldId}-error`} className="font-body text-body-sm text-red-600">
             {error}
           </p>
         )}

@@ -2,14 +2,13 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { TOKEN_STORAGE_KEY } from "@/lib/constants";
+import { getStoredToken } from "@/lib/authSession";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    const token = window.localStorage.getItem(TOKEN_STORAGE_KEY);
-    if (!token) {
+    if (!getStoredToken()) {
       router.replace("/login");
     }
   }, [router]);

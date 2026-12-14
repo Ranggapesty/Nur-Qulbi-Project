@@ -1,4 +1,4 @@
-import { http } from "@/services/apiClient";
+import { http, UPLOAD_TIMEOUT_MS } from "@/services/apiClient";
 import { Certificate } from "@/types/database";
 
 export interface CertificatePayload {
@@ -25,11 +25,13 @@ export const certificatesApi = {
   create: (payload: CertificatePayload) =>
     http.post<Certificate>("/certificates", toFormData(payload), {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: UPLOAD_TIMEOUT_MS,
     }),
 
   update: (id: string, payload: CertificatePayload) =>
     http.put<Certificate>(`/certificates/${id}`, toFormData(payload), {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: UPLOAD_TIMEOUT_MS,
     }),
 
   remove: (id: string) => http.delete<void>(`/certificates/${id}`),

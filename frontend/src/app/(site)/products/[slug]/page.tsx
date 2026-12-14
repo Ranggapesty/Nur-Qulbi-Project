@@ -5,6 +5,7 @@ import { Badge } from "@/components/atoms/Badge";
 import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
 import { Icon } from "@/components/atoms/Icon";
+import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Reveal } from "@/components/atoms/Reveal";
 import { ProductDetailActions } from "@/components/organisms/ProductDetailActions";
 import { productsApi } from "@/features/products/services/productsApi";
@@ -131,9 +132,10 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="surface-card overflow-hidden p-2.5 sm:p-3">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-mint">
                   {imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <ResponsiveImage
                       src={imageUrl}
+                      mediaPath={product.imageUrl}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       alt={product.name}
                       width={800}
                       height={600}

@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <div className={cn("mb-10 max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
-        <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-brand-600">
+        <span className="mb-2 block font-label text-label-sm uppercase text-brand-600">
           {eyebrow}
         </span>
       )}

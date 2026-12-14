@@ -1,4 +1,5 @@
 import { prisma } from "../../config/database";
+import { deleteUploadByUrl } from "../../lib/imageStorage";
 import { ApiError } from "../../shared/utils/ApiError";
 import { MESSAGES } from "../../shared/constants";
 import { TestimonialInput } from "./testimonials.validation";
@@ -34,7 +35,7 @@ export async function update(id: string, data: TestimonialInput, photoFilename?:
   const existing = await prisma.testimonial.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.TESTIMONIAL_NOT_FOUND);
 
-  return prisma.testimonial.update({
+  const updated = await prisma.testimonial.update({
     where: { id },
     data: {
       name: data.name,
@@ -46,10 +47,17 @@ export async function update(id: string, data: TestimonialInput, photoFilename?:
       ...(photoFilename ? { photoUrl: `/uploads/${photoFilename}` } : {}),
     },
   });
+
+  if (photoFilename) {
+    await deleteUploadByUrl(existing.photoUrl);
+  }
+
+  return updated;
 }
 
 export async function remove(id: string) {
   const existing = await prisma.testimonial.findUnique({ where: { id } });
   if (!existing) throw ApiError.notFound(MESSAGES.TESTIMONIAL_NOT_FOUND);
   await prisma.testimonial.delete({ where: { id } });
+  await deleteUploadByUrl(existing.photoUrl);
 }

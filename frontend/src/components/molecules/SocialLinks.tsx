@@ -36,7 +36,7 @@ export function SocialLinks({
   if (links.length === 0) return null;
 
   const boxSize = size === "sm" ? "h-9 w-9" : "h-10 w-10";
-  const iconSize = size === "sm" ? 16 : 18;
+  const iconSize = size === "sm" ? 17 : 19;
 
   return (
     <ul className={cn("flex flex-wrap items-center gap-2.5", className)}>
@@ -59,7 +59,7 @@ export function SocialLinks({
           >
             <Icon name={link.icon} size={iconSize} />
             {variant === "pills" && (
-              <span className="font-label text-label-sm uppercase tracking-wider">
+              <span className="font-label text-label-sm uppercase">
                 {link.label}
               </span>
             )}

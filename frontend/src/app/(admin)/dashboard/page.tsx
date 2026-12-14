@@ -30,11 +30,11 @@ const GUIDE_STEPS = [
     icon: "quote" as const,
   },
   {
-    title: "Tambahkan konten kepercayaan",
-    description: "Unggah sertifikat, testimoni pelanggan, dan pertanyaan umum (FAQ).",
-    href: "/dashboard/testimonials",
-    cta: "Kelola konten",
-    icon: "star" as const,
+    title: "Lengkapi galeri & konten kepercayaan",
+    description: "Unggah foto galeri, sertifikat, testimoni pelanggan, dan pertanyaan umum.",
+    href: "/dashboard/gallery",
+    cta: "Kelola galeri",
+    icon: "image" as const,
   },
   {
     title: "Publikasikan produk",
@@ -65,7 +65,7 @@ const STATUS_TONE: Record<Inquiry["status"], "warning" | "brand" | "success"> = 
 };
 
 export default function DashboardOverviewPage() {
-  const { products, loading } = useProducts({ enabled: true });
+  const { products, loading } = useProducts({ admin: true, enabled: true });
   const { content } = useContent();
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
 
@@ -257,7 +257,7 @@ export default function DashboardOverviewPage() {
                       <p className="truncate font-body text-body-sm font-medium text-ink">
                         {item.name}
                       </p>
-                      <p className="truncate font-body text-[12px] text-ink-variant">
+                      <p className="truncate font-body text-body-sm text-ink-variant">
                         {item.productName ?? "Konsultasi umum"}
                       </p>
                     </div>

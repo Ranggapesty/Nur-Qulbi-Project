@@ -69,7 +69,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Initial Admin Setup
 
-For a fresh database, copy the root `.env.example` to `.env` and set a private `SEED_ADMIN_PASSWORD` with at least 12 characters before starting Docker. Then initialize the database:
+For a fresh database, copy the root `.env.example` to `.env` and set a private `SEED_ADMIN_PASSWORD` with at least 8 characters before starting Docker. Then initialize the database:
 
 ```bash
 docker compose up -d --build

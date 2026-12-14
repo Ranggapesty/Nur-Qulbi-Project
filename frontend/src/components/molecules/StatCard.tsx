@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactNode, useEffect, useRef, useState } from "react";
-import { Text } from "@/components/atoms/Text";
 import { cn } from "@/lib/utils";
 
 export interface StatCardProps {
@@ -59,7 +58,7 @@ export function StatCard({ label, value, icon, hint, className }: StatCardProps)
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="font-label text-[11px] uppercase tracking-[.13em] text-ink-variant/70">
+        <span className="font-label text-label-sm uppercase text-ink-variant/70">
           {label}
         </span>
         {icon && (
@@ -68,9 +67,9 @@ export function StatCard({ label, value, icon, hint, className }: StatCardProps)
           </span>
         )}
       </div>
-      <Text variant="h3" className="mt-2 font-headline text-[26px] font-bold tabular-nums text-ink">
+      <p className="mt-2 font-display text-headline-md font-bold tabular-nums text-ink">
         {display}
-      </Text>
+      </p>
       {hint && (
         <span className="mt-0.5 block font-body text-body-sm text-ink-variant">{hint}</span>
       )}

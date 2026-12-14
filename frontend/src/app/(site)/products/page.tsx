@@ -42,12 +42,12 @@ export default function ProductsPage() {
             className="[&_input]:h-11 [&_input]:rounded-full [&_input]:border-hairline [&_input]:bg-canvas [&_input]:pl-10 focus-within:[&_input]:border-brand-400"
           />
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setCategory("")}
               className={cn(
-                "focus-ring inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-label-sm uppercase tracking-wider transition-all duration-300",
+                "focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-label-sm uppercase transition-all duration-300",
                 category === ""
                   ? "bg-brand-600 text-white shadow-soft"
                   : "border border-hairline bg-white text-ink-variant hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
@@ -61,7 +61,7 @@ export default function ProductsPage() {
                 type="button"
                 onClick={() => setCategory(category === item.value ? "" : item.value)}
                 className={cn(
-                  "focus-ring rounded-full px-3.5 py-1.5 font-label text-label-sm uppercase tracking-wider transition-all duration-300",
+                  "focus-ring shrink-0 rounded-full px-3.5 py-1.5 font-label text-label-sm uppercase transition-all duration-300",
                   category === item.value
                     ? "bg-brand-600 text-white shadow-soft"
                     : "border border-hairline bg-white text-ink-variant hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
@@ -73,18 +73,18 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <p className="font-body text-body-sm text-ink-variant">
             {loading ? "Memuat produk..." : `${visibleProducts.length} produk ditemukan`}
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 font-label text-label-sm uppercase tracking-wider text-brand-700">
-            <Icon name="whatsapp" size={13} />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 font-label text-label-sm uppercase text-brand-700">
+            <Icon name="whatsapp" size={15} />
             Order via WhatsApp
           </span>
         </div>
 
         {error && (
-          <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 font-body text-body-sm text-red-700">
             {error}
           </p>
         )}

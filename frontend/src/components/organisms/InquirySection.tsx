@@ -126,7 +126,7 @@ export function InquirySection({ content }: InquirySectionProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-label text-label-sm uppercase tracking-wider text-ink transition-colors hover:bg-mint"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-label text-label-sm uppercase text-ink transition-colors hover:bg-mint"
             >
               <Icon name="whatsapp" size={17} className="text-brand-600" />
               Lebih cepat via WhatsApp
@@ -224,7 +224,7 @@ export function InquirySection({ content }: InquirySectionProps) {
               </div>
 
               {error && (
-                <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 font-body text-body-sm text-red-700">
                   {error}
                 </p>
               )}

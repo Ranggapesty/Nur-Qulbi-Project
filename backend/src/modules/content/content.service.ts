@@ -1,4 +1,5 @@
 import { prisma } from "../../config/database";
+import { deleteUploadByUrl } from "../../lib/imageStorage";
 import { ContentInput } from "./content.validation";
 
 // Single-record content table: always use this id.
@@ -11,14 +12,23 @@ export async function get() {
 }
 
 export async function update(input: ContentInput) {
-  await get();
-  return prisma.businessProfile.update({ where: { id: MAIN_ID }, data: input });
+  const existing = await get();
+  const updated = await prisma.businessProfile.update({ where: { id: MAIN_ID }, data: input });
+
+  if (input.ownerPhotoUrl !== undefined && input.ownerPhotoUrl !== existing.ownerPhotoUrl) {
+    await deleteUploadByUrl(existing.ownerPhotoUrl);
+  }
+
+  return updated;
 }
 
 export async function updateOwnerPhoto(imageFilename: string) {
-  await get();
-  return prisma.businessProfile.update({
+  const existing = await get();
+  const updated = await prisma.businessProfile.update({
     where: { id: MAIN_ID },
     data: { ownerPhotoUrl: `/uploads/${imageFilename}` },
   });
+
+  await deleteUploadByUrl(existing.ownerPhotoUrl);
+  return updated;
 }

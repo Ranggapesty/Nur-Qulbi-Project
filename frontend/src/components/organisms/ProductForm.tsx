@@ -1,10 +1,12 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type ChangeEvent, FormEvent, useState } from "react";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
 import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageUpload";
+import { formatRupiahInput, parseRupiahInput } from "@/lib/utils";
 import { Product } from "@/types/database";
 
 export interface ProductFormProps {
@@ -29,7 +31,7 @@ export interface ProductFormData {
 export function ProductForm({ initial, submitting, onSubmit, onCancel }: ProductFormProps) {
   const [name, setName] = useState(initial?.name ?? "");
   const [category, setCategory] = useState(initial?.category ?? "catering");
-  const [price, setPrice] = useState(initial?.price != null ? String(initial.price) : "");
+  const [price, setPrice] = useState(formatRupiahInput(initial?.price));
   const [description, setDescription] = useState(initial?.description ?? "");
   const [minOrder, setMinOrder] = useState(initial?.minOrder != null ? String(initial.minOrder) : "");
   const [calories, setCalories] = useState(initial?.calories != null ? String(initial.calories) : "");
@@ -41,9 +43,29 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
   function validate(): boolean {
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = "Product name is required";
-    if (price && Number(price) < 0) next.price = "Price cannot be negative";
+    if (price && !parseRupiahInput(price)) next.price = "Price must be a valid number";
     setErrors(next);
     return Object.keys(next).length === 0;
+  }
+
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const selected = event.currentTarget.files?.[0];
+    if (!selected) {
+      setImage(undefined);
+      setErrors((prev) => ({ ...prev, image: "" }));
+      return;
+    }
+
+    const error = validateImageFile(selected);
+    if (error) {
+      setImage(undefined);
+      setErrors((prev) => ({ ...prev, image: error }));
+      event.currentTarget.value = "";
+      return;
+    }
+
+    setImage(selected);
+    setErrors((prev) => ({ ...prev, image: "" }));
   }
 
   function handleSubmit(e: FormEvent) {
@@ -52,7 +74,7 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
     onSubmit({
       name: name.trim(),
       category,
-      price: price.trim(),
+      price: parseRupiahInput(price),
       description: description.trim(),
       minOrder: minOrder.trim(),
       calories: calories.trim(),
@@ -78,7 +100,7 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         <div className="space-y-1.5">
           <label
             htmlFor="category"
-            className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+            className="block font-label text-label-sm uppercase text-ink-variant"
           >
             Category
           </label>
@@ -99,12 +121,13 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         <FormField
           label="Price (IDR)"
           name="price"
-          type="number"
-          min={0}
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
           value={price}
-          onChange={(e) => setPrice(e.target.value)}
+          onChange={(e) => setPrice(formatRupiahInput(e.target.value))}
           error={errors.price}
-          placeholder="25000"
+          placeholder="25.000"
           hint="Leave empty to show 'Contact us'"
         />
       </div>
@@ -154,17 +177,18 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         <div className="space-y-1.5">
           <label
             htmlFor="image"
-            className="block font-label text-label-sm uppercase tracking-widest text-ink-variant"
+            className="block font-label text-label-sm uppercase text-ink-variant"
           >
             Photo
           </label>
           <input
             id="image"
             type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(e) => setImage(e.target.files?.[0])}
+            accept={IMAGE_ACCEPT_ATTRIBUTE}
+            onChange={handleImageChange}
             className="block w-full font-body text-body-sm text-ink-variant file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-label file:text-label-sm file:uppercase file:text-brand-600 hover:file:bg-mint"
           />
+          {errors.image && <p className="text-body-sm text-red-700">{errors.image}</p>}
           {initial?.imageUrl && (
             <Text variant="caption">Current image kept unless you upload a new one.</Text>
           )}

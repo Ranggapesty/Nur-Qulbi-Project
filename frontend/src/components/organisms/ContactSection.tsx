@@ -22,7 +22,7 @@ export function ContactSection({ content }: { content: Content | null }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-label text-label-sm uppercase tracking-widest text-ink shadow-sm transition-colors duration-state-change hover:bg-mint"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-label text-label-sm uppercase text-ink shadow-sm transition-colors duration-state-change hover:bg-mint"
             >
               <Icon name="whatsapp" size={16} className="text-brand-600" />
               Chat WhatsApp
@@ -33,7 +33,7 @@ export function ContactSection({ content }: { content: Content | null }) {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3 font-label text-label-sm uppercase tracking-widest text-white transition-colors duration-state-change hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3 font-label text-label-sm uppercase text-white transition-colors duration-state-change hover:bg-brand-700"
             >
               <Icon name="location" size={16} />
               Lihat Lokasi

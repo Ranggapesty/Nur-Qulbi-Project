@@ -50,7 +50,7 @@ export function FloatingWhatsApp({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16854A] px-4 py-3 font-label text-label-sm uppercase tracking-wider text-white transition-colors hover:bg-[#116D3D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16854A]"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16854A] px-4 py-3 font-label text-label-sm uppercase text-white transition-colors hover:bg-[#116D3D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16854A]"
             >
               Mulai chat
               <Icon name="arrow-right" size={16} />

@@ -7,9 +7,15 @@ interface UseProductsOptions {
   category?: string;
   search?: string;
   enabled?: boolean;
+  admin?: boolean;
 }
 
-export function useProducts({ category, search, enabled = true }: UseProductsOptions = {}) {
+export function useProducts({
+  category,
+  search,
+  enabled = true,
+  admin = false,
+}: UseProductsOptions = {}) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -19,17 +25,19 @@ export function useProducts({ category, search, enabled = true }: UseProductsOpt
     setLoading(true);
     setError(null);
     try {
-      const data = await productsApi.list({
-        category: category || undefined,
-        search: search || undefined,
-      });
+      const data = admin
+        ? await productsApi.adminList()
+        : await productsApi.list({
+            category: category || undefined,
+            search: search || undefined,
+          });
       setProducts(data);
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Failed to load products");
     } finally {
       setLoading(false);
     }
-  }, [category, search, enabled]);
+  }, [category, search, enabled, admin]);
 
   useEffect(() => {
     void fetchProducts();

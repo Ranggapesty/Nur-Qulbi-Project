@@ -1,4 +1,5 @@
-import { http } from "@/services/apiClient";
+import { http, UPLOAD_TIMEOUT_MS } from "@/services/apiClient";
+import { parseRupiahInput } from "@/lib/utils";
 import { Product } from "@/types/database";
 
 export interface ProductPayload {
@@ -17,7 +18,8 @@ function toFormData(payload: ProductPayload): FormData {
   const fd = new FormData();
   fd.append("name", payload.name);
   fd.append("category", payload.category);
-  if (payload.price) fd.append("price", payload.price);
+  const price = parseRupiahInput(payload.price);
+  if (price) fd.append("price", price);
   if (payload.description) fd.append("description", payload.description);
   if (payload.minOrder) fd.append("minOrder", payload.minOrder);
   if (payload.calories) fd.append("calories", payload.calories);
@@ -31,16 +33,20 @@ export const productsApi = {
   list: (params?: { category?: string; search?: string }) =>
     http.get<Product[]>("/products", { params }),
 
+  adminList: () => http.get<Product[]>("/products/admin/list"),
+
   getBySlug: (slug: string) => http.get<Product>(`/products/${slug}`),
 
   create: (payload: ProductPayload) =>
     http.post<Product>("/products", toFormData(payload), {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: UPLOAD_TIMEOUT_MS,
     }),
 
   update: (id: string, payload: ProductPayload) =>
     http.put<Product>(`/products/${id}`, toFormData(payload), {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: UPLOAD_TIMEOUT_MS,
     }),
 
   remove: (id: string) => http.delete<void>(`/products/${id}`),

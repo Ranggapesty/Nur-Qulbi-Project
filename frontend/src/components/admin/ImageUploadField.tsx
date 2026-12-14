@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { type ChangeEvent, useRef, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Icon } from "@/components/atoms/Icon";
 import { HelpText } from "@/components/atoms/HelpText";
+import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageUpload";
 
 export interface ImageUploadFieldProps {
   previewUrl: string | null;
@@ -20,13 +21,34 @@ export function ImageUploadField({
   fileName,
   description,
   help,
-  accept = "image/jpeg,image/png,image/webp",
+  accept = IMAGE_ACCEPT_ATTRIBUTE,
   previewClassName = "h-40 w-32",
   onUpload,
 }: ImageUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | undefined>();
+  const [fileError, setFileError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+
+  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const selected = event.target.files?.[0];
+    if (!selected) {
+      setFile(undefined);
+      setFileError(null);
+      return;
+    }
+
+    const error = validateImageFile(selected);
+    if (error) {
+      setFile(undefined);
+      setFileError(error);
+      event.target.value = "";
+      return;
+    }
+
+    setFile(selected);
+    setFileError(null);
+  }
 
   async function handleUpload() {
     if (!file) return;
@@ -66,10 +88,10 @@ export function ImageUploadField({
               ref={inputRef}
               type="file"
               accept={accept}
-              onChange={(e) => setFile(e.target.files?.[0])}
+              onChange={handleFileChange}
               className="sr-only"
             />
-            <span className="inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-wider text-brand-700">
+            <span className="inline-flex items-center gap-2 font-label text-label-sm uppercase text-brand-700">
               <Icon name="image" size={15} />
               {file ? "Ganti pilihan" : "Pilih gambar"}
             </span>
@@ -87,6 +109,11 @@ export function ImageUploadField({
           >
             Unggah gambar
           </Button>
+          {fileError && (
+            <p role="alert" className="font-body text-body-sm text-red-700">
+              {fileError}
+            </p>
+          )}
           {help && <HelpText>{help}</HelpText>}
         </div>
       </div>

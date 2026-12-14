@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -27,7 +27,7 @@ export default function EditProductPage({ params }: Props) {
     setLoading(true);
 
     productsApi
-      .list()
+      .adminList()
       .then((list) => {
         if (cancelled) return;
         const found = list.find((p) => p.id === id);
@@ -69,7 +69,7 @@ export default function EditProductPage({ params }: Props) {
   if (error || !product) {
     return (
       <div className="mx-auto max-w-2xl">
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error ?? "Produk tidak ditemukan"}
         </p>
       </div>

@@ -12,5 +12,7 @@ export const MESSAGES = {
   SLUG_CONFLICT: "A product with a similar name already exists",
   UPLOAD_INVALID_TYPE: "Only JPEG, PNG, or WebP images are allowed",
   UPLOAD_TOO_LARGE: "Image must be smaller than 5MB",
+  UPLOAD_INVALID_IMAGE: "Image file is invalid or corrupted",
+  UPLOAD_TOO_MANY_PIXELS: "Image dimensions are too large",
   RATE_LIMITED: "Too many attempts, please try again later",
 } as const;

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button";
@@ -60,6 +60,7 @@ export default function AdminInquiriesPage() {
 
   async function handleStatus(id: string, status: InquiryStatus) {
     setBusyId(id);
+    setError(null);
     setNotice(null);
     try {
       await inquiriesApi.updateStatus(id, status);
@@ -75,10 +76,13 @@ export default function AdminInquiriesPage() {
   async function handleDelete() {
     if (!deleteId) return;
     setDeleting(true);
+    setError(null);
+    setNotice(null);
     try {
       await inquiriesApi.remove(deleteId);
       setItems((prev) => prev.filter((item) => item.id !== deleteId));
       setDeleteId(null);
+      setNotice("Permintaan berhasil dihapus.");
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Gagal menghapus permintaan");
     } finally {
@@ -98,12 +102,12 @@ export default function AdminInquiriesPage() {
       />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
           {error}
         </p>
       )}
       {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
       <div className="flex flex-wrap gap-2">
@@ -115,8 +119,8 @@ export default function AdminInquiriesPage() {
             aria-pressed={filter === option.value}
             className={
               filter === option.value
-                ? "rounded-full bg-brand-600 px-4 py-2 font-label text-label-sm uppercase tracking-wider text-white"
-                : "rounded-full bg-warmstone px-4 py-2 font-label text-label-sm uppercase tracking-wider text-ink hover:bg-mint"
+                ? "rounded-full bg-brand-600 px-4 py-2 font-label text-label-sm uppercase text-white"
+                : "rounded-full bg-warmstone px-4 py-2 font-label text-label-sm uppercase text-ink hover:bg-mint"
             }
           >
             {option.label}
@@ -192,7 +196,7 @@ export default function AdminInquiriesPage() {
                           href={waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-600 px-3 font-label text-label-sm uppercase tracking-wider text-white hover:bg-brand-700"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-600 px-3 font-label text-label-sm uppercase text-white hover:bg-brand-700"
                         >
                           <Icon name="whatsapp" size={14} />
                           Balas

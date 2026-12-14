@@ -13,7 +13,9 @@ const results = [];
 let token = "";
 let productId = "";
 let productSlug = "";
+let productImageUrl = "";
 let galleryId = "";
+let galleryImageUrl = "";
 let passed = 0;
 let failed = 0;
 
@@ -70,15 +72,25 @@ async function section(title) {
   console.log(`\n=== ${title} ===`);
 }
 
-function makeTinyPng() {
+function tinyPngBuffer() {
   // 1x1 red pixel PNG
   const b64 =
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
-  const buf = Buffer.from(b64, "base64");
+  return Buffer.from(b64, "base64");
+}
+
+function makeTinyPng() {
   const fd = new FormData();
-  fd.append("image", new Blob([buf], { type: "image/png" }), "test.png");
+  fd.append("image", new Blob([tinyPngBuffer()], { type: "image/png" }), "test.png");
   fd.append("caption", "Test caption");
   fd.append("sortOrder", "50");
+  return fd;
+}
+
+function makeCorruptImage() {
+  const fd = new FormData();
+  fd.append("image", new Blob([Buffer.from("not-an-image")], { type: "image/png" }), "bad.png");
+  fd.append("caption", "Corrupt image");
   return fd;
 }
 
@@ -231,13 +243,33 @@ await test("PUT /products/:id valid → 200 + price updated", async () => {
   expect(r.json.data.price === 55000, `price=${r.json.data.price}`);
 });
 
-await test("PUT /products/:id unpublished → hidden from public list", async () => {
-  await req("PUT", `/products/${productId}`, {
+await test("PUT /products/:id with image → 200 + optimized WebP", async () => {
+  const fd = new FormData();
+  fd.append("name", uniqueName);
+  fd.append("category", "snack");
+  fd.append("price", "55000");
+  fd.append("isPublished", "true");
+  fd.append("image", new Blob([tinyPngBuffer()], { type: "image/png" }), "product.png");
+  const r = await req("PUT", `/products/${productId}`, {
+    body: fd,
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 200, `status ${r.status} ${r.text.slice(0, 200)}`);
+  productImageUrl = r.json.data.imageUrl;
+  expect(productImageUrl.startsWith("/uploads/"), "imageUrl path");
+  expect(productImageUrl.endsWith(".webp"), `imageUrl=${productImageUrl}`);
+});
+
+await test("PUT /products/:id without image keeps existing image", async () => {
+  const r = await req("PUT", `/products/${productId}`, {
     body: { name: uniqueName, category: "snack", price: 55000, isPublished: false },
     headers: { Authorization: `Bearer ${token}` },
   });
-  const r = await req("GET", "/products");
-  expect(!r.json.data.some((p) => p.id === productId), "unpublished product leaked");
+  expect(r.status === 200, `status ${r.status}`);
+  expect(r.json.data.imageUrl === productImageUrl, "image changed unexpectedly");
+
+  const list = await req("GET", "/products");
+  expect(!list.json.data.some((p) => p.id === productId), "unpublished product leaked");
 });
 
 await test("PUT /products/:id unknown → 404", async () => {
@@ -258,6 +290,11 @@ await test("DELETE /products/:id → 204", async () => {
     headers: { Authorization: `Bearer ${token}` },
   });
   expect(r.status === 204, `status ${r.status}`);
+});
+
+await test("DELETE /products/:id removes uploaded image", async () => {
+  const res = await fetch(`${API_ORIGIN}${productImageUrl}`);
+  expect(res.status === 404, `static file still available: ${res.status}`);
 });
 
 await test("GET deleted product → 404", async () => {
@@ -296,14 +333,24 @@ await test("POST /gallery without image → 400", async () => {
   expect(r.status === 400, `status ${r.status}`);
 });
 
-await test("POST /gallery with PNG → 201 + imageUrl", async () => {
+await test("POST /gallery corrupt image → 400", async () => {
+  const r = await req("POST", "/gallery", {
+    body: makeCorruptImage(),
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 400, `status ${r.status} ${r.text.slice(0, 200)}`);
+});
+
+await test("POST /gallery with PNG → 201 + optimized WebP", async () => {
   const r = await req("POST", "/gallery", {
     body: makeTinyPng(),
     headers: { Authorization: `Bearer ${token}` },
   });
   expect(r.status === 201, `status ${r.status} ${r.text.slice(0, 200)}`);
   galleryId = r.json.data.id;
-  expect(r.json.data.imageUrl.startsWith("/uploads/"), "imageUrl path");
+  galleryImageUrl = r.json.data.imageUrl;
+  expect(galleryImageUrl.startsWith("/uploads/"), "imageUrl path");
+  expect(galleryImageUrl.endsWith(".webp"), `imageUrl=${galleryImageUrl}`);
 });
 
 await test("Uploaded file accessible via GET /uploads/...", async () => {
@@ -312,15 +359,53 @@ await test("Uploaded file accessible via GET /uploads/...", async () => {
   expect(!!item, "gallery item missing");
   const res = await fetch(`${API_ORIGIN}${item.imageUrl}`);
   expect(res.status === 200, `static file status ${res.status}`);
-  expect(res.headers.get("content-type")?.includes("image"), "not an image content-type");
+  expect(res.headers.get("content-type")?.includes("image/webp"), "not WebP content-type");
 });
 
-await test("PUT /gallery/:id caption → 200", async () => {
+await test("Optimized 320px variant accessible", async () => {
+  const variantUrl = galleryImageUrl.replace(/\.webp$/, "-320.webp");
+  const res = await fetch(`${API_ORIGIN}${variantUrl}`);
+  expect(res.status === 200, `variant status ${res.status}`);
+  expect(res.headers.get("content-type")?.includes("image/webp"), "variant not WebP");
+});
+
+await test("PUT /gallery/:id replaces image, updates caption, cleans old files → 200", async () => {
+  const previousImageUrl = galleryImageUrl;
+  const body = makeTinyPng();
+  body.set("caption", "Caption diperbarui");
+
   const r = await req("PUT", `/gallery/${galleryId}`, {
-    body: new FormData(),
+    body,
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 200, `status ${r.status} ${r.text.slice(0, 200)}`);
+  expect(r.json?.data?.caption === "Caption diperbarui", "caption not updated");
+  expect(r.json?.data?.imageUrl !== previousImageUrl, "image not replaced");
+  galleryImageUrl = r.json.data.imageUrl;
+
+  const oldMaster = await fetch(`${API_ORIGIN}${previousImageUrl}`);
+  expect(oldMaster.status === 404, `old master still available: ${oldMaster.status}`);
+  const oldVariant = await fetch(
+    `${API_ORIGIN}${previousImageUrl.replace(/\.webp$/, "-320.webp")}`
+  );
+  expect(oldVariant.status === 404, `old variant still available: ${oldVariant.status}`);
+
+  const newMaster = await fetch(`${API_ORIGIN}${galleryImageUrl}`);
+  expect(newMaster.status === 200, `new master unavailable: ${newMaster.status}`);
+});
+
+await test("PUT /gallery/:id without new image keeps current image → 200", async () => {
+  const previousImageUrl = galleryImageUrl;
+  const body = new FormData();
+  body.set("caption", "Hanya ubah keterangan");
+
+  const r = await req("PUT", `/gallery/${galleryId}`, {
+    body,
     headers: { Authorization: `Bearer ${token}` },
   });
   expect(r.status === 200, `status ${r.status}`);
+  expect(r.json?.data?.imageUrl === previousImageUrl, "image changed unexpectedly");
+  expect(r.json?.data?.caption === "Hanya ubah keterangan", "caption not updated");
 });
 
 await test("PUT /gallery/:id unknown → 404", async () => {
@@ -336,6 +421,15 @@ await test("DELETE /gallery/:id → 204", async () => {
     headers: { Authorization: `Bearer ${token}` },
   });
   expect(r.status === 204, `status ${r.status}`);
+});
+
+await test("DELETE /gallery/:id removes uploaded files", async () => {
+  const master = await fetch(`${API_ORIGIN}${galleryImageUrl}`);
+  expect(master.status === 404, `master still available: ${master.status}`);
+
+  const variantUrl = galleryImageUrl.replace(/\.webp$/, "-320.webp");
+  const variant = await fetch(`${API_ORIGIN}${variantUrl}`);
+  expect(variant.status === 404, `variant still available: ${variant.status}`);
 });
 
 await test("DELETE /gallery/:id unknown → 404", async () => {
@@ -389,6 +483,88 @@ await test("PUT /content full update → 200", async () => {
 });
 
 // ────────────────────────────────────────────────────────────
+await section("TESTIMONIALS UPLOAD CRUD");
+let testimonialId = "";
+let testimonialPhotoUrl = "";
+await test("POST /testimonials with photo → 201 + optimized WebP", async () => {
+  const fd = new FormData();
+  fd.append("name", "Upload Test");
+  fd.append("message", "Automated testimonial upload test");
+  fd.append("isPublished", "true");
+  fd.append("photo", new Blob([tinyPngBuffer()], { type: "image/png" }), "buyer.png");
+  const r = await req("POST", "/testimonials", {
+    body: fd,
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 201, `status ${r.status} ${r.text.slice(0, 200)}`);
+  testimonialId = r.json.data.id;
+  testimonialPhotoUrl = r.json.data.photoUrl;
+  expect(testimonialPhotoUrl.endsWith(".webp"), `photoUrl=${testimonialPhotoUrl}`);
+});
+
+await test("PUT /testimonials/:id without photo keeps existing photo", async () => {
+  const r = await req("PUT", `/testimonials/${testimonialId}`, {
+    body: { name: "Upload Test", message: "Still here", isPublished: true },
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 200, `status ${r.status}`);
+  expect(r.json.data.photoUrl === testimonialPhotoUrl, "photo changed unexpectedly");
+});
+
+await test("DELETE /testimonials/:id removes uploaded photo", async () => {
+  const removed = await req("DELETE", `/testimonials/${testimonialId}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(removed.status === 204, `status ${removed.status}`);
+
+  const res = await fetch(`${API_ORIGIN}${testimonialPhotoUrl}`);
+  expect(res.status === 404, `static file still available: ${res.status}`);
+});
+
+await section("CONTENT OWNER PHOTO");
+const contentBefore = await req("GET", "/content");
+const originalOwnerPhotoUrl = contentBefore.json?.data?.ownerPhotoUrl ?? null;
+let firstOwnerPhotoUrl = "";
+let secondOwnerPhotoUrl = "";
+
+await test("POST /content/owner-photo → 200 + optimized WebP", async () => {
+  const fd = new FormData();
+  fd.append("image", new Blob([tinyPngBuffer()], { type: "image/png" }), "owner-one.png");
+  const r = await req("POST", "/content/owner-photo", {
+    body: fd,
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 200, `status ${r.status} ${r.text.slice(0, 200)}`);
+  firstOwnerPhotoUrl = r.json.data.ownerPhotoUrl;
+  expect(firstOwnerPhotoUrl.endsWith(".webp"), `ownerPhotoUrl=${firstOwnerPhotoUrl}`);
+});
+
+await test("POST /content/owner-photo replaces and removes previous file", async () => {
+  const fd = new FormData();
+  fd.append("image", new Blob([tinyPngBuffer()], { type: "image/png" }), "owner-two.png");
+  const r = await req("POST", "/content/owner-photo", {
+    body: fd,
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 200, `status ${r.status}`);
+  secondOwnerPhotoUrl = r.json.data.ownerPhotoUrl;
+  expect(secondOwnerPhotoUrl !== firstOwnerPhotoUrl, "new photo not unique");
+
+  const oldFile = await fetch(`${API_ORIGIN}${firstOwnerPhotoUrl}`);
+  expect(oldFile.status === 404, `old owner photo still available: ${oldFile.status}`);
+});
+
+await test("Restore original owner photo and remove test file", async () => {
+  const r = await req("PUT", "/content", {
+    body: { ownerPhotoUrl: originalOwnerPhotoUrl },
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(r.status === 200, `status ${r.status}`);
+
+  const res = await fetch(`${API_ORIGIN}${secondOwnerPhotoUrl}`);
+  expect(res.status === 404, `test owner photo still available: ${res.status}`);
+});
+
 await section("AUTH LOGOUT + NEGATIVE");
 await test("POST /auth/logout → 200", async () => {
   const r = await req("POST", "/auth/logout", {

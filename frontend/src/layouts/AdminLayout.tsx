@@ -12,7 +12,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       <AdminSidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <AdminHeader onMenu={() => setMenuOpen(true)} />
-        <main className="flex-1 p-4 sm:p-5 lg:p-6">{children}</main>
+        <main className="flex-1 p-3 pb-6 sm:p-5 lg:p-6">{children}</main>
       </div>
     </div>
   );

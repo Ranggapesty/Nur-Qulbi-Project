@@ -1,4 +1,4 @@
-import { http } from "@/services/apiClient";
+import { http, UPLOAD_TIMEOUT_MS } from "@/services/apiClient";
 import { Testimonial } from "@/types/database";
 
 export interface TestimonialPayload {
@@ -31,11 +31,13 @@ export const testimonialsApi = {
   create: (payload: TestimonialPayload) =>
     http.post<Testimonial>("/testimonials", toFormData(payload), {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: UPLOAD_TIMEOUT_MS,
     }),
 
   update: (id: string, payload: TestimonialPayload) =>
     http.put<Testimonial>(`/testimonials/${id}`, toFormData(payload), {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: UPLOAD_TIMEOUT_MS,
     }),
 
   remove: (id: string) => http.delete<void>(`/testimonials/${id}`),

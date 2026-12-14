@@ -9,13 +9,13 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
 }
 
 const variantClasses: Record<Variant, string> = {
-  h1: "text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900",
-  h2: "text-2xl sm:text-3xl font-bold tracking-tight text-gray-900",
-  h3: "text-xl sm:text-2xl font-semibold text-gray-900",
-  h4: "text-lg font-semibold text-gray-900",
-  body: "text-base leading-relaxed text-gray-600",
-  small: "text-sm leading-relaxed text-gray-600",
-  caption: "text-xs text-gray-500",
+  h1: "font-display text-display-md font-bold text-balance text-ink",
+  h2: "font-display text-headline-lg font-bold text-balance text-ink",
+  h3: "font-headline text-headline-md font-semibold text-ink",
+  h4: "font-headline text-title-md font-semibold text-ink",
+  body: "font-body text-body-md text-ink-variant",
+  small: "font-body text-body-sm text-ink-variant",
+  caption: "font-label text-label-sm text-ink-variant",
 };
 
 const defaultTag: Record<Variant, TextProps["as"]> = {

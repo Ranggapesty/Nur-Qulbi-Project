@@ -61,7 +61,7 @@ export function HeroSection({ content }: { content: Content | null }) {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#paket"
-                className="focus-ring group inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-label text-label-sm uppercase tracking-wider text-white shadow-[0_12px_30px_-12px_rgba(0,112,74,.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift"
+                className="focus-ring group inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-label text-label-sm uppercase text-white shadow-[0_12px_30px_-12px_rgba(0,112,74,.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift"
               >
                 Lihat menu
                 <Icon
@@ -75,7 +75,7 @@ export function HeroSection({ content }: { content: Content | null }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring inline-flex items-center gap-2 rounded-full border border-brand-600/25 bg-white/85 px-5 py-3 font-label text-label-sm uppercase tracking-wider text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-600 hover:bg-white"
+                  className="focus-ring inline-flex items-center gap-2 rounded-full border border-brand-600/25 bg-white/85 px-5 py-3 font-label text-label-sm uppercase text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-600 hover:bg-white"
                 >
                   <Icon name="whatsapp" size={17} />
                   Tanya via WhatsApp
@@ -83,7 +83,7 @@ export function HeroSection({ content }: { content: Content | null }) {
               ) : (
                 <Link
                   href="/contact"
-                  className="focus-ring inline-flex items-center gap-2 rounded-full border border-brand-600/25 bg-white/85 px-5 py-3 font-label text-label-sm uppercase tracking-wider text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
+                  className="focus-ring inline-flex items-center gap-2 rounded-full border border-brand-600/25 bg-white/85 px-5 py-3 font-label text-label-sm uppercase text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
                 >
                   Hubungi kami
                   <Icon name="arrow-right" size={16} />
@@ -94,7 +94,7 @@ export function HeroSection({ content }: { content: Content | null }) {
 
           <Reveal delay={300}>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <span className="font-label text-label-sm uppercase tracking-wider text-ink-variant">
+              <span className="font-label text-label-sm uppercase text-ink-variant">
                 Terhubung
               </span>
               <SocialLinks links={socialLinks} size="sm" />
@@ -117,7 +117,7 @@ export function HeroSection({ content }: { content: Content | null }) {
           </div>
 
           <div className="absolute -left-2 top-[12%] hidden rounded-2xl border border-hairline bg-white/95 px-3.5 py-2.5 shadow-soft backdrop-blur sm:-left-6 sm:block">
-            <p className="font-label text-label-sm uppercase tracking-wider text-brand-700">
+            <p className="font-label text-label-sm uppercase text-brand-700">
               Dibuat sepenuh hati
             </p>
             <p className="mt-0.5 font-body text-body-sm text-ink-variant">
@@ -125,7 +125,7 @@ export function HeroSection({ content }: { content: Content | null }) {
             </p>
           </div>
           <div className="absolute -bottom-3 right-1 hidden rounded-2xl border border-hairline bg-white/95 px-3.5 py-2.5 shadow-soft backdrop-blur min-[420px]:block sm:-right-4">
-            <span className="flex items-center gap-2 font-label text-label-sm uppercase tracking-wider text-ink">
+            <span className="flex items-center gap-2 font-label text-label-sm uppercase text-ink">
               <Icon name="restaurant" size={15} className="text-brand-600" />
               Snack &amp; nasi kotak
             </span>
