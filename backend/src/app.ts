@@ -17,10 +17,10 @@ import timelineRoutes from "./modules/timeline/timeline.routes";
 import certificatesRoutes from "./modules/certificates/certificates.routes";
 import testimonialsRoutes from "./modules/testimonials/testimonials.routes";
 import faqsRoutes from "./modules/faqs/faqs.routes";
-import inquiriesRoutes from "./modules/inquiries/inquiries.routes";
 
 import { sendSuccess } from "./shared/utils/response";
 import { logger } from "./lib/logger";
+import { catalogVersionBump } from "./middlewares/catalogVersionBump";
 
 export function createApp(): express.Application {
   const app = express();
@@ -41,6 +41,7 @@ export function createApp(): express.Application {
   app.use("/uploads", express.static(path.resolve(uploadRoot), { maxAge: "1y", immutable: true }));
 
   app.use(apiLimiter);
+  app.use(catalogVersionBump);
 
   // Health check
   app.get("/api/health", (_req, res) => {
@@ -56,7 +57,6 @@ export function createApp(): express.Application {
   app.use(`${API_PREFIX}/certificates`, certificatesRoutes);
   app.use(`${API_PREFIX}/testimonials`, testimonialsRoutes);
   app.use(`${API_PREFIX}/faqs`, faqsRoutes);
-  app.use(`${API_PREFIX}/inquiries`, inquiriesRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

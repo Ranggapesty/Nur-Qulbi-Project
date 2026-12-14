@@ -18,6 +18,7 @@
     @apply bg-white font-body text-body-md text-ink antialiased;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     font-optical-sizing: auto;
+    overflow-x: hidden;
   }
 
   button,

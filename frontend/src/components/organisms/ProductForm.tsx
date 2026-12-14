@@ -207,11 +207,11 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
 
       <div className="flex gap-3 border-t border-outline-variant/40 pt-5">
         <Button type="submit" loading={submitting}>
-          {initial ? "Save changes" : "Create product"}
+          {initial ? "Simpan perubahan" : "Simpan produk"}
         </Button>
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
+            Batal
           </Button>
         )}
       </div>

@@ -7,6 +7,7 @@ import { Spinner } from "@/components/atoms/Spinner";
 import { Icon } from "@/components/atoms/Icon";
 import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
+import { Modal } from "@/components/fragments/Modal";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { timelineApi, TimelinePayload } from "@/features/timeline/services/timelineApi";
@@ -18,13 +19,19 @@ const emptyForm: TimelinePayload = { year: "", title: "", description: "", sortO
 export default function AdminTimelinePage() {
   const [items, setItems] = useState<TimelineEvent[]>([]);
   const [form, setForm] = useState<TimelinePayload>(emptyForm);
-  const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+
+  const [editId, setEditId] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState<TimelinePayload>(emptyForm);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -46,45 +53,85 @@ export default function AdminTimelinePage() {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
+  function updateEdit<K extends keyof TimelinePayload>(key: K, value: string) {
+    setEditForm((prev) => ({ ...prev, [key]: value }));
+  }
+
   function reset() {
     setForm(emptyForm);
-    setEditingId(null);
+    setCreateError(null);
+  }
+
+  function openCreate() {
+    reset();
+    setCreateOpen(true);
+  }
+
+  function closeCreate() {
+    if (saving) return;
+    setCreateOpen(false);
+    reset();
   }
 
   function startEdit(item: TimelineEvent) {
-    setEditingId(item.id);
-    setForm({
+    setEditId(item.id);
+    setEditForm({
       year: String(item.year),
       title: item.title,
       description: item.description ?? "",
       sortOrder: String(item.sortOrder),
     });
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    setEditError(null);
+  }
+
+  function closeEdit() {
+    if (editSaving) return;
+    setEditId(null);
+    setEditForm(emptyForm);
+    setEditError(null);
   }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!form.year.trim() || !form.title.trim()) {
-      setError("Tahun dan judul wajib diisi.");
+      setCreateError("Tahun dan judul wajib diisi.");
       return;
     }
     setSaving(true);
-    setError(null);
+    setCreateError(null);
     setNotice(null);
     try {
-      if (editingId) {
-        await timelineApi.update(editingId, form);
-        setNotice("Riwayat diperbarui.");
-      } else {
-        await timelineApi.create(form);
-        setNotice("Riwayat ditambahkan.");
-      }
+      await timelineApi.create(form);
+      setNotice("Riwayat ditambahkan.");
+      setCreateOpen(false);
       reset();
       await load();
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Gagal menyimpan riwayat");
+      setCreateError(err instanceof ApiRequestError ? err.message : "Gagal menyimpan riwayat");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleEditSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!editId) return;
+    if (!editForm.year.trim() || !editForm.title.trim()) {
+      setEditError("Tahun dan judul wajib diisi.");
+      return;
+    }
+    setEditSaving(true);
+    setEditError(null);
+    setNotice(null);
+    try {
+      await timelineApi.update(editId, editForm);
+      setNotice("Riwayat diperbarui.");
+      closeEdit();
+      await load();
+    } catch (err) {
+      setEditError(err instanceof ApiRequestError ? err.message : "Gagal menyimpan riwayat");
+    } finally {
+      setEditSaving(false);
     }
   }
 
@@ -122,59 +169,12 @@ export default function AdminTimelinePage() {
         <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
-      <form onSubmit={handleSubmit} className="surface-card space-y-4 p-5">
-        <div className="flex items-center justify-between">
-          <Text variant="h4">{editingId ? "Edit riwayat" : "Tambah riwayat"}</Text>
-          {editingId && (
-            <Button type="button" size="sm" variant="ghost" onClick={reset}>
-              Batal edit
-            </Button>
-          )}
-        </div>
-        <div className="grid gap-4 sm:grid-cols-[140px_1fr_140px]">
-          <FormField
-            label="Tahun"
-            name="year"
-            type="number"
-            min={1900}
-            max={2100}
-            value={form.year}
-            onChange={(e) => update("year", e.target.value)}
-            required
-            placeholder="1994"
-            hint="Tahun momen terjadi"
-          />
-          <FormField
-            label="Judul"
-            name="title"
-            value={form.title}
-            onChange={(e) => update("title", e.target.value)}
-            required
-            placeholder="Awal berdiri"
-            hint="Ringkas, mis. Awal berdiri"
-          />
-          <FormField
-            label="Urutan"
-            name="sortOrder"
-            type="number"
-            value={form.sortOrder}
-            onChange={(e) => update("sortOrder", e.target.value)}
-            hint="Kecil tampil lebih dulu"
-          />
-        </div>
-        <FormTextareaField
-          label="Deskripsi"
-          name="description"
-          rows={3}
-          value={form.description}
-          onChange={(e) => update("description", e.target.value)}
-          placeholder="Ceritakan momen penting ini..."
-          hint="1“3 kalimat. Fokus pada hal yang membuat usaha berkembang."
-        />
-        <Button type="submit" loading={saving}>
-          {editingId ? "Simpan perubahan" : "Tambah riwayat"}
+      <div>
+        <Button onClick={openCreate}>
+          <Icon name="plus" size={16} />
+          Tambah riwayat
         </Button>
-      </form>
+      </div>
 
       {loading ? (
         <div className="flex justify-center py-16">
@@ -224,6 +224,116 @@ export default function AdminTimelinePage() {
         </ul>
       )}
 
+      <Modal open={createOpen} title="Tambah riwayat" onClose={closeCreate}>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {createError && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+              {createError}
+            </p>
+          )}
+          <div className="grid gap-4 sm:grid-cols-[140px_1fr_140px]">
+            <FormField
+              label="Tahun"
+              name="year"
+              type="number"
+              min={1900}
+              max={2100}
+              value={form.year}
+              onChange={(e) => update("year", e.target.value)}
+              required
+              placeholder="1994"
+              hint="Tahun momen terjadi"
+            />
+            <FormField
+              label="Judul"
+              name="title"
+              value={form.title}
+              onChange={(e) => update("title", e.target.value)}
+              required
+              placeholder="Awal berdiri"
+              hint="Ringkas, mis. Awal berdiri"
+            />
+            <FormField
+              label="Urutan"
+              name="sortOrder"
+              type="number"
+              value={form.sortOrder}
+              onChange={(e) => update("sortOrder", e.target.value)}
+              hint="Kecil tampil lebih dulu"
+            />
+          </div>
+          <FormTextareaField
+            label="Deskripsi"
+            name="description"
+            rows={3}
+            value={form.description}
+            onChange={(e) => update("description", e.target.value)}
+            placeholder="Ceritakan momen penting ini..."
+            hint="1–3 kalimat. Fokus pada hal yang membuat usaha berkembang."
+          />
+          <div className="flex justify-end">
+            <Button type="submit" loading={saving}>
+              Simpan
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal open={!!editId} title="Edit riwayat" onClose={closeEdit}>
+        <form onSubmit={handleEditSubmit} className="space-y-4">
+          {editError && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+              {editError}
+            </p>
+          )}
+          <div className="grid gap-4 sm:grid-cols-[140px_1fr_140px]">
+            <FormField
+              label="Tahun"
+              name="edit-year"
+              type="number"
+              min={1900}
+              max={2100}
+              value={editForm.year}
+              onChange={(e) => updateEdit("year", e.target.value)}
+              required
+              placeholder="1994"
+              hint="Tahun momen terjadi"
+            />
+            <FormField
+              label="Judul"
+              name="edit-title"
+              value={editForm.title}
+              onChange={(e) => updateEdit("title", e.target.value)}
+              required
+              placeholder="Awal berdiri"
+              hint="Ringkas, mis. Awal berdiri"
+            />
+            <FormField
+              label="Urutan"
+              name="edit-sortOrder"
+              type="number"
+              value={editForm.sortOrder}
+              onChange={(e) => updateEdit("sortOrder", e.target.value)}
+              hint="Kecil tampil lebih dulu"
+            />
+          </div>
+          <FormTextareaField
+            label="Deskripsi"
+            name="edit-description"
+            rows={3}
+            value={editForm.description}
+            onChange={(e) => updateEdit("description", e.target.value)}
+            placeholder="Ceritakan momen penting ini..."
+            hint="1–3 kalimat. Fokus pada hal yang membuat usaha berkembang."
+          />
+          <div className="flex justify-end">
+            <Button type="submit" loading={editSaving}>
+              Simpan perubahan
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
       <ConfirmDialog
         open={!!deleteId}
         title="Hapus riwayat?"
@@ -235,4 +345,3 @@ export default function AdminTimelinePage() {
     </div>
   );
 }
-

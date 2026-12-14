@@ -8,6 +8,7 @@ const router = Router();
 
 // Public
 router.get("/", productsController.list);
+router.get("/catalog-version", productsController.catalogVersion);
 router.get("/admin/list", requireAuth, productsController.listAll);
 router.get("/:slug", productsController.detail);
 

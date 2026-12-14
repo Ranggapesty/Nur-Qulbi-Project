@@ -29,7 +29,7 @@ export default function ProductsPage() {
     <>
       <PageBanner
         title="Katalog Produk"
-        description="Snack, nasi kotak, kue kering, catering, dan paket acara. Pilih menu lalu pesan langsung melalui WhatsApp."
+        description="Pilih menu catering atau snack favorit Anda, lalu pesan langsung melalui WhatsApp."
       />
 
       <Container className="py-8 md:py-10">

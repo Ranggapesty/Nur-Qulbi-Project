@@ -100,24 +100,28 @@ export function TestimonialsFaqSection({
                             &ldquo;{item.message}&rdquo;
                           </p>
                         </blockquote>
+                        {photoUrl && (
+                          <div className="mt-3 overflow-hidden rounded-xl border border-hairline bg-white">
+                            <ResponsiveImage
+                              src={photoUrl}
+                              mediaPath={item.photoUrl}
+                              sizes="(max-width: 640px) 100vw, 320px"
+                              alt={`Bukti testimoni ${item.name}`}
+                              width={640}
+                              height={360}
+                              loading="lazy"
+                              className="h-40 w-full object-cover"
+                            />
+                            <p className="px-3 py-2 font-body text-[11px] text-ink-variant">
+                              Foto pendukung testimoni
+                            </p>
+                          </div>
+                        )}
                         <figcaption className="mt-3.5 flex items-center gap-2.5 border-t border-hairline pt-3">
                           <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-50 text-brand-700">
-                            {photoUrl ? (
-                              <ResponsiveImage
-                                src={photoUrl}
-                                mediaPath={item.photoUrl}
-                                sizes="40px"
-                                alt={item.name}
-                                width={36}
-                                height={36}
-                                loading="lazy"
-                                className="h-full w-full object-cover"
-                              />
-                            ) : (
-                              <span className="font-headline text-title-md font-bold">
-                                {item.name.charAt(0).toUpperCase()}
-                              </span>
-                            )}
+                            <span className="font-headline text-title-md font-bold">
+                              {item.name.charAt(0).toUpperCase()}
+                            </span>
                           </span>
                           <div className="min-w-0">
                             <p className="truncate font-label text-label-sm font-semibold uppercase text-ink">

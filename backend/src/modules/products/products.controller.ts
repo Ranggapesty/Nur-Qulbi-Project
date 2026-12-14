@@ -4,6 +4,7 @@ import { sendSuccess, sendCreated, sendNoContent } from "../../shared/utils/resp
 import { ApiError } from "../../shared/utils/ApiError";
 import { productInputSchema } from "./products.validation";
 import * as productsService from "./products.service";
+import { getCatalogUpdatedAt } from "./catalogVersion";
 
 function parseBody(body: unknown) {
   const parsed = productInputSchema.safeParse(body);
@@ -43,4 +44,8 @@ export const update = asyncHandler(async (req: Request, res: Response) => {
 export const remove = asyncHandler(async (req: Request, res: Response) => {
   await productsService.remove(req.params.id);
   sendNoContent(res);
+});
+
+export const catalogVersion = asyncHandler(async (_req: Request, res: Response) => {
+  sendSuccess(res, { updatedAt: getCatalogUpdatedAt() });
 });

@@ -53,24 +53,28 @@ export function TestimonialsSection({ items }: { items: Testimonial[] }) {
                     &ldquo;{item.message}&rdquo;
                   </p>
                 </blockquote>
+                {photoUrl && (
+                  <div className="mt-4 overflow-hidden rounded-xl border border-outline-variant/50 bg-canvas">
+                    <ResponsiveImage
+                      src={photoUrl}
+                      mediaPath={item.photoUrl}
+                      sizes="(max-width: 640px) 100vw, 360px"
+                      alt={`Bukti testimoni ${item.name}`}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      className="h-44 w-full object-cover"
+                    />
+                    <p className="px-3 py-2 font-body text-body-sm text-ink-variant">
+                      Foto pendukung testimoni
+                    </p>
+                  </div>
+                )}
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-outline-variant/50 pt-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-50 text-brand-700">
-                    {photoUrl ? (
-                      <ResponsiveImage
-                        src={photoUrl}
-                        mediaPath={item.photoUrl}
-                        sizes="48px"
-                        alt={item.name}
-                        width={44}
-                        height={44}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <span className="font-headline text-headline-md">
-                        {item.name.charAt(0).toUpperCase()}
-                      </span>
-                    )}
+                    <span className="font-headline text-headline-md">
+                      {item.name.charAt(0).toUpperCase()}
+                    </span>
                   </span>
                   <div>
                     <p className="font-label text-label-sm font-semibold uppercase text-ink">

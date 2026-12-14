@@ -74,7 +74,7 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
             id="product-showcase-title"
             eyebrow="Pilihan untuk menemani momenmu"
             title="Menu lengkap kami."
-            description="Dari snack dan nasi kotak hingga kue kering, catering, dan paket acara. Pilih menu, lalu detailnya diteruskan ke WhatsApp."
+            description="Pilih menu catering atau snack favorit Anda, lalu detailnya diteruskan ke WhatsApp."
           />
           <Link
             href="/products"

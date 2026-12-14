@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon, IconName } from "@/components/atoms/Icon";
@@ -8,7 +8,6 @@ import { SITE } from "@/lib/constants";
 import { clearSession } from "@/lib/authSession";
 import { cn } from "@/lib/utils";
 import { BrandCrest } from "./Navbar";
-import { inquiriesApi } from "@/features/inquiries/services/inquiriesApi";
 
 interface NavItem {
   href: string;
@@ -24,10 +23,7 @@ interface NavGroup {
 const groups: NavGroup[] = [
   {
     title: "Utama",
-    items: [
-      { href: "/dashboard", label: "Ringkasan", icon: "layout-dashboard" },
-      { href: "/dashboard/inquiries", label: "Kotak Masuk", icon: "inbox" },
-    ],
+    items: [{ href: "/dashboard", label: "Ringkasan", icon: "layout-dashboard" }],
   },
   {
     title: "Katalog",
@@ -54,22 +50,6 @@ export interface AdminSidebarProps {
 export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [newInquiries, setNewInquiries] = useState<number>(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    inquiriesApi
-      .list("new")
-      .then((items) => {
-        if (!cancelled) setNewInquiries(items.length);
-      })
-      .catch(() => {
-        /* ignore badge errors */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [pathname]);
 
   useEffect(() => {
     onClose?.();
@@ -152,16 +132,6 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
                         )}
                       />
                       <span className="flex-1">{item.label}</span>
-                      {item.href === "/dashboard/inquiries" && newInquiries > 0 && (
-                        <span
-                          className={cn(
-                            "inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold",
-                            active ? "bg-white text-brand-700" : "bg-amber-100 text-amber-800"
-                          )}
-                        >
-                          {newInquiries}
-                        </span>
-                      )}
                     </Link>
                   );
                 })}

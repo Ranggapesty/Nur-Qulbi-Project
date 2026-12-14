@@ -35,6 +35,8 @@ export const productsApi = {
 
   adminList: () => http.get<Product[]>("/products/admin/list"),
 
+  catalogVersion: () => http.get<{ updatedAt: number }>("/products/catalog-version"),
+
   getBySlug: (slug: string) => http.get<Product>(`/products/${slug}`),
 
   create: (payload: ProductPayload) =>

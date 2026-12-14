@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Button } from "@/components/atoms/Button";
 import { Badge } from "@/components/atoms/Badge";
 import { Icon } from "@/components/atoms/Icon";
@@ -9,9 +8,13 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Spinner } from "@/components/atoms/Spinner";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { EmptyState } from "@/components/fragments/EmptyState";
+import { Modal } from "@/components/fragments/Modal";
+import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { productsApi } from "@/features/products/services/productsApi";
 import { formatRupiah } from "@/lib/utils";
+import { ApiRequestError } from "@/services/apiClient";
+import { Product } from "@/types/database";
 
 export default function AdminProductsPage() {
   const { products, loading, error, refetch } = useProducts({ admin: true });
@@ -20,6 +23,14 @@ export default function AdminProductsPage() {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createSaving, setCreateSaving] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
 
   function askDelete(id: string) {
     setDeletingId(id);
@@ -35,6 +46,7 @@ export default function AdminProductsPage() {
     setNotice(null);
     try {
       await productsApi.remove(deletingId);
+      if (editingProduct?.id === deletingId) setEditingProduct(null);
       await refetch();
       setConfirmOpen(false);
       setDeletingId(null);
@@ -46,6 +58,39 @@ export default function AdminProductsPage() {
     }
   }
 
+  async function handleCreateSubmit(data: ProductFormData) {
+    setCreateSaving(true);
+    setCreateError(null);
+    setNotice(null);
+    try {
+      await productsApi.create(data);
+      setCreateOpen(false);
+      await refetch();
+      setNotice("Produk ditambahkan.");
+    } catch (err) {
+      setCreateError(err instanceof ApiRequestError ? err.message : "Gagal menambahkan produk");
+    } finally {
+      setCreateSaving(false);
+    }
+  }
+
+  async function handleEditSubmit(data: ProductFormData) {
+    if (!editingProduct) return;
+    setEditSaving(true);
+    setEditError(null);
+    setNotice(null);
+    try {
+      await productsApi.update(editingProduct.id, data);
+      setEditingProduct(null);
+      await refetch();
+      setNotice("Produk diperbarui.");
+    } catch (err) {
+      setEditError(err instanceof ApiRequestError ? err.message : "Gagal memperbarui produk");
+    } finally {
+      setEditSaving(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <AdminPageHeader
@@ -53,12 +98,10 @@ export default function AdminProductsPage() {
         description="Kelola katalog yang tampil di website publik."
         help="Produk berstatus Draft tetap tersimpan tetapi tidak terlihat pengunjung. Gunakan tombol Edit untuk mengubah detail dan foto."
         actions={
-          <Link href="/dashboard/products/new">
-            <Button>
-              <Icon name="plus" size={16} />
-              Tambah produk
-            </Button>
-          </Link>
+          <Button onClick={() => { setCreateError(null); setCreateOpen(true); }}>
+            <Icon name="plus" size={16} />
+            Tambah produk
+          </Button>
         }
       />
 
@@ -86,10 +129,9 @@ export default function AdminProductsPage() {
           title="Belum ada produk"
           description="Tambahkan produk pertama agar tampil di website."
           action={
-            <Link href="/dashboard/products/new">
-              <Button>
-                <Icon name="plus" size={16} />Tambah produk</Button>
-            </Link>
+            <Button onClick={() => { setCreateError(null); setCreateOpen(true); }}>
+              <Icon name="plus" size={16} />Tambah produk
+            </Button>
           }
         />
       )}
@@ -114,7 +156,7 @@ export default function AdminProductsPage() {
                     <p className="font-mono text-mono-sm text-ink-variant">/{product.slug}</p>
                   </td>
                   <td className="px-4 py-3 capitalize text-ink-variant">
-                    {product.category?.replace("-", " ") ?? "—"}
+                    {product.category === "catering" ? "Catering" : product.category === "snack" ? "Snack" : (product.category?.replace("-", " ") ?? "—")}
                   </td>
                   <td className="px-4 py-3 font-mono text-mono-sm tabular-nums text-ink">
                     {formatRupiah(product.price)}
@@ -126,12 +168,10 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
-                      <Link href={`/dashboard/products/${product.id}/edit`}>
-                        <Button size="sm" variant="outline">
-                          <Icon name="edit" size={14} />
-                          Edit
-                        </Button>
-                      </Link>
+                      <Button size="sm" variant="outline" onClick={() => { setEditError(null); setEditingProduct(product); }}>
+                        <Icon name="edit" size={14} />
+                        Edit
+                      </Button>
                       <Button
                         size="sm"
                         variant="danger"
@@ -149,6 +189,47 @@ export default function AdminProductsPage() {
         </div>
       )}
 
+      <Modal
+        open={createOpen}
+        title="Tambah produk"
+        onClose={() => { if (!createSaving) { setCreateOpen(false); setCreateError(null); } }}
+        maxWidthClass="max-w-3xl"
+      >
+        {createError && (
+          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+            {createError}
+          </p>
+        )}
+        <ProductForm
+          key={createOpen ? "create-open" : "create-closed"}
+          submitting={createSaving}
+          onSubmit={handleCreateSubmit}
+          onCancel={() => { if (!createSaving) { setCreateOpen(false); setCreateError(null); } }}
+        />
+      </Modal>
+
+      <Modal
+        open={!!editingProduct}
+        title={editingProduct ? `Edit Produk: ${editingProduct.name}` : "Edit Produk"}
+        onClose={() => { if (!editSaving) { setEditingProduct(null); setEditError(null); } }}
+        maxWidthClass="max-w-3xl"
+      >
+        {editError && (
+          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+            {editError}
+          </p>
+        )}
+        {editingProduct && (
+          <ProductForm
+            key={editingProduct.id}
+            initial={editingProduct}
+            submitting={editSaving}
+            onSubmit={handleEditSubmit}
+            onCancel={() => { if (!editSaving) { setEditingProduct(null); setEditError(null); } }}
+          />
+        )}
+      </Modal>
+
       <ConfirmDialog
         open={confirmOpen}
         title="Hapus produk?"
@@ -164,5 +245,3 @@ export default function AdminProductsPage() {
     </div>
   );
 }
-
-

@@ -18,11 +18,6 @@ export const NAV_LINKS = [
 export const PRODUCT_CATEGORIES = [
   { value: "catering", label: "Catering" },
   { value: "snack", label: "Snack" },
-  { value: "dry-cake", label: "Kue Kering" },
-  { value: "boxed-meal", label: "Nasi Kotak" },
-  { value: "event-package", label: "Paket Acara" },
-  { value: "buffet", label: "Prasmanan" },
-  { value: "other", label: "Lainnya" },
 ] as const;
 
 export const PUBLIC_PRODUCT_CATEGORIES = PRODUCT_CATEGORIES;

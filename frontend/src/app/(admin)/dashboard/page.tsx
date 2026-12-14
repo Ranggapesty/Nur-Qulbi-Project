@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { StatCard } from "@/components/molecules/StatCard";
-import { Badge } from "@/components/atoms/Badge";
 import { Button } from "@/components/atoms/Button";
 import { Icon } from "@/components/atoms/Icon";
 import { Reveal } from "@/components/atoms/Reveal";
@@ -11,8 +9,6 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminSectionCard } from "@/components/admin/AdminSectionCard";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { useContent } from "@/features/content/hooks/useContent";
-import { inquiriesApi } from "@/features/inquiries/services/inquiriesApi";
-import { Inquiry } from "@/types/database";
 
 const GUIDE_STEPS = [
   {
@@ -38,49 +34,19 @@ const GUIDE_STEPS = [
   },
   {
     title: "Publikasikan produk",
-    description: "Semua kategori tampil di katalog publik. Pastikan status Published.",
+    description: "Pastikan kategori, harga, dan status produk sudah benar agar tampil di katalog.",
     href: "/dashboard/products",
     cta: "Kelola produk",
     icon: "package" as const,
   },
-  {
-    title: "Pantau kotak masuk",
-    description: "Balas permintaan peminat melalui WhatsApp dan perbarui statusnya.",
-    href: "/dashboard/inquiries",
-    cta: "Buka kotak masuk",
-    icon: "inbox" as const,
-  },
 ];
-
-const STATUS_LABEL: Record<Inquiry["status"], string> = {
-  new: "Baru",
-  contacted: "Dihubungi",
-  closed: "Selesai",
-};
-
-const STATUS_TONE: Record<Inquiry["status"], "warning" | "brand" | "success"> = {
-  new: "warning",
-  contacted: "brand",
-  closed: "success",
-};
 
 export default function DashboardOverviewPage() {
   const { products, loading } = useProducts({ admin: true, enabled: true });
   const { content } = useContent();
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
-
-  useEffect(() => {
-    inquiriesApi
-      .list()
-      .then(setInquiries)
-      .catch(() => {
-        /* ignore stats errors */
-      });
-  }, []);
 
   const published = products.filter((p) => p.isPublished).length;
-  const newCount = inquiries.filter((item) => item.status === "new").length;
-  const recent = inquiries.slice(0, 4);
+  const draft = products.filter((p) => !p.isPublished).length;
   const today = new Date().toLocaleDateString("id-ID", {
     weekday: "long",
     day: "numeric",
@@ -92,13 +58,13 @@ export default function DashboardOverviewPage() {
     <div className="mx-auto max-w-6xl space-y-5">
       <AdminPageHeader
         title="Ringkasan"
-        description="Pantau konten, produk, dan permintaan masuk dari satu halaman."
-        help="Mulai dari panduan di bawah jika website baru dipasang. Angka di kartu diperbarui otomatis setiap halaman dibuka."
+        description="Pantau konten dan produk website dari satu halaman."
+        help="Mulai dari panduan di bawah jika website baru dipasang. Perubahan konten tampil setelah disimpan."
         actions={
-          <Link href="/dashboard/products/new">
+          <Link href="/dashboard/products">
             <Button size="sm">
-              <Icon name="plus" size={14} />
-              Produk baru
+              <Icon name="package" size={14} />
+              Kelola produk
             </Button>
           </Link>
         }
@@ -119,8 +85,7 @@ export default function DashboardOverviewPage() {
                 Selamat datang di panel Nur&apos;Qulbi
               </h2>
               <p className="mt-1 max-w-md font-body text-body-sm text-white/80">
-                Perbarui konten dengan teliti — pengunjung melihat perubahan segera setelah
-                disimpan.
+                Perbarui konten dengan teliti — pengunjung melihat perubahan setelah halaman website di-refresh.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -134,14 +99,14 @@ export default function DashboardOverviewPage() {
                   Edit profil
                 </Button>
               </Link>
-              <Link href="/dashboard/inquiries">
+              <Link href="/" target="_blank">
                 <Button
                   size="sm"
                   variant="ghost"
                   className="bg-white text-brand-700 hover:bg-brand-50"
                 >
-                  <Icon name="inbox" size={14} />
-                  Kotak masuk
+                  <Icon name="external-link" size={14} />
+                  Lihat website
                 </Button>
               </Link>
             </div>
@@ -149,7 +114,7 @@ export default function DashboardOverviewPage() {
         </div>
       </Reveal>
 
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label="Total produk"
           value={loading ? "—" : products.length}
@@ -162,23 +127,17 @@ export default function DashboardOverviewPage() {
           hint="Tampil di website"
         />
         <StatCard
-          label="Permintaan baru"
-          value={newCount}
-          icon={<Icon name="inbox" size={16} />}
-          hint="Belum ditindaklanjuti"
-        />
-        <StatCard
-          label="Total permintaan"
-          value={inquiries.length}
-          icon={<Icon name="users" size={16} />}
-          hint="Semua kotak masuk"
+          label="Draf"
+          value={loading ? "—" : draft}
+          icon={<Icon name="edit" size={16} />}
+          hint="Belum tampil di website"
         />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <AdminSectionCard
           title="Panduan mengelola website"
-          description="Ikuti lima langkah ini agar website siap dilihat calon pelanggan."
+          description="Ikuti langkah ini agar website siap dilihat calon pelanggan."
           icon="sparkles"
           contentClassName="p-3 sm:p-3"
         >
@@ -212,71 +171,29 @@ export default function DashboardOverviewPage() {
           </ol>
         </AdminSectionCard>
 
-        <div className="space-y-5">
-          <AdminSectionCard
-            title="Profil usaha"
-            description="Ringkasan informasi yang tampil di website."
-            icon="restaurant"
+        <AdminSectionCard
+          title="Profil usaha"
+          description="Ringkasan informasi yang tampil di website."
+          icon="restaurant"
+        >
+          <p className="font-headline text-title-md font-bold text-ink">
+            {content?.businessName ?? "Memuat..."}
+          </p>
+          <p className="mt-1 font-body text-body-sm leading-5 text-ink-variant">
+            {content?.address ?? "Alamat belum diisi"}
+          </p>
+          <p className="font-body text-body-sm text-ink-variant">
+            {content?.operatingHours ?? "Jam operasional belum diisi"}
+          </p>
+          <Link
+            href="/dashboard/content"
+            className="focus-ring mt-3 inline-flex items-center gap-1 font-label text-label-sm uppercase text-brand-600 hover:text-brand-800"
           >
-            <p className="font-headline text-title-md font-bold text-ink">
-              {content?.businessName ?? "Memuat..."}
-            </p>
-            <p className="mt-1 font-body text-body-sm leading-5 text-ink-variant">
-              {content?.address ?? "Alamat belum diisi"}
-            </p>
-            <p className="font-body text-body-sm text-ink-variant">
-              {content?.operatingHours ?? "Jam operasional belum diisi"}
-            </p>
-            <Link
-              href="/dashboard/content"
-              className="focus-ring mt-3 inline-flex items-center gap-1 font-label text-label-sm uppercase text-brand-600 hover:text-brand-800"
-            >
-              Edit profil
-              <Icon name="arrow-right" size={13} />
-            </Link>
-          </AdminSectionCard>
-
-          <AdminSectionCard
-            title="Permintaan terbaru"
-            description="Klik kotak masuk untuk menindaklanjuti."
-            icon="inbox"
-            contentClassName="p-3"
-          >
-            {recent.length === 0 ? (
-              <p className="px-2 py-3 font-body text-body-sm text-ink-variant">
-                Belum ada permintaan masuk.
-              </p>
-            ) : (
-              <ul className="space-y-1">
-                {recent.map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 hover:bg-canvas"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate font-body text-body-sm font-medium text-ink">
-                        {item.name}
-                      </p>
-                      <p className="truncate font-body text-body-sm text-ink-variant">
-                        {item.productName ?? "Konsultasi umum"}
-                      </p>
-                    </div>
-                    <Badge tone={STATUS_TONE[item.status]}>{STATUS_LABEL[item.status]}</Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link
-              href="/dashboard/inquiries"
-              className="focus-ring mt-1 inline-flex items-center gap-1 px-2 font-label text-label-sm uppercase text-brand-600 hover:text-brand-800"
-            >
-              Buka semua
-              <Icon name="arrow-right" size={13} />
-            </Link>
-          </AdminSectionCard>
-        </div>
+            Edit profil
+            <Icon name="arrow-right" size={13} />
+          </Link>
+        </AdminSectionCard>
       </div>
     </div>
   );
 }
-

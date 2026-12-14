@@ -4,11 +4,6 @@ export const API_PREFIX = "/api";
 export const PRODUCT_CATEGORIES = [
   "catering",
   "snack",
-  "dry-cake",
-  "boxed-meal",
-  "event-package",
-  "buffet",
-  "other",
 ] as const;
 
 export const INQUIRY_STATUSES = ["new", "contacted", "closed"] as const;

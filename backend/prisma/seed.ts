@@ -77,7 +77,7 @@ async function main(): Promise<void> {
     {
       name: "Paket Nasi Kotak Standar",
       slug: "paket-nasi-kotak-standar",
-      category: "boxed-meal",
+      category: "catering",
       price: 25000,
       description: "Nasi, lauk utama, sayur, sambal, dan kerupuk.",
       minOrder: 20,
@@ -87,7 +87,7 @@ async function main(): Promise<void> {
     {
       name: "Paket Nasi Kotak Premium",
       slug: "paket-nasi-kotak-premium",
-      category: "boxed-meal",
+      category: "catering",
       price: 35000,
       description: "Nasi, dua lauk protein, sayur, buah, dan air mineral.",
       minOrder: 20,
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
     {
       name: "Paket Prasmanan Acara",
       slug: "paket-prasmanan-acara",
-      category: "buffet",
+      category: "catering",
       price: 35000,
       description: "Paket prasmanan untuk acara dengan menu beragam.",
       minOrder: 25,
@@ -117,7 +117,7 @@ async function main(): Promise<void> {
     {
       name: "Paket Acara Syukuran",
       slug: "paket-acara-syukuran",
-      category: "event-package",
+      category: "catering",
       price: 40000,
       description: "Paket lengkap untuk syukuran, tumpeng mini, dan lauk pendamping.",
       minOrder: 20,
@@ -127,7 +127,7 @@ async function main(): Promise<void> {
     {
       name: "Kue Kering Assortment",
       slug: "kue-kering-assortment",
-      category: "dry-cake",
+      category: "snack",
       price: 75000,
       description: "Assortment kue kering premium untuk hari raya.",
       minOrder: 10,
@@ -137,7 +137,7 @@ async function main(): Promise<void> {
     {
       name: "Kue Kering Nastar",
       slug: "kue-kering-nastar",
-      category: "dry-cake",
+      category: "snack",
       price: 65000,
       description: "Nastar lembut dengan selai nanas buatan sendiri.",
       minOrder: 10,
@@ -167,7 +167,7 @@ async function main(): Promise<void> {
     {
       name: "Tumpeng Mini",
       slug: "tumpeng-mini",
-      category: "other",
+      category: "catering",
       price: 150000,
       description: "Tumpeng mini lengkap dengan lauk pendamping untuk syukuran.",
       minOrder: 1,

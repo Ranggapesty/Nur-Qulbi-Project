@@ -60,9 +60,19 @@ export function Navbar() {
     setOpen(false);
   }, [pathname]);
 
+  function scrollToMenu() {
+    if (pathname !== "/") {
+      router.push("/#paket");
+      return;
+    }
+    const target = document.getElementById("paket");
+    if (target) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }
+
   function handleSearch(value: string) {
     window.dispatchEvent(new CustomEvent("nurqulbi:search", { detail: value }));
-    if (pathname !== "/") router.push("/#paket");
   }
 
   return (
@@ -130,6 +140,7 @@ export function Navbar() {
               type="search"
               aria-label="Cari menu catering"
               placeholder="Cari menu..."
+              onFocus={scrollToMenu}
               onChange={(e) => handleSearch(e.target.value)}
               className="w-full border-0 bg-transparent p-0 font-body text-body-sm text-ink placeholder:text-ink-variant focus:outline-none focus:ring-0"
             />
@@ -174,6 +185,7 @@ export function Navbar() {
               type="search"
               aria-label="Cari menu catering"
               placeholder="Cari menu..."
+              onFocus={scrollToMenu}
               onChange={(e) => handleSearch(e.target.value)}
               className="w-full border-0 bg-transparent p-0 font-body text-body-sm text-ink placeholder:text-ink-variant focus:outline-none focus:ring-0"
             />

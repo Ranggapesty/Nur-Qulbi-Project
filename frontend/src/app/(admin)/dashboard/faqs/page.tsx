@@ -7,6 +7,7 @@ import { Spinner } from "@/components/atoms/Spinner";
 import { Icon } from "@/components/atoms/Icon";
 import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
+import { Modal } from "@/components/fragments/Modal";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { FaqPayload, faqsApi } from "@/features/faqs/services/faqsApi";
@@ -18,13 +19,19 @@ const emptyForm: FaqPayload = { question: "", answer: "", sortOrder: "0" };
 export default function AdminFaqsPage() {
   const [items, setItems] = useState<FaqItem[]>([]);
   const [form, setForm] = useState<FaqPayload>(emptyForm);
-  const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+
+  const [editId, setEditId] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState<FaqPayload>(emptyForm);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -46,44 +53,84 @@ export default function AdminFaqsPage() {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
+  function updateEdit<K extends keyof FaqPayload>(key: K, value: string) {
+    setEditForm((prev) => ({ ...prev, [key]: value }));
+  }
+
   function reset() {
     setForm(emptyForm);
-    setEditingId(null);
+    setCreateError(null);
+  }
+
+  function openCreate() {
+    reset();
+    setCreateOpen(true);
+  }
+
+  function closeCreate() {
+    if (saving) return;
+    setCreateOpen(false);
+    reset();
   }
 
   function startEdit(item: FaqItem) {
-    setEditingId(item.id);
-    setForm({
+    setEditId(item.id);
+    setEditForm({
       question: item.question,
       answer: item.answer,
       sortOrder: String(item.sortOrder),
     });
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    setEditError(null);
+  }
+
+  function closeEdit() {
+    if (editSaving) return;
+    setEditId(null);
+    setEditForm(emptyForm);
+    setEditError(null);
   }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!form.question.trim() || !form.answer.trim()) {
-      setError("Pertanyaan dan jawaban wajib diisi.");
+      setCreateError("Pertanyaan dan jawaban wajib diisi.");
       return;
     }
     setSaving(true);
-    setError(null);
+    setCreateError(null);
     setNotice(null);
     try {
-      if (editingId) {
-        await faqsApi.update(editingId, form);
-        setNotice("FAQ diperbarui.");
-      } else {
-        await faqsApi.create(form);
-        setNotice("FAQ ditambahkan.");
-      }
+      await faqsApi.create(form);
+      setNotice("FAQ ditambahkan.");
+      setCreateOpen(false);
       reset();
       await load();
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Gagal menyimpan FAQ");
+      setCreateError(err instanceof ApiRequestError ? err.message : "Gagal menyimpan FAQ");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleEditSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!editId) return;
+    if (!editForm.question.trim() || !editForm.answer.trim()) {
+      setEditError("Pertanyaan dan jawaban wajib diisi.");
+      return;
+    }
+    setEditSaving(true);
+    setEditError(null);
+    setNotice(null);
+    try {
+      await faqsApi.update(editId, editForm);
+      setNotice("FAQ diperbarui.");
+      closeEdit();
+      await load();
+    } catch (err) {
+      setEditError(err instanceof ApiRequestError ? err.message : "Gagal menyimpan FAQ");
+    } finally {
+      setEditSaving(false);
     }
   }
 
@@ -121,46 +168,12 @@ export default function AdminFaqsPage() {
         <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
       )}
 
-      <form onSubmit={handleSubmit} className="surface-card space-y-4 p-5">
-        <div className="flex items-center justify-between">
-          <Text variant="h4">{editingId ? "Edit FAQ" : "Tambah FAQ"}</Text>
-          {editingId && (
-            <Button type="button" size="sm" variant="ghost" onClick={reset}>
-              Batal edit
-            </Button>
-          )}
-        </div>
-        <FormField
-          label="Pertanyaan"
-          name="question"
-          value={form.question}
-          onChange={(e) => update("question", e.target.value)}
-          required
-          placeholder="Bagaimana cara memesan?"
-          hint="Tulis pertanyaan seperti yang biasa dicari pelanggan"
-        />
-        <FormTextareaField
-          label="Jawaban"
-          name="answer"
-          rows={4}
-          value={form.answer}
-          onChange={(e) => update("answer", e.target.value)}
-          required
-          placeholder="Tuliskan jawaban yang jelas..."
-          hint="Jawab singkat dan langsung. Sebutkan langkah atau kontak jika perlu."
-        />
-        <FormField
-          label="Urutan"
-          name="sortOrder"
-          type="number"
-          value={form.sortOrder}
-          onChange={(e) => update("sortOrder", e.target.value)}
-          hint="Kecil tampil lebih dulu"
-        />
-        <Button type="submit" loading={saving}>
-          {editingId ? "Simpan perubahan" : "Tambah FAQ"}
+      <div>
+        <Button onClick={openCreate}>
+          <Icon name="plus" size={16} />
+          Tambah FAQ
         </Button>
-      </form>
+      </div>
 
       {loading ? (
         <div className="flex justify-center py-16">
@@ -202,6 +215,90 @@ export default function AdminFaqsPage() {
         </ul>
       )}
 
+      <Modal open={createOpen} title="Tambah FAQ" onClose={closeCreate}>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {createError && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+              {createError}
+            </p>
+          )}
+          <FormField
+            label="Pertanyaan"
+            name="question"
+            value={form.question}
+            onChange={(e) => update("question", e.target.value)}
+            required
+            placeholder="Bagaimana cara memesan?"
+            hint="Tulis pertanyaan seperti yang biasa dicari pelanggan"
+          />
+          <FormTextareaField
+            label="Jawaban"
+            name="answer"
+            rows={4}
+            value={form.answer}
+            onChange={(e) => update("answer", e.target.value)}
+            required
+            placeholder="Tuliskan jawaban yang jelas..."
+            hint="Jawab singkat dan langsung. Sebutkan langkah atau kontak jika perlu."
+          />
+          <FormField
+            label="Urutan"
+            name="sortOrder"
+            type="number"
+            value={form.sortOrder}
+            onChange={(e) => update("sortOrder", e.target.value)}
+            hint="Kecil tampil lebih dulu"
+          />
+          <div className="flex justify-end">
+            <Button type="submit" loading={saving}>
+              Simpan
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal open={!!editId} title="Edit FAQ" onClose={closeEdit}>
+        <form onSubmit={handleEditSubmit} className="space-y-4">
+          {editError && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
+              {editError}
+            </p>
+          )}
+          <FormField
+            label="Pertanyaan"
+            name="edit-question"
+            value={editForm.question}
+            onChange={(e) => updateEdit("question", e.target.value)}
+            required
+            placeholder="Bagaimana cara memesan?"
+            hint="Tulis pertanyaan seperti yang biasa dicari pelanggan"
+          />
+          <FormTextareaField
+            label="Jawaban"
+            name="edit-answer"
+            rows={4}
+            value={editForm.answer}
+            onChange={(e) => updateEdit("answer", e.target.value)}
+            required
+            placeholder="Tuliskan jawaban yang jelas..."
+            hint="Jawab singkat dan langsung. Sebutkan langkah atau kontak jika perlu."
+          />
+          <FormField
+            label="Urutan"
+            name="edit-sortOrder"
+            type="number"
+            value={editForm.sortOrder}
+            onChange={(e) => updateEdit("sortOrder", e.target.value)}
+            hint="Kecil tampil lebih dulu"
+          />
+          <div className="flex justify-end">
+            <Button type="submit" loading={editSaving}>
+              Simpan perubahan
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
       <ConfirmDialog
         open={!!deleteId}
         title="Hapus FAQ?"
@@ -213,4 +310,3 @@ export default function AdminFaqsPage() {
     </div>
   );
 }
-
