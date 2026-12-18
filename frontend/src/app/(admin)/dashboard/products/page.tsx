@@ -12,7 +12,7 @@ import { Modal } from "@/components/fragments/Modal";
 import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { productsApi } from "@/features/products/services/productsApi";
-import { formatRupiah } from "@/lib/utils";
+import { formatRupiah, getMediaUrl } from "@/lib/utils";
 import { ApiRequestError } from "@/services/apiClient";
 import { Product } from "@/types/database";
 
@@ -138,7 +138,7 @@ export default function AdminProductsPage() {
 
       {!loading && products.length > 0 && (
         <div className="surface-card overflow-x-auto">
-          <table className="min-w-[720px] divide-y divide-outline-variant/40 text-body-sm">
+          <table className="w-full min-w-[760px] divide-y divide-outline-variant/40 text-body-sm">
             <thead className="bg-white/60">
               <tr>
                 <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Produk</th>
@@ -149,41 +149,62 @@ export default function AdminProductsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/40">
-              {products.map((product) => (
-                <tr key={product.id} className="hover:bg-white/60">
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-ink">{product.name}</p>
-                    <p className="font-mono text-mono-sm text-ink-variant">/{product.slug}</p>
-                  </td>
-                  <td className="px-4 py-3 capitalize text-ink-variant">
-                    {product.category === "catering" ? "Catering" : product.category === "snack" ? "Snack" : (product.category?.replace("-", " ") ?? "—")}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-mono-sm tabular-nums text-ink">
-                    {formatRupiah(product.price)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge tone={product.isPublished ? "success" : "neutral"}>
-                      {product.isPublished ? "Tayang" : "Draf"}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex justify-end gap-2">
-                      <Button size="sm" variant="outline" onClick={() => { setEditError(null); setEditingProduct(product); }}>
-                        <Icon name="edit" size={14} />
-                        Edit
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="danger"
-                        onClick={() => askDelete(product.id)}
-                        aria-label={`Hapus produk ${product.name}`}
-                      >
-                        <Icon name="trash" size={14} />
-                      </Button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {products.map((product) => {
+                const imageUrl = getMediaUrl(product.imageUrl);
+                return (
+                  <tr key={product.id} className="hover:bg-white/60">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-hairline bg-mint">
+                          {imageUrl ? (
+                            <img
+                              src={imageUrl}
+                              alt={product.name}
+                              className="h-full w-full object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center text-brand-400">
+                              <Icon name="image" size={18} />
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-medium text-ink">{product.name}</p>
+                          <p className="truncate font-mono text-mono-sm text-ink-variant">/{product.slug}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 capitalize text-ink-variant">
+                      {product.category === "catering" ? "Catering" : product.category === "snack" ? "Snack" : (product.category?.replace("-", " ") ?? "—")}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-mono-sm tabular-nums text-ink">
+                      {formatRupiah(product.price)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <Badge tone={product.isPublished ? "success" : "neutral"}>
+                        {product.isPublished ? "Tayang" : "Draf"}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end gap-2">
+                        <Button size="sm" variant="outline" onClick={() => { setEditError(null); setEditingProduct(product); }}>
+                          <Icon name="edit" size={14} />
+                          Edit
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          onClick={() => askDelete(product.id)}
+                          aria-label={`Hapus produk ${product.name}`}
+                        >
+                          <Icon name="trash" size={14} />
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

@@ -198,7 +198,7 @@ export default function AdminCertificatesPage() {
       ) : items.length === 0 ? (
         <EmptyState title="Belum ada sertifikat" description="Unggah sertifikat pertama melalui formulir di atas." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {items.map((item) => {
             const imageUrl = getMediaUrl(item.imageUrl);
             return (
@@ -213,7 +213,7 @@ export default function AdminCertificatesPage() {
                 <div className="space-y-2 p-4">
                   <p className="font-headline text-title-md text-ink">{item.title}</p>
                   <p className="font-body text-body-sm text-ink-variant">{[item.issuer, item.issuedYear ? `Tahun ${item.issuedYear}` : null].filter(Boolean).join(" · ") || "—"}</p>
-                  <div className="flex gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     <Button size="sm" variant="outline" onClick={() => startEdit(item)}><Icon name="edit" size={14} />Edit</Button>
                     <Button size="sm" variant="danger" onClick={() => setDeleteId(item.id)} aria-label={`Hapus sertifikat ${item.title}`}><Icon name="trash" size={14} /></Button>
                   </div>

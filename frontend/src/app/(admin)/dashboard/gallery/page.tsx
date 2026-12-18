@@ -225,7 +225,7 @@ export default function AdminGalleryPage() {
       ) : items.length === 0 ? (
         <EmptyState title="Belum ada foto galeri" description="Unggah foto pertama melalui formulir di atas." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {items.map((item) => {
             const imageUrl = getMediaUrl(item.imageUrl);
             return (
@@ -249,7 +249,7 @@ export default function AdminGalleryPage() {
                 <div className="space-y-2 p-4">
                   <p className="font-headline text-title-md text-ink">{item.caption || "Tanpa keterangan"}</p>
                   <p className="font-body text-body-sm text-ink-variant">Urutan {item.sortOrder}</p>
-                  <div className="flex gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     <Button size="sm" variant="outline" onClick={() => startEdit(item)}>
                       <Icon name="edit" size={14} />
                       Edit
