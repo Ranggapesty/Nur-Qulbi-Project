@@ -21,7 +21,7 @@ function prefersReducedMotion() {
 export function StatCard({ label, value, icon, hint, className }: StatCardProps) {
   const numeric = typeof value === "number";
   const [display, setDisplay] = useState<number | string>(numeric ? 0 : value);
-  const frameRef = useRef<number>();
+  const frameRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (!numeric) {

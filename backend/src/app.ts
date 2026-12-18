@@ -3,7 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import path from "path";
 
-import { env } from "./config/env";
+import { env, isDevelopment } from "./config/env";
 import { API_PREFIX } from "./config/constants";
 import { apiLimiter } from "./middlewares/rateLimiter";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler";
@@ -28,9 +28,29 @@ export function createApp(): express.Application {
   app.set("trust proxy", 1);
 
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+  const allowedOrigins = env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean);
+  const allowVercelPreview = allowedOrigins.includes("https://*.vercel.app");
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(",").map((o) => o.trim()),
+      origin: (origin, callback) => {
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+        if (allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        if (allowVercelPreview && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+          callback(null, true);
+          return;
+        }
+        if (isDevelopment && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
     })
   );
@@ -43,8 +63,21 @@ export function createApp(): express.Application {
   app.use(apiLimiter);
   app.use(catalogVersionBump);
 
+  app.use(`${API_PREFIX}`, (req, res, next) => {
+    if (
+      req.method === "GET" &&
+      /^\/(products|gallery|content|timeline|certificates|testimonials|faqs)(\/|$)/.test(req.path) &&
+      !req.path.startsWith("/products/admin/") &&
+      req.path !== "/products/catalog-version"
+    ) {
+      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
+    }
+    next();
+  });
+
   // Health check
   app.get("/api/health", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
     sendSuccess(res, { status: "ok", uptime: process.uptime() });
   });
 

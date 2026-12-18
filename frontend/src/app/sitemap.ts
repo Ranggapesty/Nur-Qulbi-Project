@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE, PUBLIC_PRODUCT_CATEGORY_VALUES } from "@/lib/constants";
 import { productsApi } from "@/features/products/services/productsApi";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

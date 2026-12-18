@@ -76,7 +76,7 @@ docker compose up -d --build
 docker compose exec backend npm run seed
 ```
 
-The seed creates the initial admin when none exists. If both seed variables are set when rerunning it, they rotate credentials for the existing single admin; without them, existing credentials are unchanged. The seed never prints passwords and there is no admin registration. It also inserts the initial business profile and sample products; replace sample data with approved partner information before launch. For local backend development, set the same seed variables in `backend/.env`.
+The seed creates the initial admin only when none exists and never changes existing credentials, so restarts and redeploys are safe. Set both seed variables only for the first run; after the admin exists they are ignored. The seed never prints passwords and there is no admin registration. It also inserts the initial business profile and sample products; replace sample data with approved partner information before launch. For local backend development, set the same seed variables in `backend/.env`.
 
 ## API Overview
 

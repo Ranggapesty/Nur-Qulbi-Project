@@ -160,10 +160,10 @@ await test("GET /products?search=nasi → filtered", async () => {
   expect(r.json.data.length >= 1, "no results for 'nasi'");
 });
 
-await test("GET /products?category=buffet → filtered", async () => {
-  const r = await req("GET", "/products?category=buffet");
+await test("GET /products?category=catering → filtered", async () => {
+  const r = await req("GET", "/products?category=catering");
   expect(r.status === 200, `status ${r.status}`);
-  expect(r.json.data.every((p) => p.category === "buffet"), "wrong category");
+  expect(r.json.data.every((p) => p.category === "catering"), "wrong category");
 });
 
 await test("GET /products with unsupported category → 400", async () => {

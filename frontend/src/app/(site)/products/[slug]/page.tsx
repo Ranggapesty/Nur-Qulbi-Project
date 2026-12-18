@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Container } from "@/components/fragments/Container";
 import { Badge } from "@/components/atoms/Badge";
 import { Button } from "@/components/atoms/Button";
@@ -14,7 +15,7 @@ import { PRODUCT_CATEGORIES, PUBLIC_PRODUCT_CATEGORY_VALUES, SITE } from "@/lib/
 import { generateSeo } from "@/lib/seo";
 import { Product } from "@/types/database";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 interface Props {
   params: { slug: string };
@@ -59,23 +60,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = await loadProduct(params.slug);
 
   if (!isPublicProduct(product)) {
-    return (
-      <Container size="narrow" className="py-24 text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-50 text-brand-600">
-          <Icon name="package" size={28} />
-        </span>
-        <Text variant="h2" className="mt-4">
-          Produk tidak ditemukan
-        </Text>
-        <Text className="mt-2">Produk yang Anda cari tidak tersedia.</Text>
-        <Link href="/products" className="mt-6 inline-block">
-          <Button variant="outline">
-            <Icon name="arrow-right" size={16} className="rotate-180" />
-            Kembali ke katalog
-          </Button>
-        </Link>
-      </Container>
-    );
+    notFound();
   }
 
   const imageUrl = getMediaUrl(product.imageUrl);

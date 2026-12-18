@@ -9,9 +9,9 @@ async function main(): Promise<void> {
     throw new Error("Expected at most one admin account; remove extra accounts before seeding.");
   }
 
-  const username = process.env.SEED_ADMIN_USERNAME?.trim();
-  const password = process.env.SEED_ADMIN_PASSWORD;
-  if (username || password) {
+  if (adminCount === 0) {
+    const username = process.env.SEED_ADMIN_USERNAME?.trim();
+    const password = process.env.SEED_ADMIN_PASSWORD;
     if (!username || username.length > 100) {
       throw new Error("Set SEED_ADMIN_USERNAME (1-100 characters) with the admin password.");
     }
@@ -20,17 +20,7 @@ async function main(): Promise<void> {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    if (adminCount === 0) {
-      await prisma.admin.create({ data: { username, passwordHash } });
-    } else {
-      const existing = await prisma.admin.findFirstOrThrow();
-      await prisma.admin.update({
-        where: { id: existing.id },
-        data: { username, passwordHash },
-      });
-    }
-  } else if (adminCount === 0) {
-    throw new Error("Set SEED_ADMIN_USERNAME and SEED_ADMIN_PASSWORD to create the initial admin.");
+    await prisma.admin.create({ data: { username, passwordHash } });
   }
 
   // Placeholder images are intentionally generic. Replace them via the admin

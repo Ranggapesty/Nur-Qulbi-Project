@@ -17,7 +17,7 @@ import {
 } from "@/features/landing/server";
 import { getSocialLinks } from "@/lib/social";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 export const metadata = generateSeo({
   title: "Tentang Kami",

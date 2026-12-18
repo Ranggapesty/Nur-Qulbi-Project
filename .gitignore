@@ -7,6 +7,7 @@ node_modules/
 frontend/.next/
 frontend/out/
 frontend/next-env.d.ts
+.vercel/
 
 # Backend build
 backend/dist/
@@ -18,6 +19,9 @@ backend/coverage/
 .env.*.local
 frontend/.env.local
 backend/.env
+deploy/rclone.conf
+deploy/*.dump
+deploy/*.tar.gz
 
 # Uploads (runtime data)
 backend/uploads/*
@@ -45,3 +49,4 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+!deploy/.env.production.example

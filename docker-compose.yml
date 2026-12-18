@@ -4,15 +4,15 @@ services:
     container_name: nurqulbi-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: nurqulbi
-      POSTGRES_PASSWORD: nurqulbi_secret
-      POSTGRES_DB: nurqulbi
+      POSTGRES_USER: ${POSTGRES_USER:-nurqulbi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nurqulbi_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-nurqulbi}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nurqulbi -d nurqulbi"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nurqulbi} -d ${POSTGRES_DB:-nurqulbi}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -29,11 +29,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
-      DATABASE_URL: postgresql://nurqulbi:nurqulbi_secret@postgres:5432/nurqulbi
-      JWT_SECRET: change-me-in-production-please-32chars
-      JWT_EXPIRES_IN: 1d
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nurqulbi}:${POSTGRES_PASSWORD:-nurqulbi_secret}@postgres:5432/${POSTGRES_DB:-nurqulbi}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-please-32chars}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1d}
       UPLOAD_DIR: /app/uploads
-      CORS_ORIGIN: http://localhost:3000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000,http://127.0.0.1:3000}
       SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME:-}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
     ports:
@@ -46,14 +46,16 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:4000
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
     container_name: nurqulbi-frontend
     restart: unless-stopped
     depends_on:
       - backend
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_API_URL: http://localhost:4000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
       API_INTERNAL_URL: http://backend:4000
     ports:
       - "3000:3000"

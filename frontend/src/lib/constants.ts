@@ -1,10 +1,22 @@
+const DEFAULT_SITE_URL = "http://localhost:3000";
+
+function normalizeSiteUrl(value: string | undefined): string {
+  const candidate = (value ?? "").trim();
+  if (!candidate) return DEFAULT_SITE_URL;
+  try {
+    return new URL(candidate).origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
 export const SITE = {
   name: "Nur'Qulbi Catering",
   fullName: "Nur'Qulbi Catering, Snack & Kue Kering",
   tagline: "Serving delicious food since 1994",
   description:
     "Snack and boxed meals in Banyumanik, Semarang. Established since 1994; orders are confirmed directly via WhatsApp.",
-  url: "https://nurqulbicatering.com",
+  url: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL),
 } as const;
 
 export const NAV_LINKS = [

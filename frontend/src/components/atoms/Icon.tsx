@@ -1,4 +1,4 @@
-import { SVGProps } from "react";
+import { JSX, SVGProps } from "react";
 import { cn } from "@/lib/utils";
 
 export type IconName =
@@ -10,6 +10,8 @@ export type IconName =
   | "chevron-right"
   | "close"
   | "external-link"
+  | "eye"
+  | "eye-off"
   | "image"
   | "location"
   | "local-shipping"
@@ -52,6 +54,18 @@ const paths: Record<IconName, JSX.Element> = {
       <path d="M15 3h6v6" />
       <path d="M10 14 21 3" />
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </>
+  ),
+  "eye-off": (
+    <>
+      <path d="M10.7 5.1A11.5 11.5 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.8 4.4M9.5 9.6A2.5 2.5 0 0 0 12 14.5c.9 0 1.6-.4 2.1-1M6.2 6.3C2.7 8.2 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.2" />
+      <path d="m3 3 18 18" />
     </>
   ),
   image: (

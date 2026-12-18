@@ -114,6 +114,16 @@ try {
     "seed existing database without credentials",
     withoutSeedCredentials
   );
+  const withDifferentSeedCredentials = {
+    ...ENV,
+    SEED_ADMIN_USERNAME: "should-not-apply",
+    SEED_ADMIN_PASSWORD: "should-not-apply-password",
+  };
+  run(
+    [path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs"), "prisma/seed.ts"],
+    "seed existing database with different credentials",
+    withDifferentSeedCredentials
+  );
 
   console.log("\n═══ STEP 4/6: start API server ═══");
   serverProc = spawn(

@@ -15,6 +15,7 @@ export default function LoginPage() {
   const { login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -70,15 +71,35 @@ export default function LoginPage() {
           autoComplete="username"
           required
         />
-        <FormField
-          label="Password"
-          name="password"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="current-password"
-          required
-        />
+        <div className="space-y-1.5">
+          <label
+            htmlFor="password"
+            className="block font-label text-label-sm uppercase text-ink-variant"
+          >
+            Password<span className="ml-0.5 text-red-500">*</span>
+          </label>
+          <div className="relative">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+              className="w-full rounded-sm border border-outline-variant bg-white px-3 py-2 pr-10 font-body text-body-md text-ink placeholder:text-ink-variant focus:border-brand-600 focus:outline-none focus:ring-0"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-variant hover:text-brand-600"
+              aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+              aria-pressed={showPassword}
+            >
+              <Icon name={showPassword ? "eye-off" : "eye"} size={18} />
+            </button>
+          </div>
+        </div>
 
         <Button
           type="submit"

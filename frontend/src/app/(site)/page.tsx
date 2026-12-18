@@ -17,7 +17,7 @@ import { ApiRequestError } from "@/services/apiClient";
 import { generateSeo } from "@/lib/seo";
 import { PUBLIC_PRODUCT_CATEGORY_VALUES, SITE } from "@/lib/constants";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 export const metadata = generateSeo({
   description: SITE.description,
