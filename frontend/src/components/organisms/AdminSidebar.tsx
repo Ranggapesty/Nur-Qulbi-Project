@@ -85,7 +85,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
             <p className="truncate font-headline text-title-md font-bold text-brand-700">
               {SITE.name}
             </p>
-            <p className="label-caps text-ink-variant/70">Admin Panel</p>
+            <p className="label-caps text-ink-variant/70">Panel Admin</p>
           </div>
           <button
             type="button"

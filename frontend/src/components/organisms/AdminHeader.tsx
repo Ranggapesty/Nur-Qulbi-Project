@@ -25,7 +25,7 @@ function resolveTitle(pathname: string) {
   const match = Object.keys(TITLES)
     .filter((key) => key !== "/dashboard" && pathname.startsWith(key))
     .sort((a, b) => b.length - a.length)[0];
-  return match ? TITLES[match] : "Dashboard";
+  return match ? TITLES[match] : "Dasbor";
 }
 
 export function AdminHeader({ onMenu }: { onMenu: () => void }) {

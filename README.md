@@ -1,51 +1,58 @@
-# Website & Social Media Marketing — Nur'Qulbi Catering
+# Website & Pemasaran Media Sosial — Nur'Qulbi Catering
 
-Monorepo for the promotional website project of **Nur'Qulbi Catering, Snack & Kue Kering**.
+Monorepo untuk proyek website promosi **Nur'Qulbi Catering, Snack & Kue Kering**.
 
-## Structure
+## Struktur
 
 ```
 Web MPTI/
-├── frontend/        # Next.js + TypeScript + Tailwind CSS (deployed on Vercel)
+├── frontend/        # Next.js + TypeScript + Tailwind CSS (ditayangkan di Vercel)
 ├── backend/         # Express + TypeScript + Prisma + PostgreSQL (Docker)
 └── docker-compose.yml
 ```
 
-## Tech Stack
+## Teknologi yang Digunakan
 
-| Layer    | Technology |
+| Lapisan | Teknologi |
 |----------|------------|
 | Frontend | Next.js (App Router), TypeScript, Tailwind CSS, Axios |
-| Backend  | Express, TypeScript, Prisma ORM, PostgreSQL |
-| Auth     | JWT (single admin account, no registration) |
-| Storage  | Local `/uploads` volume (persistent across container restarts) |
-| DevOps   | Docker, Docker Compose, GitHub Actions (planned) |
+| Backend | Express, TypeScript, Prisma ORM, PostgreSQL |
+| Autentikasi | JWT (satu akun admin, tanpa pendaftaran) |
+| Penyimpanan | Volume `/uploads` lokal (tetap ada setelah kontainer restart) |
+| DevOps | Docker, Docker Compose, GitHub Actions (rencana) |
 
-## Getting Started
+## Fitur Utama
 
-### Prerequisites
+- Katalog produk publik dengan filter kategori Catering dan Snack, pencarian, serta halaman detail produk.
+- Formulir peminat dengan pop-up pemilih menu: pengunjung bisa memilih beberapa produk dan menentukan jumlah untuk masing-masing produk.
+- Ringkasan pesanan hanya tersimpan sementara di memori halaman, tanpa `localStorage` maupun `sessionStorage`, sehingga hilang saat halaman dimuat ulang atau ditutup.
+- Permintaan diteruskan langsung ke WhatsApp dengan daftar produk dan jumlah yang sudah terisi. Tidak ada pembayaran di muka.
+- Panel admin untuk mengelola produk (termasuk unggah gambar), profil usaha, galeri, testimoni, FAQ, sertifikat, dan timeline.
 
-- Node.js 20+
-- Docker & Docker Compose
+## Cara Menjalankan
 
-### 1. Start the full stack (Docker)
+### Persyaratan
+
+- Node.js 20 atau lebih baru
+- Docker dan Docker Compose
+
+### 1. Menjalankan seluruh aplikasi (Docker)
 
 ```bash
 docker compose up -d --build
 ```
 
-This starts the frontend at [http://localhost:3000](http://localhost:3000), the API at `http://localhost:4000`, and PostgreSQL on port `5432`. The backend applies pending Prisma migrations automatically on startup.
-The frontend uses `http://localhost:4000` for browser requests and the Compose-only `http://backend:4000` address for server-side rendering.
+Perintah ini menyalakan frontend di [http://localhost:3000](http://localhost:3000), API di `http://localhost:4000`, dan PostgreSQL pada port `5432`. Backend menerapkan migrasi Prisma yang tertunda secara otomatis saat aplikasi dimulai. Frontend memakai `http://localhost:4000` untuk permintaan dari browser dan alamat `http://backend:4000` (khusus Compose) untuk render di sisi server.
 
-### 2. Local development (optional)
+### 2. Pengembangan lokal (opsional)
 
-Start only the database first:
+Jalankan hanya database terlebih dahulu:
 
 ```bash
 docker compose up -d postgres
 ```
 
-In one terminal, run the backend:
+Pada terminal pertama, jalankan backend:
 
 ```bash
 cd backend
@@ -56,7 +63,7 @@ npm run seed
 npm run dev
 ```
 
-In another terminal, run the frontend:
+Pada terminal kedua, jalankan frontend:
 
 ```bash
 cd frontend
@@ -65,55 +72,55 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Buka [http://localhost:3000](http://localhost:3000).
 
-## Initial Admin Setup
+## Penyiapan Admin Awal
 
-For a fresh database, copy the root `.env.example` to `.env` and set a private `SEED_ADMIN_PASSWORD` with at least 8 characters before starting Docker. Then initialize the database:
+Untuk database baru, salin `.env.example` di direktori utama menjadi `.env` dan tentukan `SEED_ADMIN_PASSWORD` bersifat pribadi dengan panjang minimal 8 karakter sebelum menjalankan Docker. Setelah itu, inisialisasi database:
 
 ```bash
 docker compose up -d --build
 docker compose exec backend npm run seed
 ```
 
-The seed creates the initial admin only when none exists and never changes existing credentials, so restarts and redeploys are safe. Set both seed variables only for the first run; after the admin exists they are ignored. The seed never prints passwords and there is no admin registration. It also inserts the initial business profile and sample products; replace sample data with approved partner information before launch. For local backend development, set the same seed variables in `backend/.env`.
+Proses pengisian awal hanya membuat admin jika belum ada dan tidak pernah mengubah kredensial yang sudah ada, sehingga aman setelah restart atau penerbitan ulang. Tetapkan kedua variabel pengisian awal hanya pada pertama kali; setelah admin ada, keduanya diabaikan. Proses ini tidak pernah menampilkan kata sandi dan tidak menyediakan pendaftaran admin. Proses ini juga memasukkan profil usaha awal dan produk contoh; ganti data contoh dengan data resmi mitra sebelum peluncuran. Untuk pengembangan backend lokal, tetapkan variabel yang sama di `backend/.env`.
 
-## API Overview
+## Ringkasan API
 
-The landing page combines the business profile, published snack and boxed-meal products, configured social links, WhatsApp contact, and an embedded map based on the profile address. Public product listings and detail pages are limited to snack and boxed-meal categories; other categories remain manageable by the admin but are not shown to visitors. There is no cart, checkout, or online payment; customers choose a quantity and continue to WhatsApp with the product and quantity prefilled. Contact, social, and map details are managed in the business profile.
+Halaman utama menggabungkan profil usaha, produk yang sudah diterbitkan, tautan media sosial yang diatur, kontak WhatsApp, dan peta berdasarkan alamat usaha. Daftar serta halaman detail produk publik dibatasi pada kategori Catering dan Snack; kategori lain tetap bisa dikelola admin tetapi tidak ditampilkan kepada pengunjung. Tidak ada keranjang belanja maupun pembayaran online. Di formulir peminat, pengunjung membuka pop-up katalog, memilih satu atau beberapa produk beserta jumlahnya, lalu mengirim permintaan yang sudah terisi ke WhatsApp. Kontak, media sosial, dan peta diatur melalui profil usaha.
 
-| Method | Endpoint | Access | Description |
-|--------|----------|--------|-------------|
-| POST | `/api/auth/login` | public | Admin login |
-| POST | `/api/auth/logout` | admin | Invalidate token |
-| GET  | `/api/auth/me` | admin | Current session |
-| GET  | `/api/products` | public | List published products |
-| GET  | `/api/products/:slug` | public | Product detail |
-| POST | `/api/products` | admin | Create product |
-| PUT  | `/api/products/:id` | admin | Update product |
-| DELETE | `/api/products/:id` | admin | Delete product |
-| GET  | `/api/gallery` | public | List gallery items |
-| POST/PUT/DELETE | `/api/gallery...` | admin | Manage gallery |
-| GET  | `/api/content` | public | Business profile |
-| PUT  | `/api/content` | admin | Update profile |
-| GET  | `/api/health` | public | Health check |
+| Metode | Endpoint | Akses | Keterangan |
+|--------|----------|-------|------------|
+| POST | `/api/auth/login` | publik | Masuk admin |
+| POST | `/api/auth/logout` | admin | Membatalkan token |
+| GET  | `/api/auth/me` | admin | Sesi saat ini |
+| GET  | `/api/products` | publik | Daftar produk yang diterbitkan |
+| GET  | `/api/products/:slug` | publik | Detail produk |
+| POST | `/api/products` | admin | Tambah produk |
+| PUT  | `/api/products/:id` | admin | Ubah produk |
+| DELETE | `/api/products/:id` | admin | Hapus produk |
+| GET  | `/api/gallery` | publik | Daftar foto galeri |
+| POST/PUT/DELETE | `/api/gallery...` | admin | Kelola galeri |
+| GET  | `/api/content` | publik | Profil usaha |
+| PUT  | `/api/content` | admin | Ubah profil |
+| GET  | `/api/health` | publik | Pemeriksaan kesehatan |
 
-## Architecture Conventions
+## Konvensi Arsitektur
 
 ### Frontend
 
 - **Atomic Design**: `atoms` → `molecules` → `organisms` → `fragments` → `layouts`
-- **Feature-based**: each domain (`products`, `auth`, `content`) owns its hooks, services, and types
-- Pages under `src/app/` stay thin — logic lives in `features/`
+- **Berdasarkan fitur**: setiap domain (`products`, `auth`, `content`) memiliki hook, layanan, dan tipe sendiri
+- Halaman di dalam `src/app/` tetap tipis — logika berada di `features/`
 
 ### Backend
 
-- **Vertical slice modules**: `modules/<domain>/` contains routes, controller, service, validation
-- Request flow: `routes → validation → controller → service → prisma → response`
-- Cross-cutting code lives in `shared/`, `middlewares/`, `lib/`
+- **Modul per domain**: `modules/<domain>/` berisi routes, controller, service, dan validation
+- Alur permintaan: `routes → validation → controller → service → prisma → response`
+- Kode lintas modul berada di `shared/`, `middlewares/`, dan `lib/`
 
-### Database Naming
+### Penamaan Database
 
-PostgreSQL tables use readable `snake_case` names: `admins`, `products`, `gallery_images`, and `business_profile`. Database columns also use `snake_case`; Prisma and API fields retain `camelCase`. The public profile endpoint remains `/api/content` for compatibility with the frontend.
+Tabel PostgreSQL memakai nama `snake_case` yang mudah dibaca: `admins`, `products`, `gallery_images`, dan `business_profile`. Kolom database juga memakai `snake_case`; field Prisma dan API tetap memakai `camelCase`. Endpoint profil publik tetap `/api/content` demi kompatibilitas dengan frontend.
 
-The naming migration uses in-place renames, so its rollback is the reverse set of renames; it does not drop or transform stored rows.
+Migrasi penamaan dilakukan dengan penggantian nama langsung, sehingga pembatalannya adalah kebalikan dari penggantian tersebut. Migrasi ini tidak menghapus atau mengubah baris yang tersimpan.
