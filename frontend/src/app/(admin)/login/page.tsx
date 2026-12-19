@@ -24,7 +24,7 @@ export default function LoginPage() {
     setError(null);
 
     if (!username.trim() || !password) {
-      setError("Username dan password wajib diisi");
+      setError("Nama pengguna dan kata sandi wajib diisi");
       return;
     }
 
@@ -64,7 +64,7 @@ export default function LoginPage() {
         )}
 
         <FormField
-          label="Username"
+          label="Nama pengguna"
           name="username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
@@ -76,7 +76,7 @@ export default function LoginPage() {
             htmlFor="password"
             className="block font-label text-label-sm uppercase text-ink-variant"
           >
-            Password<span className="ml-0.5 text-red-500">*</span>
+            Kata sandi<span className="ml-0.5 text-red-500">*</span>
           </label>
           <div className="relative">
             <input
@@ -93,7 +93,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-variant hover:text-brand-600"
-              aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+              aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
               aria-pressed={showPassword}
             >
               <Icon name={showPassword ? "eye-off" : "eye"} size={18} />
