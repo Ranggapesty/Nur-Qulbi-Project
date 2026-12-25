@@ -16,10 +16,10 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
           <div
             key={item.id}
             className={cn(
-              "overflow-hidden rounded-xl border bg-white transition-all duration-300",
+              "overflow-hidden rounded-xl border bg-white transition-all duration-300 ease-surface-enter",
               open
                 ? "border-brand-200 shadow-soft"
-                : "border-hairline hover:border-brand-200/70"
+                : "border-hairline hover:-translate-y-0.5 hover:border-brand-200/70 hover:shadow-soft"
             )}
           >
             <button

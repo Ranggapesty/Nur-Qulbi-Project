@@ -17,8 +17,6 @@ import {
 } from "@/features/landing/server";
 import { getSocialLinks } from "@/lib/social";
 
-export const revalidate = 30;
-
 export const metadata = generateSeo({
   title: "Tentang Kami",
   description: `Kenali profil dan produk ${SITE.fullName}.`,
@@ -79,11 +77,14 @@ export default async function AboutPage() {
               },
             ].map((item, index) => (
               <Reveal key={item.title} delay={index * 70}>
-                <article className="surface-card h-full p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-soft-lg">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-50 text-brand-600">
-                    <Icon name={item.icon} size={19} />
+                <article
+                  data-spotlight
+                  className="spotlight-card group h-full rounded-2xl border border-hairline bg-white p-5 shadow-soft transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft-lg"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                    <Icon name={item.icon} size={20} />
                   </span>
-                  <h3 className="mt-3 font-headline text-title-md font-bold text-ink">
+                  <h3 className="mt-3.5 font-headline text-title-md font-bold text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 font-body text-body-sm leading-6 text-ink-variant">

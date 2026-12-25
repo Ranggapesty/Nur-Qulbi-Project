@@ -72,7 +72,10 @@ export function TestimonialsFaqSection({
                   const rating = Math.max(0, Math.min(5, item.rating));
                   return (
                     <Reveal key={item.id} delay={80 + index * 60}>
-                      <figure className="group flex h-full flex-col rounded-2xl border border-hairline bg-canvas/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-soft">
+                      <figure
+                        data-spotlight
+                        className="spotlight-card group flex h-full flex-col rounded-2xl border border-hairline bg-canvas/60 p-4 transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-soft-lg"
+                      >
                         <div className="flex items-center justify-between">
                           <div
                             className="flex gap-0.5 text-gold"
@@ -84,15 +87,18 @@ export function TestimonialsFaqSection({
                                 name="star"
                                 size={14}
                                 className={
-                                  starIndex < rating ? "text-gold" : "text-outline-variant"
+                                  starIndex < rating
+                                    ? "text-gold transition-transform duration-300 group-hover:scale-110"
+                                    : "text-outline-variant"
                                 }
+                                style={{ transitionDelay: `${starIndex * 35}ms` }}
                               />
                             ))}
                           </div>
                           <Icon
                             name="quote"
                             size={18}
-                            className="text-brand-100 transition-colors duration-300 group-hover:text-brand-200"
+                            className="text-brand-100 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-brand-300"
                           />
                         </div>
                         <blockquote className="mt-2.5 flex-1">

@@ -1,6 +1,7 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@/components/atoms/Icon";
 import { Text } from "@/components/atoms/Text";
 import { cn } from "@/lib/utils";
@@ -24,41 +25,71 @@ export function Modal({
   onClose,
   children,
   maxWidthClass = "max-w-2xl",
-  backdropClassName = "bg-black/40",
+  backdropClassName = "bg-ink/55",
   shadowClassName = "shadow-2xl",
-  paddingClassName = "p-6",
+  paddingClassName = "p-5 sm:p-6",
   scrollable = true,
   bodyClassName,
 }: ModalProps) {
-  if (!open) return null;
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className={`absolute inset-0 ${backdropClassName}`} onClick={onClose} aria-hidden />
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-4">
+      <div
+        className={cn(
+          "absolute inset-0 animate-fade-in",
+          backdropClassName
+        )}
+        onClick={onClose}
+        aria-hidden
+      />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "relative max-h-[90vh] w-full rounded-xl bg-white",
+          "relative flex max-h-[min(90dvh,860px)] w-full flex-col overflow-hidden rounded-2xl border border-white/70 bg-white shadow-2xl",
+          "animate-pop",
           paddingClassName,
           maxWidthClass,
           shadowClassName,
-          scrollable ? "overflow-y-auto" : "flex flex-col overflow-hidden"
+          scrollable && "overflow-y-auto"
         )}
       >
         <div
           className={cn(
-            "mb-4 flex items-start justify-between gap-4",
-            !scrollable && "shrink-0"
+            "mb-4 flex shrink-0 items-start justify-between gap-4",
           )}
         >
-          <Text variant="h4">{title}</Text>
+          <Text variant="h4" className="pr-2">
+            {title}
+          </Text>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-300"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warmstone text-ink-variant transition-all duration-200 hover:rotate-90 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-brand-300"
           >
             <Icon name="close" size={18} />
           </button>
@@ -76,6 +107,7 @@ export function Modal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -21,7 +21,10 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
   const illustrationVariant = product.category === "snack" ? "snack" : "boxed-meal";
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft-lg">
+    <article
+      data-spotlight
+      className="spotlight-card group flex h-full flex-col rounded-2xl border border-hairline bg-white shadow-soft transition-all duration-300 ease-surface-enter hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-soft-lg"
+    >
       <Link
         href={`/products/${product.slug}`}
         className="relative block aspect-[4/3] overflow-hidden bg-mint"
@@ -32,7 +35,7 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
             mediaPath={product.imageUrl}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+            className="h-full w-full object-cover transition-transform duration-700 ease-surface-enter group-hover:scale-[1.08] group-hover:saturate-[1.06]"
             loading="lazy"
           />
         ) : (
@@ -43,10 +46,11 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
             />
           </div>
         )}
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <span className="pointer-events-none absolute bottom-3 right-3 translate-y-2 rounded-full bg-white/95 px-3 py-1.5 font-label text-label-sm uppercase text-brand-700 opacity-0 shadow-soft transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           Lihat detail menu
         </span>
+        <span className="shine-layer" aria-hidden />
         {categoryLabel && (
           <span className="absolute left-3 top-3">
             <Badge tone="brand">{categoryLabel}</Badge>
@@ -66,29 +70,31 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
           </p>
         )}
 
-        <div className="mt-auto space-y-1.5 border-t border-hairline pt-2.5">
-          {product.minOrder != null && (
-            <div className="flex items-center justify-between font-body text-body-sm text-ink-variant">
-              <span>Minimal pesanan</span>
-              <span className="font-mono text-mono-sm tabular-nums text-ink">
-                {product.minOrder} {orderUnit}
-              </span>
-            </div>
-          )}
-          <div className="flex items-center justify-between font-body text-body-sm text-ink-variant">
-            <span>Harga</span>
-            <span className="font-mono text-mono-sm tabular-nums text-brand-700">
-              {formatRupiah(product.price)}
-            </span>
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-hairline pt-3">
+          <div className="min-w-0">
+            <p className="font-label text-label-sm uppercase text-ink-variant">Harga</p>
+            {product.minOrder != null && (
+              <p className="mt-0.5 font-body text-body-sm text-ink-variant">
+                Min. {product.minOrder} {orderUnit}
+              </p>
+            )}
           </div>
+          <p className="shrink-0 font-headline text-headline-md font-bold tabular-nums leading-none text-brand-700">
+            {formatRupiah(product.price)}
+          </p>
         </div>
 
         <div className="mt-1 flex flex-wrap gap-2">
           <Link
             href={`/products/${product.slug}`}
-            className="focus-ring inline-flex flex-1 items-center justify-center rounded-full border border-hairline px-3.5 py-2 font-label text-label-sm uppercase text-ink transition-all duration-300 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+            className="focus-ring group/detail inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-hairline px-3.5 py-2 font-label text-label-sm uppercase text-ink transition-all duration-300 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
           >
             Detail
+            <Icon
+              name="arrow-right"
+              size={13}
+              className="transition-transform duration-300 group-hover/detail:translate-x-0.5"
+            />
           </Link>
           {onOrder && (
             <button
