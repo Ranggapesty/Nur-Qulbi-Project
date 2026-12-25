@@ -66,7 +66,9 @@ async function unwrap<T>(
       responseData && "message" in responseData && responseData.message
         ? responseData.message
         : axiosErr.message || "Network error";
-    throw new ApiRequestError(message, axiosErr.response?.status ?? 500);
+    const details =
+      responseData && "details" in responseData ? responseData.details : undefined;
+    throw new ApiRequestError(message, axiosErr.response?.status ?? 500, details);
   }
 }
 

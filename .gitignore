@@ -12,6 +12,7 @@ frontend/next-env.d.ts
 # Backend build
 backend/dist/
 backend/coverage/
+frontend/coverage/
 
 # Environment
 .env

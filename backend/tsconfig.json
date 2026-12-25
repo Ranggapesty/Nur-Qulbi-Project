@@ -15,6 +15,12 @@
     "sourceMap": false,
     "types": ["node"]
   },
-  "include": ["src/**/*", "prisma/seed.ts"],
+  "include": [
+    "src/**/*",
+    "prisma/seed.ts",
+    "tests/setup.ts",
+    "tests/unit/**/*.ts",
+    "vitest.config.mts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

@@ -116,7 +116,8 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
   }
 
   async function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
-    const selected = event.currentTarget.files?.[0];
+    const input = event.currentTarget;
+    const selected = input.files?.[0];
     if (!selected) {
       setImage(undefined);
       setImageNotice(null);
@@ -129,7 +130,7 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
       setImage(undefined);
       setImageNotice(null);
       setErrors((prev) => ({ ...prev, image: typeError }));
-      event.currentTarget.value = "";
+      input.value = "";
       return;
     }
 
@@ -151,7 +152,7 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         ...prev,
         image: err instanceof Error ? err.message : "Gagal memproses gambar.",
       }));
-      event.currentTarget.value = "";
+      input.value = "";
     } finally {
       setImageProcessing(false);
     }
