@@ -28,11 +28,17 @@ export function ContactInquirySection({ content }: { content: Content | null }) 
           <Reveal className="min-w-0">
             <div
               id="informasi"
-              className="relative h-full overflow-hidden rounded-3xl bg-brand-700 p-5 text-white shadow-soft-lg sm:p-7 scroll-mt-24"
+              data-spotlight
+              className="spotlight-card relative h-full rounded-3xl bg-brand-700 p-5 text-white shadow-soft-lg sm:p-7 scroll-mt-24"
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl"
+                className="aurora-blob pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl"
+              />
+              <div
+                aria-hidden
+                className="aurora-blob pointer-events-none absolute -bottom-20 -left-12 h-48 w-48 rounded-full bg-brand-400/20 blur-3xl"
+                style={{ animationDelay: "-8s" }}
               />
               <div className="relative">
                 <span className="font-label text-label-sm uppercase tracking-[.16em] text-brand-100">
@@ -80,10 +86,15 @@ export function ContactInquirySection({ content }: { content: Content | null }) 
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="focus-ring inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 font-label text-label-sm uppercase text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-mint"
+                      className="focus-ring group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 font-label text-label-sm uppercase text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-mint hover:shadow-lift"
                     >
                       <Icon name="whatsapp" size={16} />
                       Chat WhatsApp
+                      <Icon
+                        name="arrow-right"
+                        size={15}
+                        className="transition-transform duration-300 group-hover:translate-x-0.5"
+                      />
                     </a>
                   )}
                   {sortedSocials.length > 0 && (
@@ -100,7 +111,7 @@ export function ContactInquirySection({ content }: { content: Content | null }) 
                     <iframe
                       title={`Peta lokasi ${content?.businessName ?? "toko"}`}
                       src={mapEmbedUrl}
-                      className="h-44 w-full rounded-lg border-0 sm:h-48"
+                      className="h-44 w-full rounded-lg border-0 transition-all duration-500 hover:brightness-[1.03] sm:h-48"
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
                       allowFullScreen

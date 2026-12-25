@@ -116,7 +116,7 @@ export function InquiryFormCard({ content }: { content: Content | null }) {
 
   return (
     <>
-      <div className="surface-card p-5 sm:p-6">
+      <div data-spotlight className="spotlight-card surface-card p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
             <span className="font-label text-label-sm uppercase tracking-[.16em] text-brand-600">
@@ -126,7 +126,7 @@ export function InquiryFormCard({ content }: { content: Content | null }) {
               Beri tahu kebutuhan Anda
             </h3>
           </div>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+          <span className="animate-float-soft grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 shadow-soft">
             <Icon name="sparkles" size={20} />
           </span>
         </div>

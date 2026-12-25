@@ -48,7 +48,8 @@ export function AboutSection({ content, events }: AboutSectionProps) {
             <Reveal delay={80} className="lg:sticky lg:top-24 lg:self-start">
               <article
                 id="owner"
-                className="surface-card overflow-hidden p-3 transition-shadow duration-300 hover:shadow-soft-lg"
+                data-spotlight
+                className="spotlight-card surface-card p-3 transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:shadow-soft-lg"
               >
                 <div className="relative overflow-hidden rounded-xl bg-brand-50">
                   {photoUrl ? (
@@ -60,7 +61,7 @@ export function AboutSection({ content, events }: AboutSectionProps) {
                       width={480}
                       height={560}
                       loading="lazy"
-                      className="aspect-[6/7] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      className="aspect-[6/7] w-full object-cover transition-transform duration-700 ease-surface-enter hover:scale-[1.05]"
                     />
                   ) : (
                     <div className="grid aspect-[6/7] w-full place-items-center text-brand-500">
@@ -75,8 +76,8 @@ export function AboutSection({ content, events }: AboutSectionProps) {
 
                 <div className="px-3 pb-2 pt-4">
                   {message && (
-                    <blockquote className="border-l-2 border-brand-300 pl-3">
-                      <p className="line-clamp-5 whitespace-pre-line font-body text-body-sm leading-6 text-ink-variant">
+                    <blockquote className="relative rounded-r-xl border-l-2 border-brand-300 bg-brand-50/50 py-2.5 pl-3.5 pr-3">
+                      <p className="whitespace-pre-line font-body text-body-sm leading-6 text-ink-variant">
                         &ldquo;{message}&rdquo;
                       </p>
                     </blockquote>
@@ -114,7 +115,10 @@ export function AboutSection({ content, events }: AboutSectionProps) {
                         aria-hidden
                         className="absolute -left-[27px] top-4 h-3.5 w-3.5 rounded-full border-2 border-white bg-brand-600 shadow-[0_0_0_3px_rgba(0,145,85,.12)] transition-transform duration-300 group-hover:scale-125 sm:-left-[31px]"
                       />
-                      <article className="rounded-xl border border-hairline bg-canvas/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-soft">
+                      <article
+                        data-spotlight
+                        className="spotlight-card rounded-2xl border border-hairline bg-canvas/70 p-4 transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-soft-lg sm:p-5"
+                      >
                         <div className="flex flex-wrap items-center gap-2.5">
                           <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-label text-label-sm font-semibold uppercase text-brand-700">
                             {event.year}

@@ -35,14 +35,20 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <span className="font-label text-label-sm uppercase tracking-[0.18em] text-brand-600">
+        <span
+          className={cn(
+            "inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-[0.18em] text-brand-600",
+            align === "center" && "justify-center"
+          )}
+        >
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand-500" />
           {eyebrow}
         </span>
       )}
       <Heading
         id={id}
         className={cn(
-          "mt-2 font-display text-headline-lg font-bold text-balance text-ink",
+          "mt-2.5 font-display text-headline-lg font-bold text-balance text-ink",
           titleClassName
         )}
       >

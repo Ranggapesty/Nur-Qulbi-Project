@@ -6,6 +6,7 @@ import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Reveal } from "@/components/atoms/Reveal";
 import { ImageLightbox, LightboxItem } from "@/components/molecules/ImageLightbox";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { GALLERY_ASPECTS } from "@/components/organisms/GalleryMasonry";
 import { Certificate, GalleryItem } from "@/types/database";
 import { getMediaUrl } from "@/lib/utils";
 
@@ -39,6 +40,30 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
     setTab(next);
     window.history.replaceState(null, "", next === "gallery" ? "#galeri" : "#sertifikat");
   }
+
+  const galleryLightboxIndex = useMemo(() => {
+    const map = new Map<string, number>();
+    let nextIndex = 0;
+    for (const item of gallery) {
+      if (getMediaUrl(item.imageUrl)) {
+        map.set(item.id, nextIndex);
+        nextIndex += 1;
+      }
+    }
+    return map;
+  }, [gallery]);
+
+  const certificateLightboxIndex = useMemo(() => {
+    const map = new Map<string, number>();
+    let nextIndex = 0;
+    for (const item of certificates) {
+      if (getMediaUrl(item.imageUrl)) {
+        map.set(item.id, nextIndex);
+        nextIndex += 1;
+      }
+    }
+    return map;
+  }, [certificates]);
 
   const lightboxItems = useMemo<LightboxItem[]>(() => {
     if (tab === "gallery") {
@@ -115,7 +140,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                     aria-controls={`credibility-panel-${item.value}`}
                     disabled={disabled}
                     onClick={() => selectTab(item.value)}
-                    className={`focus-ring inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 font-label text-label-sm uppercase transition-all duration-300 ${
+                    className={`focus-ring inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 font-label text-label-sm uppercase transition-all duration-300 active:scale-95 ${
                       active
                         ? "bg-brand-600 text-white shadow-soft"
                         : "text-ink-variant hover:bg-brand-50 hover:text-brand-700"
@@ -139,24 +164,30 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
 
         <Reveal delay={140} className="mt-7">
           <div
+            key={tab}
             role="tabpanel"
             id={`credibility-panel-${tab}`}
             aria-labelledby={`credibility-tab-${tab}`}
-            className="animate-reveal-scale"
+            className="animate-tab-in"
           >
             {tab === "gallery" ? (
               <div className="columns-2 gap-3 md:gap-4 lg:columns-3 [&>*]:mb-3 md:[&>*]:mb-4">
                 {gallery.map((item, index) => {
                   const imageUrl = getMediaUrl(item.imageUrl);
+                  const aspectClass = GALLERY_ASPECTS[index % GALLERY_ASPECTS.length];
                   return (
                     <figure
                       key={item.id}
-                      className="group relative break-inside-avoid overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft"
+                      data-spotlight
+                      className="spotlight-card group relative break-inside-avoid rounded-2xl border border-hairline bg-white shadow-soft transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft-lg"
                     >
                       <button
                         type="button"
                         disabled={!imageUrl}
-                        onClick={() => imageUrl && setLightboxIndex(index)}
+                        onClick={() => {
+                          if (!imageUrl) return;
+                          setLightboxIndex(galleryLightboxIndex.get(item.id) ?? null);
+                        }}
                         aria-label={item.caption ? `Perbesar: ${item.caption}` : "Perbesar gambar"}
                         className="block w-full text-left"
                       >
@@ -168,10 +199,12 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                               alt={item.caption ?? "Foto galeri Nur'Qulbi"}
                               loading="lazy"
-                              className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              className={`${aspectClass} w-full object-cover transition-transform duration-700 ease-surface-enter group-hover:scale-[1.08]`}
                             />
                           ) : (
-                            <div className="grid aspect-[4/3] place-items-center font-body text-body-sm text-ink-variant">
+                            <div
+                              className={`${aspectClass} grid w-full place-items-center font-body text-body-sm text-ink-variant`}
+                            >
                               Foto tidak tersedia
                             </div>
                           )}
@@ -192,7 +225,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {certificates.map((item, index) => {
+                {certificates.map((item) => {
                   const imageUrl = getMediaUrl(item.imageUrl);
                   const meta = [item.issuer, item.issuedYear ? `Tahun ${item.issuedYear}` : null]
                     .filter(Boolean)
@@ -200,12 +233,16 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                   return (
                     <figure
                       key={item.id}
-                      className="group overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-soft-lg"
+                      data-spotlight
+                      className="spotlight-card group rounded-2xl border border-hairline bg-white shadow-soft transition-all duration-300 ease-surface-enter hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft-lg"
                     >
                       <button
                         type="button"
                         disabled={!imageUrl}
-                        onClick={() => imageUrl && setLightboxIndex(index)}
+                        onClick={() => {
+                          if (!imageUrl) return;
+                          setLightboxIndex(certificateLightboxIndex.get(item.id) ?? null);
+                        }}
                         aria-label={`Perbesar sertifikat ${item.title}`}
                         className="block w-full text-left"
                       >
@@ -217,7 +254,7 @@ export function CredibilitySection({ certificates, gallery }: CredibilitySection
                               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                               alt={item.title}
                               loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              className="h-full w-full object-cover transition-transform duration-700 ease-surface-enter group-hover:scale-[1.08]"
                             />
                           ) : (
                             <div className="grid h-full w-full place-items-center text-brand-600">

@@ -4,8 +4,6 @@ import { generateSeo } from "@/lib/seo";
 import { SITE } from "@/lib/constants";
 import { getPublicContent } from "@/features/content/server";
 
-export const revalidate = 30;
-
 export const metadata = generateSeo({
   title: "Hubungi Kami",
   description: `Hubungi ${SITE.fullName} untuk informasi produk dan layanan.`,

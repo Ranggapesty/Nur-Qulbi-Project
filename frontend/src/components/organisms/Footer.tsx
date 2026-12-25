@@ -29,11 +29,18 @@ export function Footer({
 
   return (
     <footer className="relative z-10 border-t border-hairline bg-canvas">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent"
+      />
       <div className="mx-auto max-w-7xl px-gutter-md py-10 md:px-gutter-lg lg:px-gutter-xl lg:py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_.8fr_1fr]">
           <div>
-            <Link href="/" className="inline-flex min-w-0 items-center gap-2.5">
-              <BrandCrest size={40} />
+            <Link href="/" className="group inline-flex min-w-0 items-center gap-2.5">
+              <BrandCrest
+                size={40}
+                className="transition-transform duration-500 ease-surface-enter group-hover:-rotate-6 group-hover:scale-105"
+              />
               <div className="min-w-0">
                 <p className="font-headline text-title-md font-bold text-balance text-brand-700">
                   {content?.businessName ?? SITE.name}
@@ -78,8 +85,9 @@ export function Footer({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+                    className="group inline-flex items-center gap-0 font-body text-body-sm text-ink-variant transition-colors duration-300 hover:text-brand-600"
                   >
+                    <span className="h-px w-0 bg-brand-500 transition-all duration-300 group-hover:mr-1.5 group-hover:w-3" />
                     {link.label}
                   </Link>
                 </li>
@@ -95,6 +103,24 @@ export function Footer({
               Ikuti cerita, menu baru, dan dokumentasi acara kami.
             </p>
             <SocialLinks links={socialLinks} className="mt-3" />
+
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring group relative mt-4 inline-flex items-center gap-2 overflow-hidden rounded-full bg-brand-600 px-4 py-2.5 font-label text-label-sm uppercase text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift"
+              >
+                <Icon name="whatsapp" size={16} />
+                Konsultasi via WhatsApp
+                <Icon
+                  name="arrow-right"
+                  size={14}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5"
+                />
+                <span className="shine-layer" aria-hidden />
+              </a>
+            )}
 
             {contentError && (
               <p role="status" className="mt-4 font-body text-body-sm text-ink-variant">

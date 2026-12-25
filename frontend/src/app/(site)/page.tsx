@@ -17,8 +17,6 @@ import { ApiRequestError } from "@/services/apiClient";
 import { generateSeo } from "@/lib/seo";
 import { PUBLIC_PRODUCT_CATEGORY_VALUES, SITE } from "@/lib/constants";
 
-export const revalidate = 30;
-
 export const metadata = generateSeo({
   description: SITE.description,
   path: "/",
@@ -101,7 +99,10 @@ export default async function HomePage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HeroSection content={content} />
+      <HeroSection
+        content={content}
+        productCount={productResult.products.length}
+      />
       <ProductShowcase products={productResult.products} error={productResult.error} />
       <AboutSection content={content} events={timeline.items} />
       <CredibilitySection
