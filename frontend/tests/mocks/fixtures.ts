@@ -12,7 +12,6 @@ export function makeProduct(overrides: Partial<Product> = {}): Product {
     description: "Nasi kotak lengkap dengan lauk.",
     imageUrl: null,
     minOrder: 20,
-    calories: 650,
     sortOrder: 1,
     isPublished: true,
     createdAt: "2026-01-01T00:00:00.000Z",

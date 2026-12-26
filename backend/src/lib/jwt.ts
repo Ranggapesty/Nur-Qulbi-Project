@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 import { ApiError } from "../shared/utils/ApiError";
@@ -7,9 +8,21 @@ export interface JwtPayload extends AuthUser {
   sub: string;
 }
 
+let tokenEpoch = randomUUID();
+
+/** Invalidates all previously issued tokens (used after a password change/reset). */
+export function rotateTokenEpoch(): void {
+  tokenEpoch = randomUUID();
+}
+
+export function isCurrentToken(token: string): boolean {
+  const decoded = jwt.decode(token) as jwt.JwtPayload | null;
+  return decoded?.epoch === tokenEpoch;
+}
+
 export function signToken(user: AuthUser): string {
   return jwt.sign(
-    { sub: user.id, id: user.id, username: user.username },
+    { sub: user.id, id: user.id, username: user.username, epoch: tokenEpoch },
     env.JWT_SECRET,
     { expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"] }
   );

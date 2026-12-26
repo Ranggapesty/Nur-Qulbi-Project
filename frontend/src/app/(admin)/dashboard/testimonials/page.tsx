@@ -24,7 +24,6 @@ const emptyForm: TestimonialPayload = {
   rating: "5",
   message: "",
   isPublished: true,
-  sortOrder: "0",
 };
 
 export default function AdminTestimonialsPage() {
@@ -111,7 +110,6 @@ export default function AdminTestimonialsPage() {
       rating: String(item.rating),
       message: item.message,
       isPublished: item.isPublished,
-      sortOrder: String(item.sortOrder),
     });
     setEditError(null);
     if (editFileRef.current) editFileRef.current.value = "";
@@ -253,7 +251,6 @@ export default function AdminTestimonialsPage() {
               </select>
               <p className="font-body text-body-sm text-ink-variant">Pilih sesuai penilaian pelanggan.</p>
             </div>
-            <FormField label="Urutan" name="sortOrder" type="number" value={form.sortOrder} onChange={(e) => update("sortOrder", e.target.value)} hint="Kecil tampil lebih dulu" />
           </div>
           <FormTextareaField label="Isi testimoni" name="message" rows={4} value={form.message} onChange={(e) => update("message", e.target.value)} required placeholder="Tuliskan testimoni pelanggan..." hint="Gunakan kutipan asli pelanggan. Panjang ideal 2–3 kalimat." />
           <div className="grid gap-4 sm:grid-cols-2">
@@ -296,7 +293,6 @@ export default function AdminTestimonialsPage() {
               </select>
               <p className="font-body text-body-sm text-ink-variant">Pilih sesuai penilaian pelanggan.</p>
             </div>
-            <FormField label="Urutan" name="edit-sortOrder" type="number" value={editForm.sortOrder} onChange={(e) => updateEdit("sortOrder", e.target.value)} hint="Kecil tampil lebih dulu" />
           </div>
           <FormTextareaField label="Isi testimoni" name="edit-message" rows={4} value={editForm.message} onChange={(e) => updateEdit("message", e.target.value)} required placeholder="Tuliskan testimoni pelanggan..." hint="Gunakan kutipan asli pelanggan. Panjang ideal 2–3 kalimat." />
           <div className="grid gap-4 sm:grid-cols-2">

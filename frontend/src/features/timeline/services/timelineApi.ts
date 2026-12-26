@@ -5,7 +5,6 @@ export interface TimelinePayload {
   year: string;
   title: string;
   description: string;
-  sortOrder: string;
 }
 
 export const timelineApi = {

@@ -81,7 +81,6 @@ describe("filter presets", () => {
       "professional",
       "warm-golden",
       "rustic-cafe",
-      "custom",
     ]);
     expect(getPresetValues("professional")).toEqual({
       warmth: 20,

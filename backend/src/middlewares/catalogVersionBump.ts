@@ -5,8 +5,7 @@ const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 function isExcluded(req: Request): boolean {
   // Public / non-content mutations that should not trigger website refresh notice.
-  if (req.path === "/api/auth/login") return true;
-  if (req.path === "/api/auth/logout") return true;
+  if (req.path.startsWith("/api/auth/")) return true;
   if (req.method === "POST" && req.path === "/api/inquiries") return true;
   return false;
 }

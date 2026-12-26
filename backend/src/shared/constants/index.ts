@@ -15,4 +15,9 @@ export const MESSAGES = {
   UPLOAD_INVALID_IMAGE: "Image file is invalid or corrupted",
   UPLOAD_TOO_MANY_PIXELS: "Image dimensions are too large",
   RATE_LIMITED: "Too many attempts, please try again later",
+  RESET_EMAIL_NOT_CONFIGURED: "Password reset email is not configured",
+  RESET_EMAIL_FAILED: "Failed to send password reset email",
+  INVALID_RESET_CODE: "Invalid or expired reset code",
+  INVALID_CURRENT_PASSWORD: "Current password is incorrect",
+  PASSWORD_TOO_SHORT: "New password must be at least 8 characters",
 } as const;

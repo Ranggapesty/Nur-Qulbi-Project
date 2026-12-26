@@ -7,7 +7,6 @@ export interface Product {
   description: string | null;
   imageUrl: string | null;
   minOrder: number | null;
-  calories: number | null;
   sortOrder: number;
   isPublished: boolean;
   createdAt: string;

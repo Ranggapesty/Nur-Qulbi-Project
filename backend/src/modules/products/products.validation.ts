@@ -7,7 +7,6 @@ export const productInputSchema = z.object({
   price: z.coerce.number().nonnegative().optional().nullable(),
   description: z.string().max(5000).optional().nullable(),
   minOrder: z.coerce.number().int().nonnegative().optional().nullable(),
-  calories: z.coerce.number().int().nonnegative().optional().nullable(),
   sortOrder: z.coerce.number().int().optional(),
   isPublished: z
     .union([z.boolean(), z.literal("true"), z.literal("false")])

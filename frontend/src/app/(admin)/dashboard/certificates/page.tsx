@@ -17,7 +17,7 @@ import { ApiRequestError } from "@/services/apiClient";
 import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageUpload";
 import { getMediaUrl } from "@/lib/utils";
 
-const emptyForm: CertificatePayload = { title: "", issuer: "", issuedYear: "", sortOrder: "0" };
+const emptyForm: CertificatePayload = { title: "", issuer: "", issuedYear: "" };
 
 export default function AdminCertificatesPage() {
   const [items, setItems] = useState<Certificate[]>([]);
@@ -101,7 +101,6 @@ export default function AdminCertificatesPage() {
       title: item.title,
       issuer: item.issuer ?? "",
       issuedYear: item.issuedYear != null ? String(item.issuedYear) : "",
-      sortOrder: String(item.sortOrder),
     });
     setEditError(null);
     if (editFileRef.current) editFileRef.current.value = "";
@@ -231,7 +230,6 @@ export default function AdminCertificatesPage() {
             <FormField label="Judul" name="title" value={form.title} onChange={(e) => update("title", e.target.value)} required placeholder="Sertifikat Halal" hint="Contoh: Sertifikat Halal, Izin PIRT" />
             <FormField label="Penerbit" name="issuer" value={form.issuer} onChange={(e) => update("issuer", e.target.value)} placeholder="MUI" hint="Lembaga yang menerbitkan" />
             <FormField label="Tahun terbit" name="issuedYear" type="number" min={1900} max={2100} value={form.issuedYear} onChange={(e) => update("issuedYear", e.target.value)} placeholder="2020" hint="Tahun penerbitan (opsional)" />
-            <FormField label="Urutan" name="sortOrder" type="number" value={form.sortOrder} onChange={(e) => update("sortOrder", e.target.value)} hint="Kecil tampil lebih dulu" />
           </div>
           <div className="space-y-1.5">
             <label htmlFor="certificate-image" className="block font-label text-label-sm uppercase text-ink-variant">Foto sertifikat *</label>
@@ -261,7 +259,6 @@ export default function AdminCertificatesPage() {
             <FormField label="Judul" name="edit-title" value={editForm.title} onChange={(e) => updateEdit("title", e.target.value)} required placeholder="Sertifikat Halal" hint="Contoh: Sertifikat Halal, Izin PIRT" />
             <FormField label="Penerbit" name="edit-issuer" value={editForm.issuer} onChange={(e) => updateEdit("issuer", e.target.value)} placeholder="MUI" hint="Lembaga yang menerbitkan" />
             <FormField label="Tahun terbit" name="edit-issuedYear" type="number" min={1900} max={2100} value={editForm.issuedYear} onChange={(e) => updateEdit("issuedYear", e.target.value)} placeholder="2020" hint="Tahun penerbitan (opsional)" />
-            <FormField label="Urutan" name="edit-sortOrder" type="number" value={editForm.sortOrder} onChange={(e) => updateEdit("sortOrder", e.target.value)} hint="Kecil tampil lebih dulu" />
           </div>
           <div className="space-y-1.5">
             <label htmlFor="edit-certificate-image" className="block font-label text-label-sm uppercase text-ink-variant">Foto sertifikat (opsional)</label>

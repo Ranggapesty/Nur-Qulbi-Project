@@ -9,6 +9,12 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default("1d"),
   UPLOAD_DIR: z.string().default("./uploads"),
   CORS_ORIGIN: z.string().default("http://localhost:3000"),
+  SMTP_HOST: z.string().default("smtp.gmail.com"),
+  SMTP_PORT: z.coerce.number().default(587),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  SMTP_FROM: z.string().optional(),
+  RESET_EMAIL_TO: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

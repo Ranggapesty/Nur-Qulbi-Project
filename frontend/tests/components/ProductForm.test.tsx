@@ -61,8 +61,6 @@ describe("ProductForm", () => {
       target: { value: "  Deskripsi singkat  " },
     });
     fireEvent.change(screen.getByLabelText(/^Minimal Pesanan/), { target: { value: "20" } });
-    fireEvent.change(screen.getByLabelText(/^Kalori/), { target: { value: "650" } });
-    fireEvent.change(screen.getByLabelText("Urutan Tampil"), { target: { value: "3" } });
     await user.click(screen.getByRole("checkbox", { name: /Tampilkan di website/ }));
     fireEvent.submit(getForm());
 
@@ -73,8 +71,6 @@ describe("ProductForm", () => {
       price: "25000",
       description: "Deskripsi singkat",
       minOrder: "20",
-      calories: "650",
-      sortOrder: "3",
       isPublished: false,
       image: undefined,
     });
@@ -88,8 +84,6 @@ describe("ProductForm", () => {
       price: 45000,
       description: "Deskripsi lama",
       minOrder: 20,
-      calories: 650,
-      sortOrder: 2,
       isPublished: false,
       imageUrl: "/uploads/lama.webp",
     });
@@ -102,8 +96,8 @@ describe("ProductForm", () => {
     expect(screen.getByLabelText("Harga (Rp)")).toHaveValue("45.000");
     expect(screen.getByLabelText("Deskripsi")).toHaveValue("Deskripsi lama");
     expect(screen.getByLabelText(/^Minimal Pesanan/)).toHaveValue(20);
-    expect(screen.getByLabelText(/^Kalori/)).toHaveValue(650);
-    expect(screen.getByLabelText("Urutan Tampil")).toHaveValue(2);
+    expect(screen.queryByLabelText(/^Kalori/)).toBeNull();
+    expect(screen.queryByLabelText(/^Urutan/)).toBeNull();
     expect(screen.getByRole("checkbox", { name: /Tampilkan di website/ })).not.toBeChecked();
     expect(
       screen.getByText("Foto saat ini tetap dipakai jika Anda tidak mengunggah foto baru."),
@@ -122,39 +116,33 @@ describe("ProductForm", () => {
       price: "45000",
       description: "Deskripsi lama",
       minOrder: "20",
-      calories: "650",
-      sortOrder: "2",
       isPublished: false,
       image: undefined,
     });
   });
 
-  it("applies filter presets and switches to custom adjustments", async () => {
+  it("uses photo filter presets directly without manual adjustment inputs", async () => {
     const user = userEvent.setup();
     render(<ProductForm onSubmit={vi.fn()} />);
 
     const preset = screen.getByLabelText("Preset");
     expect(preset).toHaveValue("professional");
-    expect(screen.getByLabelText("Warmth")).toHaveValue(20);
     expect(screen.getByText("Hangat seimbang, warna makanan lebih menggugah.")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Warmth")).toBeNull();
+    expect(screen.queryByLabelText("Tint")).toBeNull();
+    expect(screen.queryByLabelText("Saturation")).toBeNull();
+    expect(screen.queryByLabelText("Brilliance")).toBeNull();
+    expect(screen.queryByLabelText("Contrast")).toBeNull();
+    expect(screen.queryByText(/Rekomendasi: Warmth/)).toBeNull();
+    expect(screen.queryByRole("option", { name: "Kustom" })).toBeNull();
 
     await user.selectOptions(preset, "warm-golden");
-    expect(screen.getByLabelText("Warmth")).toHaveValue(30);
+    expect(preset).toHaveValue("warm-golden");
     expect(screen.getByText("Nuansa emas hangat untuk makanan rumahan.")).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText("Warmth"), { target: { value: "42" } });
-    expect(preset).toHaveValue("custom");
-    expect(screen.getByText("Atur nilai manual.")).toBeInTheDocument();
-    expect(screen.getByLabelText("Warmth")).toHaveValue(42);
-
-    await user.selectOptions(preset, "custom");
-    expect(screen.getByLabelText("Warmth")).toHaveValue(42);
-
     await user.selectOptions(preset, "none");
-    expect(screen.getByLabelText("Warmth")).toHaveValue(0);
-
-    fireEvent.change(screen.getByLabelText("Tint"), { target: { value: "abc" } });
-    expect(preset).toHaveValue("custom");
+    expect(preset).toHaveValue("none");
+    expect(screen.getByText("Gunakan foto asli tanpa penyesuaian.")).toBeInTheDocument();
   });
 
   it("rejects unsupported image types before compression", async () => {

@@ -17,7 +17,7 @@ import { ApiRequestError } from "@/services/apiClient";
 import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageUpload";
 import { getMediaUrl } from "@/lib/utils";
 
-const emptyForm: GalleryPayload = { caption: "", sortOrder: "0" };
+const emptyForm: GalleryPayload = { caption: "" };
 
 export default function AdminGalleryPage() {
   const [items, setItems] = useState<GalleryItem[]>([]);
@@ -115,7 +115,7 @@ export default function AdminGalleryPage() {
 
   function startEdit(item: GalleryItem) {
     setEditId(item.id);
-    setEditForm({ caption: item.caption ?? "", sortOrder: String(item.sortOrder) });
+    setEditForm({ caption: item.caption ?? "" });
     setEditError(null);
     if (editFileRef.current) editFileRef.current.value = "";
   }
@@ -248,7 +248,6 @@ export default function AdminGalleryPage() {
                 </div>
                 <div className="space-y-2 p-4">
                   <p className="font-headline text-title-md text-ink">{item.caption || "Tanpa keterangan"}</p>
-                  <p className="font-body text-body-sm text-ink-variant">Urutan {item.sortOrder}</p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Button size="sm" variant="outline" onClick={() => startEdit(item)}>
                       <Icon name="edit" size={14} />
@@ -272,24 +271,14 @@ export default function AdminGalleryPage() {
               {createError}
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormField
-              label="Keterangan foto"
-              name="caption"
-              value={form.caption ?? ""}
-              onChange={(e) => update("caption", e.target.value)}
-              placeholder="Hidangan untuk acara keluarga"
-              hint="Opsional, tampil sebagai keterangan di lightbox"
-            />
-            <FormField
-              label="Urutan"
-              name="sortOrder"
-              type="number"
-              value={form.sortOrder ?? "0"}
-              onChange={(e) => update("sortOrder", e.target.value)}
-              hint="Kecil tampil lebih dulu"
-            />
-          </div>
+          <FormField
+            label="Keterangan foto"
+            name="caption"
+            value={form.caption ?? ""}
+            onChange={(e) => update("caption", e.target.value)}
+            placeholder="Hidangan untuk acara keluarga"
+            hint="Opsional, tampil sebagai keterangan di lightbox"
+          />
           <div className="space-y-1.5">
             <label htmlFor="gallery-image" className="block font-label text-label-sm uppercase text-ink-variant">
               Foto galeri *
@@ -329,24 +318,14 @@ export default function AdminGalleryPage() {
               {editError}
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormField
-              label="Keterangan foto"
-              name="edit-caption"
-              value={editForm.caption ?? ""}
-              onChange={(e) => updateEdit("caption", e.target.value)}
-              placeholder="Hidangan untuk acara keluarga"
-              hint="Opsional, tampil sebagai keterangan di lightbox"
-            />
-            <FormField
-              label="Urutan"
-              name="edit-sortOrder"
-              type="number"
-              value={editForm.sortOrder ?? "0"}
-              onChange={(e) => updateEdit("sortOrder", e.target.value)}
-              hint="Kecil tampil lebih dulu"
-            />
-          </div>
+          <FormField
+            label="Keterangan foto"
+            name="edit-caption"
+            value={editForm.caption ?? ""}
+            onChange={(e) => updateEdit("caption", e.target.value)}
+            placeholder="Hidangan untuk acara keluarga"
+            hint="Opsional, tampil sebagai keterangan di lightbox"
+          />
           <div className="space-y-1.5">
             <label htmlFor="edit-gallery-image" className="block font-label text-label-sm uppercase text-ink-variant">
               Foto galeri (opsional)

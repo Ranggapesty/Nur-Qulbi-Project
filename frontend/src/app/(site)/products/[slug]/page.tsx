@@ -115,15 +115,6 @@ export default async function ProductDetailPage({ params }: Props) {
       value: categoryLabel ?? "Menu",
       icon: "sparkles" as const,
     },
-    ...(product.calories != null
-      ? [
-          {
-            label: "Kalori",
-            value: `${product.calories} kkal`,
-            icon: "check-circle" as const,
-          },
-        ]
-      : []),
   ];
 
   const steps = [

@@ -18,7 +18,6 @@ export const contentApi = {
 
 export interface GalleryPayload {
   caption?: string;
-  sortOrder?: string;
   image?: File;
 }
 
@@ -26,7 +25,6 @@ function galleryFormData(payload: GalleryPayload): FormData {
   const fd = new FormData();
   if (payload.image) fd.append("image", payload.image);
   if (payload.caption !== undefined) fd.append("caption", payload.caption);
-  if (payload.sortOrder !== undefined) fd.append("sortOrder", payload.sortOrder || "0");
   return fd;
 }
 

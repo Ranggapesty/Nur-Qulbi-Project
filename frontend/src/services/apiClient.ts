@@ -24,8 +24,12 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
-    const isLoginRequest = error.config?.url?.includes("/auth/login");
-    if (typeof window !== "undefined" && error.response?.status === 401 && !isLoginRequest) {
+    const url = error.config?.url ?? "";
+    const isCredentialCheck =
+      url.includes("/auth/login") ||
+      url.includes("/auth/change-password") ||
+      url.includes("/auth/reset-confirm");
+    if (typeof window !== "undefined" && error.response?.status === 401 && !isCredentialCheck) {
       clearSession();
       if (window.location.pathname !== "/login") {
         window.location.assign("/login");

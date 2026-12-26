@@ -7,7 +7,6 @@ export interface TestimonialPayload {
   rating: string;
   message: string;
   isPublished: boolean;
-  sortOrder: string;
   photo?: File;
 }
 
@@ -18,7 +17,6 @@ function toFormData(payload: TestimonialPayload): FormData {
   fd.append("rating", payload.rating || "5");
   fd.append("message", payload.message);
   fd.append("isPublished", String(payload.isPublished));
-  fd.append("sortOrder", payload.sortOrder || "0");
   if (payload.photo) fd.append("photo", payload.photo);
   return fd;
 }
