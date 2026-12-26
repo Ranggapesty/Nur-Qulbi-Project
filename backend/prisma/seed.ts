@@ -71,7 +71,6 @@ async function main(): Promise<void> {
       price: 25000,
       description: "Nasi, lauk utama, sayur, sambal, dan kerupuk.",
       minOrder: 20,
-      calories: 680,
       sortOrder: 1,
     },
     {
@@ -81,7 +80,6 @@ async function main(): Promise<void> {
       price: 35000,
       description: "Nasi, dua lauk protein, sayur, buah, dan air mineral.",
       minOrder: 20,
-      calories: 820,
       sortOrder: 2,
     },
     {
@@ -91,7 +89,6 @@ async function main(): Promise<void> {
       price: 35000,
       description: "Paket prasmanan untuk acara dengan menu beragam.",
       minOrder: 25,
-      calories: 620,
       sortOrder: 3,
     },
     {
@@ -101,7 +98,6 @@ async function main(): Promise<void> {
       price: 45000,
       description: "Paket catering harian untuk keluarga dan kantor.",
       minOrder: 15,
-      calories: 700,
       sortOrder: 4,
     },
     {
@@ -111,7 +107,6 @@ async function main(): Promise<void> {
       price: 40000,
       description: "Paket lengkap untuk syukuran, tumpeng mini, dan lauk pendamping.",
       minOrder: 20,
-      calories: 750,
       sortOrder: 5,
     },
     {
@@ -121,7 +116,6 @@ async function main(): Promise<void> {
       price: 75000,
       description: "Assortment kue kering premium untuk hari raya.",
       minOrder: 10,
-      calories: 340,
       sortOrder: 6,
     },
     {
@@ -131,7 +125,6 @@ async function main(): Promise<void> {
       price: 65000,
       description: "Nastar lembut dengan selai nanas buatan sendiri.",
       minOrder: 10,
-      calories: 320,
       sortOrder: 7,
     },
     {
@@ -141,7 +134,6 @@ async function main(): Promise<void> {
       price: 25000,
       description: "Risoles ragout, lemper ayam, kue lapis pandan, dan tartlet buah.",
       minOrder: 30,
-      calories: 340,
       sortOrder: 8,
     },
     {
@@ -151,7 +143,6 @@ async function main(): Promise<void> {
       price: 35000,
       description: "Pilihan snack premium dengan kue basah dan kue kering.",
       minOrder: 30,
-      calories: 420,
       sortOrder: 9,
     },
     {
@@ -161,7 +152,6 @@ async function main(): Promise<void> {
       price: 150000,
       description: "Tumpeng mini lengkap dengan lauk pendamping untuk syukuran.",
       minOrder: 1,
-      calories: 900,
       sortOrder: 10,
     },
   ];

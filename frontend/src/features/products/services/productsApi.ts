@@ -8,8 +8,6 @@ export interface ProductPayload {
   price: string;
   description: string;
   minOrder: string;
-  calories: string;
-  sortOrder: string;
   isPublished: boolean;
   image?: File;
 }
@@ -22,8 +20,6 @@ function toFormData(payload: ProductPayload): FormData {
   if (price) fd.append("price", price);
   if (payload.description) fd.append("description", payload.description);
   if (payload.minOrder) fd.append("minOrder", payload.minOrder);
-  if (payload.calories) fd.append("calories", payload.calories);
-  fd.append("sortOrder", payload.sortOrder || "0");
   fd.append("isPublished", String(payload.isPublished));
   if (payload.image) fd.append("image", payload.image);
   return fd;

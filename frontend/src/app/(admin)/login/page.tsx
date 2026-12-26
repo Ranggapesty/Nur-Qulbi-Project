@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { FormField } from "@/components/molecules/FormField";
@@ -8,7 +9,7 @@ import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
 import { Icon } from "@/components/atoms/Icon";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { ApiRequestError } from "@/services/apiClient";
+import { authErrorMessage } from "@/features/auth/errorMessages";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -17,11 +18,19 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("changed") === "1") {
+      setNotice("Kata sandi berhasil diubah. Silakan masuk dengan kata sandi baru.");
+    }
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    setNotice(null);
 
     if (!username.trim() || !password) {
       setError("Nama pengguna dan kata sandi wajib diisi");
@@ -33,7 +42,7 @@ export default function LoginPage() {
       await login(username.trim(), password);
       router.replace("/dashboard");
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Gagal masuk. Periksa kembali data Anda.");
+      setError(authErrorMessage(err, "Gagal masuk. Periksa kembali data Anda."));
     } finally {
       setSubmitting(false);
     }
@@ -43,26 +52,32 @@ export default function LoginPage() {
     <AuthLayout>
       <div className="mb-6 text-center">
         <span className="label-caps text-brand-600">Akses Admin</span>
-        <Text
-          as="h1"
-          variant="h2"
-          className="mt-2 font-display font-extrabold text-brand-600"
-        >Masuk</Text>
+        <Text as="h1" variant="h2" className="mt-2 font-display font-extrabold text-brand-600">
+          Masuk
+        </Text>
         <Text variant="small" className="mt-2 text-ink-variant">
           Kelola konten website Nur&apos;Qulbi Catering.
         </Text>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <p
-            role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-700"
-          >
-            {error}
-          </p>
-        )}
+      {error && (
+        <p
+          role="alert"
+          className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-700"
+        >
+          {error}
+        </p>
+      )}
+      {notice && (
+        <p
+          role="status"
+          className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-body-sm text-emerald-800"
+        >
+          {notice}
+        </p>
+      )}
 
+      <form onSubmit={handleSubmit} className="space-y-4">
         <FormField
           label="Nama pengguna"
           name="username"
@@ -109,8 +124,16 @@ export default function LoginPage() {
           {!submitting && <Icon name="check" size={16} />}
           Masuk
         </Button>
+
+        <div className="text-center">
+          <Link
+            href="/forgot-password"
+            className="font-label text-label-sm uppercase text-brand-600 underline-offset-4 hover:underline"
+          >
+            Lupa kata sandi?
+          </Link>
+        </div>
       </form>
     </AuthLayout>
   );
 }
-

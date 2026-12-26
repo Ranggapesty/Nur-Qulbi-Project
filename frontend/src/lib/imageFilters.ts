@@ -3,8 +3,7 @@ export type FoodPhotoFilterPreset =
   | "natural"
   | "professional"
   | "warm-golden"
-  | "rustic-cafe"
-  | "custom";
+  | "rustic-cafe";
 
 export interface PhotoAdjustments {
   warmth: number;
@@ -49,12 +48,6 @@ export const FOOD_PHOTO_FILTER_PRESETS: Array<{
     label: "Rustic / Cafe Aesthetic",
     description: "Hangat kuat dengan kesan rustic.",
     values: { warmth: 35, tint: 5, saturation: 8, brilliance: 10, contrast: 10 },
-  },
-  {
-    value: "custom",
-    label: "Kustom",
-    description: "Atur nilai manual.",
-    values: { warmth: 20, tint: 4, saturation: 5, brilliance: 15, contrast: 8 },
   },
 ];
 

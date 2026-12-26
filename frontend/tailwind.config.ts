@@ -202,6 +202,11 @@ const config: Config = {
           "0%, 100%": { opacity: "0.55", transform: "scale(1)" },
           "50%": { opacity: "0.9", transform: "scale(1.06)" },
         },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "15%, 45%, 75%": { transform: "translateX(-7px)" },
+          "30%, 60%, 90%": { transform: "translateX(7px)" },
+        },
       },
       animation: {
         "float-slow": "float-slow 4.5s ease-in-out infinite",
@@ -221,6 +226,7 @@ const config: Config = {
         "spin-slow": "spin-slow 28s linear infinite",
         wiggle: "wiggle 900ms ease-in-out",
         "pulse-glow": "pulse-glow 4s ease-in-out infinite",
+        shake: "shake 420ms ease-in-out",
       },
     },
   },

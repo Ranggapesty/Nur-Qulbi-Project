@@ -1,6 +1,6 @@
 "use client";
 
-import { type ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
+import { type ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
 import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
@@ -14,7 +14,6 @@ import {
   getPresetValues,
   hasAdjustments,
   type FoodPhotoFilterPreset,
-  type PhotoAdjustments,
 } from "@/lib/imageFilters";
 import { formatRupiahInput, getMediaUrl, parseRupiahInput } from "@/lib/utils";
 import { Product } from "@/types/database";
@@ -32,8 +31,6 @@ export interface ProductFormData {
   price: string;
   description: string;
   minOrder: string;
-  calories: string;
-  sortOrder: string;
   isPublished: boolean;
   image?: File;
 }
@@ -44,13 +41,11 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
   const [price, setPrice] = useState(formatRupiahInput(initial?.price));
   const [description, setDescription] = useState(initial?.description ?? "");
   const [minOrder, setMinOrder] = useState(initial?.minOrder != null ? String(initial.minOrder) : "");
-  const [calories, setCalories] = useState(initial?.calories != null ? String(initial.calories) : "");
-  const [sortOrder, setSortOrder] = useState(String(initial?.sortOrder ?? 0));
   const [isPublished, setIsPublished] = useState(initial?.isPublished ?? true);
   const [image, setImage] = useState<File | undefined>();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [filterPreset, setFilterPreset] = useState<FoodPhotoFilterPreset>(DEFAULT_PRODUCT_PHOTO_PRESET);
-  const [adjustments, setAdjustments] = useState<PhotoAdjustments>(getPresetValues(DEFAULT_PRODUCT_PHOTO_PRESET));
+  const adjustments = useMemo(() => getPresetValues(filterPreset), [filterPreset]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [imageProcessing, setImageProcessing] = useState(false);
@@ -158,17 +153,6 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
     }
   }
 
-  function handlePresetChange(value: FoodPhotoFilterPreset) {
-    setFilterPreset(value);
-    if (value !== "custom") {
-      setAdjustments(getPresetValues(value));
-    }
-  }
-
-  function updateAdjustment<K extends keyof PhotoAdjustments>(key: K, value: number) {
-    setAdjustments((prev) => ({ ...prev, [key]: value }));
-  }
-
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!validate()) return;
@@ -189,8 +173,6 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
       price: parseRupiahInput(price),
       description: description.trim(),
       minOrder: minOrder.trim(),
-      calories: calories.trim(),
-      sortOrder: sortOrder.trim(),
       isPublished,
       image: imageToUpload,
     });
@@ -256,60 +238,37 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         placeholder="Tuliskan deskripsi singkat produk..."
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormField
-          label="Minimal Pesanan (porsi/box/paket)"
-          name="minOrder"
-          type="number"
-          min={0}
-          value={minOrder}
-          onChange={(e) => setMinOrder(e.target.value)}
-          placeholder="20"
-          hint="Satuan mengikuti kategori produk dan tampil di katalog publik"
-        />
-        <FormField
-          label="Kalori (kkal)"
-          name="calories"
-          type="number"
-          min={0}
-          value={calories}
-          onChange={(e) => setCalories(e.target.value)}
-          placeholder="680"
-          hint="Perkiraan kalori per porsi"
-        />
-      </div>
+      <FormField
+        label="Minimal Pesanan (porsi/box/paket)"
+        name="minOrder"
+        type="number"
+        min={0}
+        value={minOrder}
+        onChange={(e) => setMinOrder(e.target.value)}
+        placeholder="20"
+        hint="Satuan mengikuti kategori produk dan tampil di katalog publik"
+      />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormField
-          label="Urutan Tampil"
-          name="sortOrder"
-          type="number"
-          value={sortOrder}
-          onChange={(e) => setSortOrder(e.target.value)}
-          hint="Angka lebih kecil tampil lebih dulu"
+      <div className="space-y-1.5">
+        <label
+          htmlFor="image"
+          className="block font-label text-label-sm uppercase text-ink-variant"
+        >
+          Foto Produk
+        </label>
+        <input
+          id="image"
+          type="file"
+          accept={IMAGE_ACCEPT_ATTRIBUTE}
+          onChange={handleImageChange}
+          className="block w-full font-body text-body-sm text-ink-variant file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-label file:text-label-sm file:uppercase file:text-brand-600 hover:file:bg-mint"
         />
-
-        <div className="space-y-1.5">
-          <label
-            htmlFor="image"
-            className="block font-label text-label-sm uppercase text-ink-variant"
-          >
-            Foto Produk
-          </label>
-          <input
-            id="image"
-            type="file"
-            accept={IMAGE_ACCEPT_ATTRIBUTE}
-            onChange={handleImageChange}
-            className="block w-full font-body text-body-sm text-ink-variant file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-label file:text-label-sm file:uppercase file:text-brand-600 hover:file:bg-mint"
-          />
-          {imageProcessing && <p className="text-body-sm text-brand-700">Memproses gambar...</p>}
-          {errors.image && <p className="text-body-sm text-red-700">{errors.image}</p>}
-          {imageNotice && <p className="text-body-sm text-emerald-700">{imageNotice}</p>}
-          {initial?.imageUrl && !image && (
-            <Text variant="caption">Foto saat ini tetap dipakai jika Anda tidak mengunggah foto baru.</Text>
-          )}
-        </div>
+        {imageProcessing && <p className="text-body-sm text-brand-700">Memproses gambar...</p>}
+        {errors.image && <p className="text-body-sm text-red-700">{errors.image}</p>}
+        {imageNotice && <p className="text-body-sm text-emerald-700">{imageNotice}</p>}
+        {initial?.imageUrl && !image && (
+          <Text variant="caption">Foto saat ini tetap dipakai jika Anda tidak mengunggah foto baru.</Text>
+        )}
       </div>
 
       <div className="space-y-3 rounded-xl border border-outline-variant/50 bg-white/70 p-4">
@@ -336,7 +295,7 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
             <select
               id="photo-filter"
               value={filterPreset}
-              onChange={(e) => handlePresetChange(e.target.value as FoodPhotoFilterPreset)}
+              onChange={(e) => setFilterPreset(e.target.value as FoodPhotoFilterPreset)}
               className="h-10 w-full rounded-sm border border-outline-variant bg-white px-3 font-body text-body-md text-ink focus:border-brand-600 focus:outline-none focus:ring-0"
             >
               {FOOD_PHOTO_FILTER_PRESETS.map((preset) => (
@@ -383,47 +342,6 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-5">
-          <AdjustmentNumberField
-            label="Warmth"
-            value={adjustments.warmth}
-            min={-100}
-            max={100}
-            onChange={(v) => { setFilterPreset("custom"); updateAdjustment("warmth", v); }}
-          />
-          <AdjustmentNumberField
-            label="Tint"
-            value={adjustments.tint}
-            min={-100}
-            max={100}
-            onChange={(v) => { setFilterPreset("custom"); updateAdjustment("tint", v); }}
-          />
-          <AdjustmentNumberField
-            label="Saturation"
-            value={adjustments.saturation}
-            min={-100}
-            max={100}
-            onChange={(v) => { setFilterPreset("custom"); updateAdjustment("saturation", v); }}
-          />
-          <AdjustmentNumberField
-            label="Brilliance"
-            value={adjustments.brilliance}
-            min={-100}
-            max={100}
-            onChange={(v) => { setFilterPreset("custom"); updateAdjustment("brilliance", v); }}
-          />
-          <AdjustmentNumberField
-            label="Contrast"
-            value={adjustments.contrast}
-            min={-100}
-            max={100}
-            onChange={(v) => { setFilterPreset("custom"); updateAdjustment("contrast", v); }}
-          />
-        </div>
-
-        <p className="font-body text-body-sm text-ink-variant">
-          Rekomendasi: Warmth +20, Tint +4, Saturation +5, Brilliance +15, Contrast +8.
-        </p>
       </div>
 
       <label className="flex items-center gap-2 font-body text-body-md text-ink">
@@ -447,36 +365,5 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         )}
       </div>
     </form>
-  );
-}
-
-function AdjustmentNumberField({
-  label,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <label className="space-y-1">
-      <span className="block font-label text-[11px] uppercase text-ink-variant">{label}</span>
-      <input
-        type="number"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          onChange(Number.isFinite(next) ? next : 0);
-        }}
-        className="h-9 w-full rounded-sm border border-outline-variant bg-white px-2 font-mono text-mono-sm text-ink focus:border-brand-600 focus:outline-none focus:ring-0"
-      />
-    </label>
   );
 }

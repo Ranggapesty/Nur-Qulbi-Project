@@ -14,7 +14,7 @@ import { timelineApi, TimelinePayload } from "@/features/timeline/services/timel
 import { TimelineEvent } from "@/types/database";
 import { ApiRequestError } from "@/services/apiClient";
 
-const emptyForm: TimelinePayload = { year: "", title: "", description: "", sortOrder: "0" };
+const emptyForm: TimelinePayload = { year: "", title: "", description: "" };
 
 export default function AdminTimelinePage() {
   const [items, setItems] = useState<TimelineEvent[]>([]);
@@ -79,7 +79,6 @@ export default function AdminTimelinePage() {
       year: String(item.year),
       title: item.title,
       description: item.description ?? "",
-      sortOrder: String(item.sortOrder),
     });
     setEditError(null);
   }
@@ -231,7 +230,7 @@ export default function AdminTimelinePage() {
               {createError}
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-[140px_1fr_140px]">
+          <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
             <FormField
               label="Tahun"
               name="year"
@@ -252,14 +251,6 @@ export default function AdminTimelinePage() {
               required
               placeholder="Awal berdiri"
               hint="Ringkas, mis. Awal berdiri"
-            />
-            <FormField
-              label="Urutan"
-              name="sortOrder"
-              type="number"
-              value={form.sortOrder}
-              onChange={(e) => update("sortOrder", e.target.value)}
-              hint="Kecil tampil lebih dulu"
             />
           </div>
           <FormTextareaField
@@ -286,7 +277,7 @@ export default function AdminTimelinePage() {
               {editError}
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-[140px_1fr_140px]">
+          <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
             <FormField
               label="Tahun"
               name="edit-year"
@@ -307,14 +298,6 @@ export default function AdminTimelinePage() {
               required
               placeholder="Awal berdiri"
               hint="Ringkas, mis. Awal berdiri"
-            />
-            <FormField
-              label="Urutan"
-              name="edit-sortOrder"
-              type="number"
-              value={editForm.sortOrder}
-              onChange={(e) => updateEdit("sortOrder", e.target.value)}
-              hint="Kecil tampil lebih dulu"
             />
           </div>
           <FormTextareaField

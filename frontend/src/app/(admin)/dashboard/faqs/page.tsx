@@ -14,7 +14,7 @@ import { FaqPayload, faqsApi } from "@/features/faqs/services/faqsApi";
 import { FaqItem } from "@/types/database";
 import { ApiRequestError } from "@/services/apiClient";
 
-const emptyForm: FaqPayload = { question: "", answer: "", sortOrder: "0" };
+const emptyForm: FaqPayload = { question: "", answer: "" };
 
 export default function AdminFaqsPage() {
   const [items, setItems] = useState<FaqItem[]>([]);
@@ -78,7 +78,6 @@ export default function AdminFaqsPage() {
     setEditForm({
       question: item.question,
       answer: item.answer,
-      sortOrder: String(item.sortOrder),
     });
     setEditError(null);
   }
@@ -156,7 +155,7 @@ export default function AdminFaqsPage() {
       <AdminPageHeader
         title="FAQ"
         description="Kelola pertanyaan yang sering diajukan. FAQ juga membantu SEO melalui structured data."
-        help="Tulis pertanyaan seperti yang dicari pelanggan, lalu jawab singkat dan jelas. Urutan tampil mengikuti urutan data."
+        help="Tulis pertanyaan seperti yang dicari pelanggan, lalu jawab singkat dan jelas."
       />
 
       {error && (
@@ -241,14 +240,6 @@ export default function AdminFaqsPage() {
             placeholder="Tuliskan jawaban yang jelas..."
             hint="Jawab singkat dan langsung. Sebutkan langkah atau kontak jika perlu."
           />
-          <FormField
-            label="Urutan"
-            name="sortOrder"
-            type="number"
-            value={form.sortOrder}
-            onChange={(e) => update("sortOrder", e.target.value)}
-            hint="Kecil tampil lebih dulu"
-          />
           <div className="flex justify-end">
             <Button type="submit" loading={saving}>
               Simpan
@@ -282,14 +273,6 @@ export default function AdminFaqsPage() {
             required
             placeholder="Tuliskan jawaban yang jelas..."
             hint="Jawab singkat dan langsung. Sebutkan langkah atau kontak jika perlu."
-          />
-          <FormField
-            label="Urutan"
-            name="edit-sortOrder"
-            type="number"
-            value={editForm.sortOrder}
-            onChange={(e) => updateEdit("sortOrder", e.target.value)}
-            hint="Kecil tampil lebih dulu"
           />
           <div className="flex justify-end">
             <Button type="submit" loading={editSaving}>

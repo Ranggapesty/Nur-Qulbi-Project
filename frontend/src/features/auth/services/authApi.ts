@@ -18,4 +18,14 @@ export const authApi = {
   },
 
   me: () => http.get<{ user: AuthUser }>("/auth/me"),
+
+  requestReset: () => http.post<{ sent: boolean }>("/auth/reset-request"),
+
+  verifyReset: (code: string) => http.post<{ valid: boolean }>("/auth/reset-verify", { code }),
+
+  confirmReset: (code: string, newPassword: string) =>
+    http.post<{ reset: boolean }>("/auth/reset-confirm", { code, newPassword }),
+
+  changePassword: (currentPassword: string, newPassword: string) =>
+    http.post<{ changed: boolean }>("/auth/change-password", { currentPassword, newPassword }),
 };

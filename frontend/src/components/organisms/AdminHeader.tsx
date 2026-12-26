@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/atoms/Icon";
+import { ChangePasswordDialog } from "@/components/organisms/ChangePasswordDialog";
 import { AuthUser } from "@/types/database";
 import { readSession } from "@/lib/authSession";
 
@@ -31,6 +32,7 @@ function resolveTitle(pathname: string) {
 export function AdminHeader({ onMenu }: { onMenu: () => void }) {
   const pathname = usePathname();
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [showChangePassword, setShowChangePassword] = useState(false);
   const title = resolveTitle(pathname);
 
   useEffect(() => {
@@ -75,6 +77,15 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
           Website
         </Link>
         <span aria-hidden className="hidden h-6 w-px bg-hairline sm:block" />
+        <button
+          type="button"
+          onClick={() => setShowChangePassword(true)}
+          className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 font-label text-label-sm uppercase text-ink-variant transition-colors hover:border-brand-200 hover:text-brand-700"
+          title="Ubah Kata Sandi"
+        >
+          <Icon name="lock" size={13} />
+          <span className="hidden lg:inline">Ubah Kata Sandi</span>
+        </button>
         {user && (
           <div className="flex items-center gap-2">
             <span className="hidden font-body text-body-sm text-ink-variant sm:block">
@@ -86,6 +97,9 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
           </div>
         )}
       </div>
+      {showChangePassword && (
+        <ChangePasswordDialog onClose={() => setShowChangePassword(false)} />
+      )}
     </header>
   );
 }

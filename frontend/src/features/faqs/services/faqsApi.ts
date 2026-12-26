@@ -4,7 +4,6 @@ import { FaqItem } from "@/types/database";
 export interface FaqPayload {
   question: string;
   answer: string;
-  sortOrder: string;
 }
 
 export const faqsApi = {

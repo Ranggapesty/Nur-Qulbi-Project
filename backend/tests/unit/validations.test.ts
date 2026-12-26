@@ -29,7 +29,6 @@ describe("product validation", () => {
       category: "catering",
       price: "45000",
       minOrder: "20",
-      calories: "680",
       sortOrder: "3",
       isPublished: "false",
     });
@@ -38,7 +37,6 @@ describe("product validation", () => {
       name: "Paket Nasi",
       price: 45000,
       minOrder: 20,
-      calories: 680,
       sortOrder: 3,
       isPublished: false,
     });

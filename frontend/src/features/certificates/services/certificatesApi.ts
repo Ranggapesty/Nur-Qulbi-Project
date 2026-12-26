@@ -5,7 +5,6 @@ export interface CertificatePayload {
   title: string;
   issuer: string;
   issuedYear: string;
-  sortOrder: string;
   image?: File;
 }
 
@@ -14,7 +13,6 @@ function toFormData(payload: CertificatePayload): FormData {
   fd.append("title", payload.title);
   if (payload.issuer) fd.append("issuer", payload.issuer);
   if (payload.issuedYear) fd.append("issuedYear", payload.issuedYear);
-  fd.append("sortOrder", payload.sortOrder || "0");
   if (payload.image) fd.append("image", payload.image);
   return fd;
 }

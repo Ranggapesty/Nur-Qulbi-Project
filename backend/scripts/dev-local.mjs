@@ -2,6 +2,7 @@
  * Dev server: embedded PostgreSQL + API, keeps running until Ctrl+C.
  * Run: npm run dev:local
  */
+import "dotenv/config";
 import EmbeddedPostgres from "embedded-postgres";
 import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -25,7 +26,7 @@ const ENV = {
   UPLOAD_DIR: "./uploads",
   CORS_ORIGIN: "http://localhost:3000",
   SEED_ADMIN_USERNAME: "admin",
-  SEED_ADMIN_PASSWORD: "dev-local-password-change-me",
+  SEED_ADMIN_PASSWORD: "admin123",
 };
 
 function run(scriptArgs, label) {

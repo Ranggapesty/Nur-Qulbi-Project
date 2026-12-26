@@ -148,8 +148,8 @@ await test("GET /products → 200 array (seed data)", async () => {
   expect(Array.isArray(r.json?.data), "not array");
   expect(r.json.data.length >= 3, `expected >=3, got ${r.json.data.length}`);
   expect(
-    r.json.data.every((p) => "minOrder" in p && "calories" in p),
-    "minOrder/calories fields missing"
+    r.json.data.every((p) => "minOrder" in p && !("calories" in p)),
+    "minOrder missing or calories still present"
   );
   productSlug = r.json.data[0].slug;
 });
@@ -215,7 +215,6 @@ await test("POST /products valid → 201 + auto slug", async () => {
       price: 45000,
       description: "Dibuat oleh automated test",
       minOrder: 15,
-      calories: 500,
       sortOrder: 99,
       isPublished: "true",
     },
@@ -226,7 +225,7 @@ await test("POST /products valid → 201 + auto slug", async () => {
   expect(!!r.json.data.slug, "slug generated");
   expect(r.json.data.isPublished === true, "isPublished parsed");
   expect(r.json.data.minOrder === 15, `minOrder=${r.json.data.minOrder}`);
-  expect(r.json.data.calories === 500, `calories=${r.json.data.calories}`);
+  expect(!("calories" in r.json.data), "calories should not be returned");
 });
 
 await test("GET /products includes new product (published)", async () => {

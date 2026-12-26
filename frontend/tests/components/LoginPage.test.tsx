@@ -129,4 +129,12 @@ describe("LoginPage", () => {
     await user.click(hide);
     expect(password).toHaveAttribute("type", "password");
   });
+
+  it("links to the separate forgot-password page", () => {
+    render(<LoginPage />);
+    expect(screen.getByRole("link", { name: "Lupa kata sandi?" })).toHaveAttribute(
+      "href",
+      "/forgot-password",
+    );
+  });
 });
