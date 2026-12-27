@@ -45,6 +45,8 @@ const config: Config = {
         md: "16px",
         lg: "20px",
         xl: "24px",
+        "2xl": "28px",
+        "3xl": "32px",
       },
       spacing: {
         "gutter-xs": "4px",

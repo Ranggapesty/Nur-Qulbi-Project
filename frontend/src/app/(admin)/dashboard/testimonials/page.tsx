@@ -11,6 +11,8 @@ import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { Modal } from "@/components/fragments/Modal";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { SelectField } from "@/components/molecules/SelectField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { TestimonialPayload, testimonialsApi } from "@/features/testimonials/services/testimonialsApi";
 import { Testimonial } from "@/types/database";
@@ -188,17 +190,16 @@ export default function AdminTestimonialsPage() {
         title="Testimoni"
         description="Kelola testimoni pelanggan beserta foto pembeli untuk ditampilkan di beranda."
         help="Gunakan testimoni asli dan sudah diizinkan pemiliknya. Rating bintang memengaruhi tampilan kartu di beranda."
+        actions={
+          <Button onClick={openCreate}>
+            <Icon name="plus" size={16} />
+            Tambah testimoni
+          </Button>
+        }
       />
 
-      {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{error}</p>}
-      {notice && <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>}
-
-      <div>
-        <Button onClick={openCreate}>
-          <Icon name="plus" size={16} />
-          Tambah testimoni
-        </Button>
-      </div>
+      {error && <StatusAlert tone="error">{error}</StatusAlert>}
+      {notice && <StatusAlert tone="success">{notice}</StatusAlert>}
 
       {loading ? (
         <div className="flex justify-center py-16"><Spinner size="lg" label="Memuat testimoni" /></div>
@@ -209,7 +210,7 @@ export default function AdminTestimonialsPage() {
           {items.map((item) => {
             const photoUrl = getMediaUrl(item.photoUrl);
             return (
-              <div key={item.id} className="card-3d-stone flex flex-col rounded-xl bg-warmstone p-4">
+              <div key={item.id} className="surface-card flex flex-col p-4">
                 <div className="flex items-center gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-brand-700">
                     {photoUrl ? (
@@ -224,7 +225,7 @@ export default function AdminTestimonialsPage() {
                   </div>
                 </div>
                 <div className="mt-3 flex items-center gap-2">
-                  <span className="text-gold" aria-label={`${item.rating} dari 5`}>{"★".repeat(item.rating)}{"☆".repeat(Math.max(0, 5 - item.rating))}</span>
+                  <span className="text-gold" role="img" aria-label={`${item.rating} dari 5`}>{"★".repeat(item.rating)}{"☆".repeat(Math.max(0, 5 - item.rating))}</span>
                   <Badge tone={item.isPublished ? "success" : "neutral"}>{item.isPublished ? "Tampil" : "Disembunyikan"}</Badge>
                 </div>
                 <p className="mt-2 flex-1 font-body text-body-sm text-ink-variant">&ldquo;{item.message}&rdquo;</p>
@@ -240,17 +241,21 @@ export default function AdminTestimonialsPage() {
 
       <Modal open={createOpen} title="Tambah testimoni" onClose={closeCreate}>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {createError && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{createError}</p>}
+          {createError && <StatusAlert tone="error" className="mb-4">{createError}</StatusAlert>}
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Nama pelanggan" name="name" value={form.name} onChange={(e) => update("name", e.target.value)} required placeholder="Ibu Rina" hint="Nama yang tampil di kartu testimoni" />
             <FormField label="Acara / keterangan" name="event" value={form.event} onChange={(e) => update("event", e.target.value)} placeholder="Arisan keluarga" hint="Contoh: Arisan keluarga, Syukuran" />
-            <div className="space-y-1.5">
-              <label htmlFor="rating" className="block font-label text-label-sm uppercase text-ink-variant">Rating</label>
-              <select id="rating" value={form.rating} onChange={(e) => update("rating", e.target.value)} className="h-10 w-full rounded-sm border border-outline-variant bg-white px-3 font-body text-body-md text-ink focus:border-brand-600 focus:outline-none focus:ring-0">
-                {[5, 4, 3, 2, 1].map((value) => (<option key={value} value={value}>{value} bintang</option>))}
-              </select>
-              <p className="font-body text-body-sm text-ink-variant">Pilih sesuai penilaian pelanggan.</p>
-            </div>
+            <SelectField
+              label="Rating"
+              name="rating"
+              value={form.rating}
+              onChange={(e) => update("rating", e.target.value)}
+              hint="Pilih sesuai penilaian pelanggan."
+            >
+              {[5, 4, 3, 2, 1].map((value) => (
+                <option key={value} value={value}>{value} bintang</option>
+              ))}
+            </SelectField>
           </div>
           <FormTextareaField label="Isi testimoni" name="message" rows={4} value={form.message} onChange={(e) => update("message", e.target.value)} required placeholder="Tuliskan testimoni pelanggan..." hint="Gunakan kutipan asli pelanggan. Panjang ideal 2–3 kalimat." />
           <div className="grid gap-4 sm:grid-cols-2">
@@ -282,17 +287,21 @@ export default function AdminTestimonialsPage() {
 
       <Modal open={!!editId} title="Edit testimoni" onClose={closeEdit}>
         <form onSubmit={handleEditSubmit} className="space-y-4">
-          {editError && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{editError}</p>}
+          {editError && <StatusAlert tone="error" className="mb-4">{editError}</StatusAlert>}
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Nama pelanggan" name="edit-name" value={editForm.name} onChange={(e) => updateEdit("name", e.target.value)} required placeholder="Ibu Rina" hint="Nama yang tampil di kartu testimoni" />
             <FormField label="Acara / keterangan" name="edit-event" value={editForm.event} onChange={(e) => updateEdit("event", e.target.value)} placeholder="Arisan keluarga" hint="Contoh: Arisan keluarga, Syukuran" />
-            <div className="space-y-1.5">
-              <label htmlFor="edit-rating" className="block font-label text-label-sm uppercase text-ink-variant">Rating</label>
-              <select id="edit-rating" value={editForm.rating} onChange={(e) => updateEdit("rating", e.target.value)} className="h-10 w-full rounded-sm border border-outline-variant bg-white px-3 font-body text-body-md text-ink focus:border-brand-600 focus:outline-none focus:ring-0">
-                {[5, 4, 3, 2, 1].map((value) => (<option key={value} value={value}>{value} bintang</option>))}
-              </select>
-              <p className="font-body text-body-sm text-ink-variant">Pilih sesuai penilaian pelanggan.</p>
-            </div>
+            <SelectField
+              label="Rating"
+              name="edit-rating"
+              value={editForm.rating}
+              onChange={(e) => updateEdit("rating", e.target.value)}
+              hint="Pilih sesuai penilaian pelanggan."
+            >
+              {[5, 4, 3, 2, 1].map((value) => (
+                <option key={value} value={value}>{value} bintang</option>
+              ))}
+            </SelectField>
           </div>
           <FormTextareaField label="Isi testimoni" name="edit-message" rows={4} value={editForm.message} onChange={(e) => updateEdit("message", e.target.value)} required placeholder="Tuliskan testimoni pelanggan..." hint="Gunakan kutipan asli pelanggan. Panjang ideal 2–3 kalimat." />
           <div className="grid gap-4 sm:grid-cols-2">

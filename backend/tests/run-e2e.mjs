@@ -100,6 +100,10 @@ try {
 
   console.log("\n═══ STEP 2/6: apply database migrations ═══");
   run(
+    [path.join(ROOT, "node_modules", "prisma", "build", "index.js"), "generate"],
+    "prisma generate"
+  );
+  run(
     [path.join(ROOT, "node_modules", "prisma", "build", "index.js"), "migrate", "deploy"],
     "migrate deploy"
   );

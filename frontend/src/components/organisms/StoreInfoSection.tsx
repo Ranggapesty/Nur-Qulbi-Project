@@ -80,7 +80,7 @@ export function StoreInfoSection({ content }: { content: Content | null }) {
             </article>
 
             <article className="card-3d-stone rounded-2xl bg-white p-6">
-              <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#E8F7EE] text-[#16854A]">
+              <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                 <Icon name="whatsapp" size={21} />
               </span>
               <h3 className="font-headline text-headline-md text-ink">Pesan tanpa checkout</h3>

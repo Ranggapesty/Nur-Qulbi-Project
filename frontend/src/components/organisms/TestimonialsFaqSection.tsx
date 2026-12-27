@@ -50,7 +50,7 @@ export function TestimonialsFaqSection({
       )}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-12 h-64 w-64 rounded-full bg-[#F0D8A5]/30 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-12 h-64 w-64 rounded-full bg-gold/20 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-gutter-md py-12 md:px-gutter-lg md:py-16 lg:px-gutter-xl lg:py-20">
@@ -79,6 +79,7 @@ export function TestimonialsFaqSection({
                         <div className="flex items-center justify-between">
                           <div
                             className="flex gap-0.5 text-gold"
+                            role="img"
                             aria-label={`Penilaian ${rating} dari 5`}
                           >
                             {Array.from({ length: 5 }).map((_, starIndex) => (

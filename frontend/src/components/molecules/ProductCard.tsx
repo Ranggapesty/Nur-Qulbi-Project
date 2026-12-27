@@ -39,7 +39,7 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
             loading="lazy"
           />
         ) : (
-          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_45%,#fff_0%,#e6f4ee_70%)] px-6">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-mint px-6">
             <FoodIllustration
               variant={illustrationVariant}
               className="dish-3d w-full max-w-[290px] transition-transform duration-500 group-hover:scale-105 group-hover:rotate-1"
@@ -59,7 +59,7 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
       </Link>
 
       <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
-        <Link href={`/products/${product.slug}`} className="focus-ring rounded-sm hover:text-brand-600">
+        <Link href={`/products/${product.slug}`} className="focus-ring rounded-md hover:text-brand-600">
           <h2 className="font-headline text-title-md font-bold leading-snug text-ink transition-colors duration-300">
             {product.name}
           </h2>

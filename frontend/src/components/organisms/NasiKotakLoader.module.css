@@ -279,7 +279,7 @@
 .sticker small {
   display: block;
   font: 600 calc(7 * var(--nk-u)) / 1.5 system-ui, sans-serif;
-  color: var(--nk-gold);
+  color: var(--nk-brand-dark);
 }
 
 .stage .pop {

@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Icon } from "@/components/atoms/Icon";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { getProductOrderUnit, getWhatsAppUrl } from "@/lib/utils";
 import { Content } from "@/types/database";
@@ -165,7 +166,7 @@ export function InquiryFormCard({ content }: { content: Content | null }) {
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
-              className="flex w-full items-center justify-between gap-3 rounded-sm border border-outline-variant bg-white px-3 py-2 text-left font-body text-body-md text-ink-variant transition hover:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100"
+              className="flex h-11 w-full items-center justify-between gap-3 rounded-md border border-outline-variant/80 bg-white/90 px-3.5 py-2.5 text-left font-body text-body-md text-ink-variant transition-all duration-200 hover:border-brand-200 focus:outline-none focus:ring-4 focus:ring-brand-100"
             >
               <span className="truncate">
                 {cart.length === 0
@@ -208,11 +209,7 @@ export function InquiryFormCard({ content }: { content: Content | null }) {
             />
           </div>
 
-          {error && (
-            <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 font-body text-body-sm text-red-700">
-              {error}
-            </p>
-          )}
+          {error && <StatusAlert tone="error">{error}</StatusAlert>}
 
           <Button type="submit" size="lg" className="w-full justify-center py-3">
             <Icon name="whatsapp" size={18} />

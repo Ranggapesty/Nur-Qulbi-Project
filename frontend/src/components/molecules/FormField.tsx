@@ -24,6 +24,7 @@ export interface FormTextareaFieldProps
 export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
   ({ label, error, hint, required, id, className, ...props }, ref) => {
     const fieldId = id ?? props.name;
+    const descriptionId = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined;
     return (
       <div className={cn("space-y-1.5", className)}>
         <label
@@ -38,15 +39,19 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
           id={fieldId}
           invalid={!!error}
           required={required}
-          aria-describedby={error ? `${fieldId}-error` : undefined}
+          aria-describedby={descriptionId}
           {...props}
         />
         {error && (
-          <p id={`${fieldId}-error`} className="font-body text-body-sm text-red-600">
+          <p id={`${fieldId}-error`} className="animate-slide-down font-body text-body-sm text-red-600">
             {error}
           </p>
         )}
-        {!error && hint && <p className="font-body text-body-sm text-ink-variant">{hint}</p>}
+        {!error && hint && (
+          <p id={`${fieldId}-hint`} className="font-body text-body-sm text-ink-variant">
+            {hint}
+          </p>
+        )}
       </div>
     );
   }
@@ -56,6 +61,7 @@ FormField.displayName = "FormField";
 export const FormTextareaField = forwardRef<HTMLTextAreaElement, FormTextareaFieldProps>(
   ({ label, error, hint, required, id, className, ...props }, ref) => {
     const fieldId = id ?? props.name;
+    const descriptionId = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined;
     return (
       <div className={cn("space-y-1.5", className)}>
         <label
@@ -69,21 +75,25 @@ export const FormTextareaField = forwardRef<HTMLTextAreaElement, FormTextareaFie
           ref={ref}
           id={fieldId}
           required={required}
-          aria-describedby={error ? `${fieldId}-error` : undefined}
+          aria-describedby={descriptionId}
           className={cn(
-            "w-full rounded-sm border border-outline-variant bg-white px-3 py-2 font-body text-body-md text-ink",
-            "placeholder:text-ink-variant focus:border-brand-600 focus:outline-none focus:ring-0",
+            "w-full rounded-md border border-outline-variant/80 bg-white/90 px-3.5 py-2.5 font-body text-body-md text-ink transition-all duration-200 ease-surface-enter",
+            "placeholder:text-ink-variant/70 hover:border-brand-200 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100",
             "disabled:cursor-not-allowed disabled:bg-warmstone",
-            error && "border-red-500 focus:border-red-500 focus:ring-0"
+            error && "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-100"
           )}
           {...props}
         />
         {error && (
-          <p id={`${fieldId}-error`} className="font-body text-body-sm text-red-600">
+          <p id={`${fieldId}-error`} className="animate-slide-down font-body text-body-sm text-red-600">
             {error}
           </p>
         )}
-        {!error && hint && <p className="font-body text-body-sm text-ink-variant">{hint}</p>}
+        {!error && hint && (
+          <p id={`${fieldId}-hint`} className="font-body text-body-sm text-ink-variant">
+            {hint}
+          </p>
+        )}
       </div>
     );
   }

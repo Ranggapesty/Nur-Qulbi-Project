@@ -92,7 +92,14 @@ export function PageEffects() {
       <button
         type="button"
         aria-label="Kembali ke atas"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+          })
+        }
         className={cn(
           "group focus-ring fixed bottom-5 left-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-hairline bg-white/95 text-brand-700 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:bg-white hover:shadow-lift",
           showTop

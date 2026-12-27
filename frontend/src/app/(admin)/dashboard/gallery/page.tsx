@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { Modal } from "@/components/fragments/Modal";
 import { FormField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { GalleryPayload, galleryApi } from "@/features/content/services/contentApi";
 import { GalleryItem } from "@/types/database";
@@ -200,23 +201,16 @@ export default function AdminGalleryPage() {
         title="Galeri"
         description="Kelola foto suasana, hidangan, dan dokumentasi acara yang tampil di halaman galeri."
         help="Gunakan foto asli beresolusi tinggi. File JPG, PNG, atau WebP maksimal 5 MB akan dioptimalkan otomatis."
+        actions={
+          <Button onClick={openCreate}>
+            <Icon name="plus" size={16} />
+            Tambah foto galeri
+          </Button>
+        }
       />
 
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-          {error}
-        </p>
-      )}
-      {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
-      )}
-
-      <div>
-        <Button onClick={openCreate}>
-          <Icon name="plus" size={16} />
-          Tambah foto galeri
-        </Button>
-      </div>
+      {error && <StatusAlert tone="error">{error}</StatusAlert>}
+      {notice && <StatusAlert tone="success">{notice}</StatusAlert>}
 
       {loading ? (
         <div className="flex justify-center py-16">
@@ -266,11 +260,7 @@ export default function AdminGalleryPage() {
 
       <Modal open={createOpen} title="Tambah foto galeri" onClose={closeCreate}>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {createError && (
-            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-              {createError}
-            </p>
-          )}
+          {createError && <StatusAlert tone="error" className="mb-4">{createError}</StatusAlert>}
           <FormField
             label="Keterangan foto"
             name="caption"
@@ -313,11 +303,7 @@ export default function AdminGalleryPage() {
 
       <Modal open={!!editId} title="Edit foto galeri" onClose={closeEdit}>
         <form onSubmit={handleEditSubmit} className="space-y-4">
-          {editError && (
-            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-              {editError}
-            </p>
-          )}
+          {editError && <StatusAlert tone="error" className="mb-4">{editError}</StatusAlert>}
           <FormField
             label="Keterangan foto"
             name="edit-caption"

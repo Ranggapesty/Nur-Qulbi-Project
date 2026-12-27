@@ -37,7 +37,7 @@ export function HeroSection({
       />
       <div
         aria-hidden
-        className="aurora-blob pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#F0D8A5]/30 blur-3xl"
+        className="aurora-blob pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-gold/20 blur-3xl"
         style={{ animationDelay: "-7s" }}
       />
       <div
@@ -48,7 +48,7 @@ export function HeroSection({
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-gutter-md pb-10 pt-7 md:px-gutter-lg md:pt-11 lg:grid-cols-[1.04fr_.96fr] lg:gap-10 lg:px-gutter-xl lg:pb-14">
         <div className="relative z-10 max-w-2xl">
-          <Reveal>
+          <Reveal immediate>
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-200/80 bg-white/85 px-3.5 py-1.5 font-label text-label-sm uppercase tracking-[.14em] text-brand-700 shadow-soft backdrop-blur">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-70" />
@@ -58,7 +58,7 @@ export function HeroSection({
             </span>
           </Reveal>
 
-          <Reveal delay={80}>
+          <Reveal immediate delay={80}>
             <h1
               id="hero-title"
               className="mt-5 font-display text-display-lg font-bold text-balance text-ink"
@@ -69,14 +69,14 @@ export function HeroSection({
             </h1>
           </Reveal>
 
-          <Reveal delay={150}>
+          <Reveal immediate delay={150}>
             <p className="mt-4 max-w-xl font-body text-body-md text-ink-variant text-pretty">
               {content?.tagline ??
                 "Snack dan nasi kotak yang disiapkan untuk menemani momen spesialmu."}
             </p>
           </Reveal>
 
-          <Reveal delay={220}>
+          <Reveal immediate delay={220}>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#paket"
@@ -112,7 +112,7 @@ export function HeroSection({
             </div>
           </Reveal>
 
-          <Reveal delay={300}>
+          <Reveal immediate delay={300}>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span className="font-label text-label-sm uppercase text-ink-variant">
                 Terhubung
@@ -122,7 +122,7 @@ export function HeroSection({
           </Reveal>
         </div>
 
-        <Reveal delay={180} className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px]">
+        <Reveal immediate delay={180} className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px]">
           <HeroVisual />
 
           <div className="animate-float-soft absolute -left-2 top-[12%] hidden rounded-2xl border border-hairline bg-white/95 px-3.5 py-2.5 shadow-soft backdrop-blur sm:-left-6 sm:block">
@@ -151,7 +151,7 @@ export function HeroSection({
       </div>
 
       <div className="relative mx-auto max-w-7xl px-gutter-md pb-8 md:px-gutter-lg lg:px-gutter-xl lg:pb-10">
-        <Reveal delay={120}>
+        <Reveal immediate delay={120}>
           <dl
             data-spotlight
             className="spotlight-card grid gap-3 rounded-2xl border border-hairline bg-white/70 p-2.5 shadow-soft backdrop-blur md:grid-cols-3"
@@ -167,17 +167,17 @@ export function HeroSection({
             ].map((item) => (
               <div
                 key={item.label}
-                className="group flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors duration-300 hover:bg-brand-50/70"
+                className="group rounded-xl px-3.5 py-2.5 transition-colors duration-300 hover:bg-brand-50/70"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <Icon name={item.icon} size={17} />
-                </span>
-                <div>
-                  <dt className="font-label text-label-sm uppercase text-ink-variant">
-                    {item.label}
-                  </dt>
-                  <dd className="font-headline text-title-md font-bold text-ink">{item.value}</dd>
-                </div>
+                <dt className="flex items-center gap-2.5 font-label text-label-sm uppercase text-ink-variant">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                    <Icon name={item.icon} size={15} />
+                  </span>
+                  {item.label}
+                </dt>
+                <dd className="mt-1.5 font-headline text-title-md font-bold text-ink">
+                  {item.value}
+                </dd>
               </div>
             ))}
           </dl>

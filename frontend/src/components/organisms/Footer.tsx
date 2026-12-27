@@ -36,7 +36,7 @@ export function Footer({
       <div className="mx-auto max-w-7xl px-gutter-md py-10 md:px-gutter-lg lg:px-gutter-xl lg:py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_.8fr_1fr]">
           <div>
-            <Link href="/" className="group inline-flex min-w-0 items-center gap-2.5">
+            <Link href="/" className="focus-ring group inline-flex min-w-0 items-center gap-2.5 rounded-xl">
               <BrandCrest
                 size={40}
                 className="transition-transform duration-500 ease-surface-enter group-hover:-rotate-6 group-hover:scale-105"
@@ -85,7 +85,7 @@ export function Footer({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-0 font-body text-body-sm text-ink-variant transition-colors duration-300 hover:text-brand-600"
+                    className="focus-ring group inline-flex items-center gap-0 rounded-md font-body text-body-sm text-ink-variant transition-colors duration-300 hover:text-brand-600"
                   >
                     <span className="h-px w-0 bg-brand-500 transition-all duration-300 group-hover:mr-1.5 group-hover:w-3" />
                     {link.label}
@@ -137,19 +137,19 @@ export function Footer({
           <div className="flex items-center gap-4">
             <Link
               href="/products"
-              className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+              className="focus-ring rounded-md font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
             >
               Katalog
             </Link>
             <Link
               href="/contact"
-              className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+              className="focus-ring rounded-md font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
             >
               Kontak
             </Link>
             <Link
               href="/dashboard"
-              className="font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
+              className="focus-ring rounded-md font-body text-body-sm text-ink-variant transition-colors hover:text-brand-600"
             >
               Admin
             </Link>

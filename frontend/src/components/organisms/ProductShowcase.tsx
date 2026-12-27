@@ -7,6 +7,7 @@ import { Spinner } from "@/components/atoms/Spinner";
 import { Icon } from "@/components/atoms/Icon";
 import { Reveal } from "@/components/atoms/Reveal";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { ProductOrderDialog } from "@/components/organisms/ProductOrderDialog";
 import { PUBLIC_PRODUCT_CATEGORIES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -231,12 +232,7 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
         )}
 
         {error && products.length === 0 ? (
-          <p
-            role="alert"
-            className="mt-6 rounded-xl bg-red-50 px-6 py-5 font-body text-body-md text-red-700"
-          >
-            {error}
-          </p>
+          <StatusAlert tone="error" className="mt-6 px-6 py-5 text-body-md">{error}</StatusAlert>
         ) : products.length === 0 ? (
           <p className="mt-6 rounded-xl bg-white px-6 py-12 text-center font-body text-body-md text-ink-variant shadow-soft">
             Belum ada produk yang dipublikasikan.

@@ -182,4 +182,31 @@ describe("password reset and change services", () => {
     ).resolves.toEqual({ changed: true });
     expect(mocks.update).toHaveBeenCalledOnce();
   });
+
+  it("rejects verification and confirmation when no reset code is active", async () => {
+    clearResetCode();
+
+    await expect(verifyPasswordResetCode({ code: "123456" })).rejects.toMatchObject({
+      statusCode: 400,
+      message: MESSAGES.INVALID_RESET_CODE,
+    });
+    await expect(
+      confirmPasswordReset({ code: "123456", newPassword: "new-password-123" }),
+    ).rejects.toMatchObject({ statusCode: 400, message: MESSAGES.INVALID_RESET_CODE });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns 404 when the admin account is missing during reset or password change", async () => {
+    const code = createResetCode();
+    mocks.findFirst.mockResolvedValue(null);
+
+    await expect(
+      confirmPasswordReset({ code, newPassword: "new-password-123" }),
+    ).rejects.toMatchObject({ statusCode: 404, message: "Admin account not found" });
+    await expect(
+      changePassword({ currentPassword: "admin123", newPassword: "new-password-123" }),
+    ).rejects.toMatchObject({ statusCode: 404, message: "Admin account not found" });
+    expect(mocks.update).not.toHaveBeenCalled();
+    expect(mocks.comparePassword).not.toHaveBeenCalled();
+  });
 });

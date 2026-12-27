@@ -23,19 +23,19 @@ export function PageBanner({
       />
       <div
         aria-hidden
-        className="aurora-blob pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-[#F0D8A5]/25 blur-3xl"
+        className="aurora-blob pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-gold/25 blur-3xl"
         style={{ animationDelay: "-9s" }}
       />
       <Container className="relative py-8 md:py-10 lg:py-12">
         <div className="flex items-center justify-between gap-8">
-          <Reveal className="min-w-0 max-w-2xl">
+          <Reveal immediate className="min-w-0 max-w-2xl">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-ink-variant"
             >
               <Link
                 href="/"
-                className="focus-ring rounded-sm transition-colors duration-300 hover:text-brand-700"
+                className="focus-ring rounded-md transition-colors duration-300 hover:text-brand-700"
               >
                 Beranda
               </Link>
@@ -59,8 +59,7 @@ export function PageBanner({
             )}
           </Reveal>
 
-          <Reveal
-            delay={120}
+          <Reveal immediate delay={120}
             aria-hidden="true"
             className="relative hidden w-[272px] shrink-0 lg:block"
           >
@@ -75,7 +74,7 @@ export function PageBanner({
                   <Icon name="restaurant" size={34} />
                 </div>
                 <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 font-label text-[10px] uppercase tracking-[0.14em] text-white/90 backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F0D8A5]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                   Sejak 1994
                 </span>
                 <span className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-label text-[10px] uppercase tracking-[0.12em] text-brand-700 shadow-soft">

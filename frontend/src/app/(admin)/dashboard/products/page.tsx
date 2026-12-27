@@ -9,6 +9,7 @@ import { Spinner } from "@/components/atoms/Spinner";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { EmptyState } from "@/components/fragments/EmptyState";
 import { Modal } from "@/components/fragments/Modal";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { productsApi } from "@/features/products/services/productsApi";
@@ -105,14 +106,8 @@ export default function AdminProductsPage() {
         }
       />
 
-      {actionError && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-          {actionError}
-        </p>
-      )}
-      {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
-      )}
+      {actionError && <StatusAlert tone="error">{actionError}</StatusAlert>}
+      {notice && <StatusAlert tone="success">{notice}</StatusAlert>}
 
       {loading && (
         <div className="flex justify-center py-16">
@@ -120,9 +115,7 @@ export default function AdminProductsPage() {
         </div>
       )}
 
-      {!loading && error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{error}</p>
-      )}
+      {!loading && error && <StatusAlert tone="error">{error}</StatusAlert>}
 
       {!loading && !error && products.length === 0 && (
         <EmptyState
@@ -152,7 +145,7 @@ export default function AdminProductsPage() {
               {products.map((product) => {
                 const imageUrl = getMediaUrl(product.imageUrl);
                 return (
-                  <tr key={product.id} className="hover:bg-white/60">
+                  <tr key={product.id} className="transition-colors hover:bg-canvas/70">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-hairline bg-mint">
@@ -216,13 +209,10 @@ export default function AdminProductsPage() {
         onClose={() => { if (!createSaving) { setCreateOpen(false); setCreateError(null); } }}
         maxWidthClass="max-w-3xl"
       >
-        {createError && (
-          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-            {createError}
-          </p>
-        )}
+        {createError && <StatusAlert tone="error" className="mb-4">{createError}</StatusAlert>}
         <ProductForm
           key={createOpen ? "create-open" : "create-closed"}
+          embedded
           submitting={createSaving}
           onSubmit={handleCreateSubmit}
           onCancel={() => { if (!createSaving) { setCreateOpen(false); setCreateError(null); } }}
@@ -235,14 +225,11 @@ export default function AdminProductsPage() {
         onClose={() => { if (!editSaving) { setEditingProduct(null); setEditError(null); } }}
         maxWidthClass="max-w-3xl"
       >
-        {editError && (
-          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-            {editError}
-          </p>
-        )}
+        {editError && <StatusAlert tone="error" className="mb-4">{editError}</StatusAlert>}
         {editingProduct && (
           <ProductForm
             key={editingProduct.id}
+            embedded
             initial={editingProduct}
             submitting={editSaving}
             onSubmit={handleEditSubmit}

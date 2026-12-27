@@ -10,11 +10,11 @@ import { readSession } from "@/lib/authSession";
 
 const TITLES: Record<string, string> = {
   "/dashboard": "Ringkasan",
-  "/dashboard/inquiries": "Kotak Masuk",
   "/dashboard/products": "Produk",
   "/dashboard/products/new": "Produk Baru",
   "/dashboard/content": "Profil Usaha",
   "/dashboard/timeline": "Sejarah",
+  "/dashboard/gallery": "Galeri",
   "/dashboard/certificates": "Sertifikat",
   "/dashboard/testimonials": "Testimoni",
   "/dashboard/faqs": "FAQ",
@@ -53,7 +53,7 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
         </button>
         <div className="min-w-0">
           <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 sm:flex">
-            <span className="font-label text-label-sm uppercase text-ink-variant/60">
+            <span className="font-label text-label-sm uppercase text-ink-variant">
               Admin
             </span>
             <span aria-hidden className="text-ink-variant/30">
@@ -82,6 +82,7 @@ export function AdminHeader({ onMenu }: { onMenu: () => void }) {
           onClick={() => setShowChangePassword(true)}
           className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 font-label text-label-sm uppercase text-ink-variant transition-colors hover:border-brand-200 hover:text-brand-700"
           title="Ubah Kata Sandi"
+          aria-label="Ubah kata sandi"
         >
           <Icon name="lock" size={13} />
           <span className="hidden lg:inline">Ubah Kata Sandi</span>

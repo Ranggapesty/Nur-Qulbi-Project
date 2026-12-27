@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { Modal } from "@/components/fragments/Modal";
 import { FormField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { CertificatePayload, certificatesApi } from "@/features/certificates/services/certificatesApi";
 import { Certificate } from "@/types/database";
@@ -180,17 +181,16 @@ export default function AdminCertificatesPage() {
         title="Sertifikat"
         description="Unggah sertifikat halal, izin PIRT, dan sertifikasi lain untuk ditampilkan di beranda."
         help="Gunakan foto atau pindaian yang terbaca jelas. Judul singkat membantu pengunjung memahami isi sertifikat."
+        actions={
+          <Button onClick={openCreate}>
+            <Icon name="plus" size={16} />
+            Tambah sertifikat
+          </Button>
+        }
       />
 
-      {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{error}</p>}
-      {notice && <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>}
-
-      <div>
-        <Button onClick={openCreate}>
-          <Icon name="plus" size={16} />
-          Tambah sertifikat
-        </Button>
-      </div>
+      {error && <StatusAlert tone="error">{error}</StatusAlert>}
+      {notice && <StatusAlert tone="success">{notice}</StatusAlert>}
 
       {loading ? (
         <div className="flex justify-center py-16"><Spinner size="lg" label="Memuat sertifikat" /></div>
@@ -225,7 +225,7 @@ export default function AdminCertificatesPage() {
 
       <Modal open={createOpen} title="Tambah sertifikat" onClose={closeCreate}>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {createError && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{createError}</p>}
+          {createError && <StatusAlert tone="error" className="mb-4">{createError}</StatusAlert>}
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Judul" name="title" value={form.title} onChange={(e) => update("title", e.target.value)} required placeholder="Sertifikat Halal" hint="Contoh: Sertifikat Halal, Izin PIRT" />
             <FormField label="Penerbit" name="issuer" value={form.issuer} onChange={(e) => update("issuer", e.target.value)} placeholder="MUI" hint="Lembaga yang menerbitkan" />
@@ -254,7 +254,7 @@ export default function AdminCertificatesPage() {
 
       <Modal open={!!editId} title="Edit sertifikat" onClose={closeEdit}>
         <form onSubmit={handleEditSubmit} className="space-y-4">
-          {editError && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">{editError}</p>}
+          {editError && <StatusAlert tone="error" className="mb-4">{editError}</StatusAlert>}
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Judul" name="edit-title" value={editForm.title} onChange={(e) => updateEdit("title", e.target.value)} required placeholder="Sertifikat Halal" hint="Contoh: Sertifikat Halal, Izin PIRT" />
             <FormField label="Penerbit" name="edit-issuer" value={editForm.issuer} onChange={(e) => updateEdit("issuer", e.target.value)} placeholder="MUI" hint="Lembaga yang menerbitkan" />

@@ -2,6 +2,7 @@
 
 import { type ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { SelectField } from "@/components/molecules/SelectField";
 import { Button } from "@/components/atoms/Button";
 import { Text } from "@/components/atoms/Text";
 import { Icon } from "@/components/atoms/Icon";
@@ -23,6 +24,7 @@ export interface ProductFormProps {
   submitting?: boolean;
   onSubmit: (data: ProductFormData) => void;
   onCancel?: () => void;
+  embedded?: boolean;
 }
 
 export interface ProductFormData {
@@ -35,7 +37,7 @@ export interface ProductFormData {
   image?: File;
 }
 
-export function ProductForm({ initial, submitting, onSubmit, onCancel }: ProductFormProps) {
+export function ProductForm({ initial, submitting, onSubmit, onCancel, embedded = false }: ProductFormProps) {
   const [name, setName] = useState(initial?.name ?? "");
   const [category, setCategory] = useState(initial?.category ?? "catering");
   const [price, setPrice] = useState(formatRupiahInput(initial?.price));
@@ -182,7 +184,10 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
   const selectedPreset = FOOD_PHOTO_FILTER_PRESETS.find((item) => item.value === filterPreset);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 card-3d-stone rounded-xl bg-warmstone p-6">
+    <form
+      onSubmit={handleSubmit}
+      className={embedded ? "space-y-5" : "surface-card space-y-5 p-6"}
+    >
       <FormField
         label="Nama produk"
         name="name"
@@ -194,26 +199,18 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
       />
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <label
-            htmlFor="category"
-            className="block font-label text-label-sm uppercase text-ink-variant"
-          >
-            Kategori
-          </label>
-          <select
-            id="category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="h-10 w-full rounded-sm border border-outline-variant bg-white px-3 font-body text-body-md text-ink focus:border-brand-600 focus:outline-none focus:ring-0"
-          >
-            {PRODUCT_CATEGORIES.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SelectField
+          label="Kategori"
+          name="category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          {PRODUCT_CATEGORIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
+        </SelectField>
 
         <FormField
           label="Harga (Rp)"
@@ -264,8 +261,8 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
           className="block w-full font-body text-body-sm text-ink-variant file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-label file:text-label-sm file:uppercase file:text-brand-600 hover:file:bg-mint"
         />
         {imageProcessing && <p className="text-body-sm text-brand-700">Memproses gambar...</p>}
-        {errors.image && <p className="text-body-sm text-red-700">{errors.image}</p>}
-        {imageNotice && <p className="text-body-sm text-emerald-700">{imageNotice}</p>}
+        {errors.image && <p role="alert" className="text-body-sm text-red-600">{errors.image}</p>}
+        {imageNotice && <p className="text-body-sm text-brand-700">{imageNotice}</p>}
         {initial?.imageUrl && !image && (
           <Text variant="caption">Foto saat ini tetap dipakai jika Anda tidak mengunggah foto baru.</Text>
         )}
@@ -288,26 +285,19 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel }: Product
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <label htmlFor="photo-filter" className="block font-label text-label-sm uppercase text-ink-variant">
-              Preset
-            </label>
-            <select
-              id="photo-filter"
-              value={filterPreset}
-              onChange={(e) => setFilterPreset(e.target.value as FoodPhotoFilterPreset)}
-              className="h-10 w-full rounded-sm border border-outline-variant bg-white px-3 font-body text-body-md text-ink focus:border-brand-600 focus:outline-none focus:ring-0"
-            >
-              {FOOD_PHOTO_FILTER_PRESETS.map((preset) => (
-                <option key={preset.value} value={preset.value}>
-                  {preset.label}
-                </option>
-              ))}
-            </select>
-            {selectedPreset && (
-              <p className="font-body text-body-sm text-ink-variant">{selectedPreset.description}</p>
-            )}
-          </div>
+          <SelectField
+            label="Preset"
+            name="photo-filter"
+            value={filterPreset}
+            onChange={(e) => setFilterPreset(e.target.value as FoodPhotoFilterPreset)}
+            hint={selectedPreset?.description}
+          >
+            {FOOD_PHOTO_FILTER_PRESETS.map((preset) => (
+              <option key={preset.value} value={preset.value}>
+                {preset.label}
+              </option>
+            ))}
+          </SelectField>
 
           <div className="space-y-1.5">
             <p className="block font-label text-label-sm uppercase text-ink-variant">Pratinjau</p>

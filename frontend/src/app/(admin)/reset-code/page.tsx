@@ -1,12 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AuthLayout } from "@/layouts/AuthLayout";
+import { AuthAlert } from "@/features/auth/components/AuthAlert";
+import { AuthHeader } from "@/features/auth/components/AuthHeader";
 import { OtpCodeInput } from "@/components/molecules/OtpCodeInput";
 import { Button } from "@/components/atoms/Button";
-import { Text } from "@/components/atoms/Text";
 import { Icon } from "@/components/atoms/Icon";
 import { authErrorMessage } from "@/features/auth/errorMessages";
 import { saveResetCode } from "@/features/auth/resetCodeStorage";
@@ -17,11 +18,21 @@ export default function ResetCodePage() {
   const [code, setCode] = useState("");
   const [codeErrorPulse, setCodeErrorPulse] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setTimeout(() => setCooldown((current) => Math.max(0, current - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
 
   async function handleVerify(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    setNotice(null);
 
     if (!/^\d{6}$/.test(code)) {
       setError("Kode reset harus terdiri dari 6 angka");
@@ -42,30 +53,37 @@ export default function ResetCodePage() {
     }
   }
 
-  return (
-    <AuthLayout>
-      <div className="mb-6 text-center">
-        <span className="label-caps text-brand-600">Akses Admin</span>
-        <Text as="h1" variant="h2" className="mt-2 font-display font-extrabold text-brand-600">
-          Verifikasi Kode
-        </Text>
-        <Text variant="small" className="mt-2 text-ink-variant">
-          Masukkan 6 angka dari email reset Anda. Jika benar, Anda akan melanjutkan ke pembuatan
-          kata sandi baru.
-        </Text>
-      </div>
+  async function handleResend() {
+    if (resending || cooldown > 0) return;
+    setError(null);
+    setNotice(null);
+    setResending(true);
+    try {
+      await authApi.requestReset();
+      setCode("");
+      setCooldown(60);
+      setNotice("Kode baru sudah dikirim ke email admin. Periksa kembali kotak masuk Anda.");
+    } catch (err) {
+      setError(authErrorMessage(err, "Gagal mengirim ulang kode. Coba lagi nanti."));
+    } finally {
+      setResending(false);
+    }
+  }
 
-      {error && (
-        <p
-          role="alert"
-          className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-700"
-        >
-          {error}
-        </p>
-      )}
+  return (
+    <AuthLayout step={2}>
+      <AuthHeader
+        icon="shield"
+        eyebrow="Langkah 2 dari 3"
+        title="Verifikasi Kode"
+        description="Masukkan 6 angka dari email reset Anda untuk melanjutkan ke pembuatan kata sandi baru."
+      />
+
+      {error && <AuthAlert tone="error">{error}</AuthAlert>}
+      {notice && <AuthAlert tone="success">{notice}</AuthAlert>}
 
       <form onSubmit={handleVerify} className="space-y-4">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label
             htmlFor="reset-code-1"
             className="block font-label text-label-sm uppercase text-ink-variant"
@@ -79,31 +97,55 @@ export default function ResetCodePage() {
               setCode(next);
               setError(null);
             }}
-            disabled={submitting}
+            disabled={submitting || resending}
             errorPulse={codeErrorPulse}
           />
-          <p className="font-body text-body-sm text-ink-variant">
-            Kode berlaku selama 10 menit setelah dikirim.
-          </p>
+          <div className="flex items-center justify-between gap-2 font-body text-body-sm text-ink-variant">
+            <span className="inline-flex items-center gap-1.5">
+              <Icon name="clock" size={13} className="text-brand-500" />
+              Kode berlaku 10 menit
+            </span>
+            <span className="tabular-nums">{code.length}/6 digit</span>
+          </div>
         </div>
 
         <Button
           type="submit"
-          className="w-full rounded-full py-3 font-label text-label-sm uppercase"
+          size="lg"
+          className="w-full bg-gradient-to-r from-brand-600 to-brand-500 shadow-[0_14px_30px_-16px_rgba(0,112,74,0.8)] hover:from-brand-700 hover:to-brand-600"
           loading={submitting}
         >
-          {!submitting && <Icon name="check" size={16} />}
+          {!submitting && <Icon name="arrow-right" size={17} />}
           Verifikasi Kode
         </Button>
 
-        <div className="flex items-center justify-center gap-4 text-center font-label text-label-sm uppercase">
-          <Link href="/forgot-password" className="text-brand-600 hover:underline">
-            Kirim ulang kode
-          </Link>
-          <span className="text-outline-variant">|</span>
-          <Link href="/login" className="text-ink-variant hover:text-brand-600">
-            Kembali ke Masuk
-          </Link>
+        <div className="space-y-3 pt-1 text-center">
+          <p className="font-body text-body-sm text-ink-variant">Belum menerima kode?</p>
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={resending || cooldown > 0}
+            className="focus-ring inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm uppercase text-brand-600 transition-colors hover:bg-brand-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:text-ink-variant/50 disabled:hover:bg-transparent"
+          >
+            {resending ? (
+              <span
+                aria-hidden
+                className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+              />
+            ) : (
+              <Icon name="refresh" size={14} />
+            )}
+            {cooldown > 0 ? `Kirim ulang dalam ${cooldown} detik` : "Kirim ulang kode"}
+          </button>
+          <div>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 font-label text-label-sm uppercase text-ink-variant transition-colors hover:text-brand-600"
+            >
+              <Icon name="arrow-left" size={14} />
+              Kembali ke Masuk
+            </Link>
+          </div>
         </div>
       </form>
     </AuthLayout>

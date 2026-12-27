@@ -1,5 +1,6 @@
 import { Icon } from "@/components/atoms/Icon";
 import { Reveal } from "@/components/atoms/Reveal";
+import { LazyMapEmbed } from "@/components/molecules/LazyMapEmbed";
 import { SocialLinks } from "@/components/molecules/SocialLinks";
 import { getSocialLinks } from "@/lib/social";
 import { getWhatsAppUrl } from "@/lib/utils";
@@ -25,11 +26,11 @@ export function ContactInquirySection({ content }: { content: Content | null }) 
     >
       <div className="relative mx-auto max-w-7xl px-gutter-md py-12 md:px-gutter-lg md:py-16 lg:px-gutter-xl lg:py-20">
         <div className="grid gap-5 lg:grid-cols-[.92fr_1.08fr] lg:gap-7">
-          <Reveal className="min-w-0">
+          <Reveal immediate className="min-w-0">
             <div
               id="informasi"
               data-spotlight
-              className="spotlight-card relative h-full rounded-3xl bg-brand-700 p-5 text-white shadow-soft-lg sm:p-7 scroll-mt-24"
+              className="spotlight-card relative h-full scroll-mt-24 rounded-2xl bg-brand-700 p-5 text-white shadow-soft-lg sm:p-7"
             >
               <div
                 aria-hidden
@@ -106,20 +107,16 @@ export function ContactInquirySection({ content }: { content: Content | null }) 
                   )}
                 </div>
 
-                <div className="mt-4 overflow-hidden rounded-xl border border-white/15 bg-white/10 p-1">
+                <div className="mt-4">
                   {mapEmbedUrl ? (
-                    <iframe
-                      title={`Peta lokasi ${content?.businessName ?? "toko"}`}
+                    <LazyMapEmbed
                       src={mapEmbedUrl}
-                      className="h-44 w-full rounded-lg border-0 transition-all duration-500 hover:brightness-[1.03] sm:h-48"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      allowFullScreen
+                      title={`Peta lokasi ${content?.businessName ?? "toko"}`}
                     />
                   ) : (
-                    <div className="flex h-44 flex-col items-center justify-center rounded-lg bg-white/5 p-6 text-center sm:h-48">
+                    <div className="flex h-44 flex-col items-center justify-center rounded-xl border border-white/15 bg-white/5 p-6 text-center sm:h-48">
                       <Icon name="map" size={28} className="text-brand-100" />
-                      <p className="mt-2 max-w-xs font-body text-body-sm text-white/75">
+                      <p className="mt-2 max-w-xs font-body text-body-sm text-white/90">
                         Tambahkan alamat usaha di dashboard untuk menampilkan peta.
                       </p>
                     </div>
@@ -129,7 +126,7 @@ export function ContactInquirySection({ content }: { content: Content | null }) 
             </div>
           </Reveal>
 
-          <Reveal delay={100} className="min-w-0">
+          <Reveal immediate delay={100} className="min-w-0">
             <InquiryFormCard content={content} />
           </Reveal>
         </div>

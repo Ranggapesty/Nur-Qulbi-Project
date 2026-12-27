@@ -10,7 +10,7 @@ export function BuyerGallerySection({ items }: { items: GalleryItem[] }) {
       aria-labelledby="gallery-title"
       className="relative overflow-hidden bg-[#F6F5EF] px-gutter-md py-16 md:px-gutter-lg md:py-20 lg:px-gutter-xl lg:py-24"
     >
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-7xl">
         <header className="mx-auto max-w-2xl text-center">
           <span className="font-label text-label-sm uppercase tracking-[.2em] text-brand-600">
             Galeri pembeli

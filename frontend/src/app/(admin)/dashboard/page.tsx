@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { StatCard } from "@/components/molecules/StatCard";
-import { Button } from "@/components/atoms/Button";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
+import { ButtonLink } from "@/components/atoms/ButtonLink";
 import { Icon } from "@/components/atoms/Icon";
 import { Reveal } from "@/components/atoms/Reveal";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -42,8 +43,8 @@ const GUIDE_STEPS = [
 ];
 
 export default function DashboardOverviewPage() {
-  const { products, loading } = useProducts({ admin: true, enabled: true });
-  const { content } = useContent();
+  const { products, loading, error: productsError } = useProducts({ admin: true, enabled: true });
+  const { content, error: contentError } = useContent();
 
   const published = products.filter((p) => p.isPublished).length;
   const draft = products.filter((p) => !p.isPublished).length;
@@ -55,20 +56,21 @@ export default function DashboardOverviewPage() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
+    <div className="space-y-5">
       <AdminPageHeader
         title="Ringkasan"
         description="Pantau konten dan produk website dari satu halaman."
         help="Mulai dari panduan di bawah jika website baru dipasang. Perubahan konten tampil setelah disimpan."
         actions={
-          <Link href="/dashboard/products">
-            <Button size="sm">
-              <Icon name="package" size={14} />
-              Kelola produk
-            </Button>
-          </Link>
+          <ButtonLink href="/dashboard/products" size="sm">
+            <Icon name="package" size={14} />
+            Kelola produk
+          </ButtonLink>
         }
       />
+
+      {productsError && <StatusAlert tone="error">{productsError}</StatusAlert>}
+      {contentError && <StatusAlert tone="error">Profil usaha belum dapat dimuat.</StatusAlert>}
 
       <Reveal>
         <div className="relative overflow-hidden rounded-2xl bg-brand-700 px-5 py-5 text-white shadow-soft-lg sm:px-6">
@@ -89,26 +91,25 @@ export default function DashboardOverviewPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/dashboard/content">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-                >
-                  <Icon name="edit" size={14} />
-                  Edit profil
-                </Button>
-              </Link>
-              <Link href="/" target="_blank">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="bg-white text-brand-700 hover:bg-brand-50"
-                >
-                  <Icon name="external-link" size={14} />
-                  Lihat website
-                </Button>
-              </Link>
+              <ButtonLink
+                href="/dashboard/content"
+                size="sm"
+                variant="ghost"
+                className="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              >
+                <Icon name="edit" size={14} />
+                Edit profil
+              </ButtonLink>
+              <ButtonLink
+                href="/"
+                target="_blank"
+                size="sm"
+                variant="ghost"
+                className="bg-white text-brand-700 hover:bg-brand-50"
+              >
+                <Icon name="external-link" size={14} />
+                Lihat website
+              </ButtonLink>
             </div>
           </div>
         </div>
@@ -177,7 +178,7 @@ export default function DashboardOverviewPage() {
           icon="restaurant"
         >
           <p className="font-headline text-title-md font-bold text-ink">
-            {content?.businessName ?? "Memuat..."}
+            {content?.businessName ?? (contentError ? "Profil belum tersedia" : "Memuat...")}
           </p>
           <p className="mt-1 font-body text-body-sm leading-5 text-ink-variant">
             {content?.address ?? "Alamat belum diisi"}

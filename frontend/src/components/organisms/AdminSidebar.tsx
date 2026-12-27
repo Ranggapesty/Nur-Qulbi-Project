@@ -85,7 +85,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
             <p className="truncate font-headline text-title-md font-bold text-brand-700">
               {SITE.name}
             </p>
-            <p className="label-caps text-ink-variant/70">Panel Admin</p>
+            <p className="label-caps text-ink-variant">Panel Admin</p>
           </div>
           <button
             type="button"
@@ -100,7 +100,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
         <nav className="flex-1 space-y-3 overflow-y-auto p-3" aria-label="Admin">
           {groups.map((group) => (
             <div key={group.title}>
-              <p className="px-3 pb-1 pt-1.5 font-label text-label-sm uppercase text-ink-variant/60">
+              <p className="px-3 pb-1 pt-1.5 font-label text-label-sm uppercase text-ink-variant">
                 {group.title}
               </p>
               <div className="space-y-0.5">

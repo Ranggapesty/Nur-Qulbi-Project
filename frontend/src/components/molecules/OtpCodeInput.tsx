@@ -93,7 +93,7 @@ export function OtpCodeInput({
     <div
       role="group"
       aria-label="Kode reset 6 digit"
-      className={cn("flex items-center justify-between gap-2 sm:gap-3", hasError && "animate-shake")}
+      className={cn("flex items-center justify-between gap-1.5 sm:gap-2.5", hasError && "animate-shake")}
     >
       {digits.map((digit, index) => (
         <input
@@ -116,12 +116,14 @@ export function OtpCodeInput({
           onKeyDown={(event) => handleKeyDown(index, event)}
           onPaste={handlePaste}
           className={cn(
-            "h-14 w-full min-w-0 rounded-lg border bg-white text-center font-display text-2xl font-bold text-ink transition-colors duration-state-change",
-            "focus:outline-none focus:ring-2",
+            "h-14 min-w-0 flex-1 rounded-lg border-2 bg-white/90 text-center font-display text-2xl font-bold text-ink shadow-[inset_0_1px_2px_rgba(24,29,25,0.03)] transition-all duration-200 ease-surface-enter sm:h-16 sm:text-3xl",
+            "focus:scale-[1.04] focus:outline-none focus:ring-4",
             hasError
-              ? "border-red-500 bg-red-50/50 text-red-700 ring-2 ring-red-200 focus:border-red-500 focus:ring-red-300"
-              : "border-outline-variant focus:border-brand-600 focus:ring-brand-100",
-            disabled && "cursor-not-allowed opacity-60",
+              ? "border-red-400 bg-red-50/60 text-red-700 ring-4 ring-red-100 focus:border-red-500 focus:ring-red-200"
+              : digit
+                ? "border-brand-200 bg-brand-50/60 focus:border-brand-500 focus:ring-brand-100"
+                : "border-outline-variant/70 focus:border-brand-500 focus:ring-brand-100",
+            disabled && "cursor-not-allowed opacity-60"
           )}
         />
       ))}

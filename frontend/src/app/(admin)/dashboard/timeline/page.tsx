@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { Modal } from "@/components/fragments/Modal";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { timelineApi, TimelinePayload } from "@/features/timeline/services/timelineApi";
 import { TimelineEvent } from "@/types/database";
@@ -157,23 +158,16 @@ export default function AdminTimelinePage() {
         title="Sejarah / Timeline"
         description="Kelola tonggak perjalanan usaha yang tampil pada bagian cerita di beranda."
         help="Tambahkan momen penting seperti awal berdiri, pembukaan cabang, atau sertifikasi. Tahun dan judul cukup singkat."
+        actions={
+          <Button onClick={openCreate}>
+            <Icon name="plus" size={16} />
+            Tambah riwayat
+          </Button>
+        }
       />
 
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-          {error}
-        </p>
-      )}
-      {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
-      )}
-
-      <div>
-        <Button onClick={openCreate}>
-          <Icon name="plus" size={16} />
-          Tambah riwayat
-        </Button>
-      </div>
+      {error && <StatusAlert tone="error">{error}</StatusAlert>}
+      {notice && <StatusAlert tone="success">{notice}</StatusAlert>}
 
       {loading ? (
         <div className="flex justify-center py-16">
@@ -189,7 +183,7 @@ export default function AdminTimelinePage() {
           {items.map((item) => (
             <li
               key={item.id}
-              className="card-3d-stone flex flex-col gap-3 rounded-xl bg-warmstone p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="surface-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-4">
                 <span className="rounded-full bg-brand-50 px-3 py-1 font-label text-label-sm font-semibold text-brand-700">
@@ -225,11 +219,7 @@ export default function AdminTimelinePage() {
 
       <Modal open={createOpen} title="Tambah riwayat" onClose={closeCreate}>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {createError && (
-            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-              {createError}
-            </p>
-          )}
+          {createError && <StatusAlert tone="error" className="mb-4">{createError}</StatusAlert>}
           <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
             <FormField
               label="Tahun"
@@ -272,11 +262,7 @@ export default function AdminTimelinePage() {
 
       <Modal open={!!editId} title="Edit riwayat" onClose={closeEdit}>
         <form onSubmit={handleEditSubmit} className="space-y-4">
-          {editError && (
-            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-              {editError}
-            </p>
-          )}
+          {editError && <StatusAlert tone="error" className="mb-4">{editError}</StatusAlert>}
           <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
             <FormField
               label="Tahun"

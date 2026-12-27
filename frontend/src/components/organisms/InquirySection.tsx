@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Icon } from "@/components/atoms/Icon";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { getWhatsAppUrl } from "@/lib/utils";
 import { Content } from "@/types/database";
 
@@ -200,11 +201,7 @@ export function InquirySection({ content }: InquirySectionProps) {
               />
             </div>
 
-            {error && (
-              <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 font-body text-body-sm text-red-700">
-                {error}
-              </p>
-            )}
+            {error && <StatusAlert tone="error">{error}</StatusAlert>}
 
             <Button type="submit" size="lg" className="w-full">
               <Icon name="whatsapp" size={18} />

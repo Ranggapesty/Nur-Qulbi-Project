@@ -12,8 +12,8 @@ export function TestimonialsSection({ items }: { items: Testimonial[] }) {
       aria-labelledby="testimonials-title"
       className="relative overflow-hidden bg-white px-gutter-md py-16 md:px-gutter-lg md:py-20 lg:px-gutter-xl lg:py-24"
     >
-      <div className="pointer-events-none absolute -right-24 top-10 h-64 w-64 rounded-full bg-[#F0D8A5]/40 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl">
+      <div className="pointer-events-none absolute -right-24 top-10 h-64 w-64 rounded-full bg-gold/30 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl">
         <header className="mx-auto max-w-2xl text-center">
           <span className="font-label text-label-sm uppercase tracking-[.2em] text-brand-600">
             Kata mereka
@@ -38,7 +38,11 @@ export function TestimonialsSection({ items }: { items: Testimonial[] }) {
                 key={item.id}
                 className="card-3d-stone flex h-full flex-col rounded-2xl bg-white p-6"
               >
-                <div className="flex gap-1 text-gold" aria-label={`Penilaian ${rating} dari 5`}>
+                <div
+                  className="flex gap-1 text-gold"
+                  role="img"
+                  aria-label={`Penilaian ${rating} dari 5`}
+                >
                   {Array.from({ length: 5 }).map((_, index) => (
                     <Icon
                       key={index}

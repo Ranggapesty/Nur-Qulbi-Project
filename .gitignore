@@ -13,6 +13,10 @@ frontend/next-env.d.ts
 backend/dist/
 backend/coverage/
 frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/reports/
 
 # Environment
 .env

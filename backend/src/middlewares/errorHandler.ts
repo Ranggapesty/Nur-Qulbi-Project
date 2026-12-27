@@ -20,6 +20,15 @@ export function errorHandler(
     return;
   }
 
+  if (
+    err instanceof SyntaxError &&
+    "status" in err &&
+    (err as { status?: number }).status === 400
+  ) {
+    sendError(res, "Invalid JSON payload", 400);
+    return;
+  }
+
   // Prisma known errors
   if (typeof err === "object" && err !== null && "code" in err) {
     const code = (err as { code?: string }).code;

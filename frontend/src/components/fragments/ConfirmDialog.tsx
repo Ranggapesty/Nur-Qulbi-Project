@@ -1,8 +1,9 @@
 "use client";
 
 import { Button } from "@/components/atoms/Button";
+import { Icon } from "@/components/atoms/Icon";
 import { Text } from "@/components/atoms/Text";
-import { Spinner } from "@/components/atoms/Spinner";
+import { Modal } from "@/components/fragments/Modal";
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -28,29 +29,33 @@ export function ConfirmDialog({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/40"
-        onClick={loading ? undefined : onCancel}
-        aria-hidden
-      />
-      <div
-        role="dialog"
-        aria-modal
-        aria-label={title}
-        className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-2xl"
-      >
-        <Text variant="h4">{title}</Text>
-        <Text className="mt-2">{message}</Text>
-        <div className="mt-6 flex justify-end gap-3">
+    <Modal
+      open={open}
+      title={title}
+      onClose={() => {
+        if (!loading) onCancel();
+      }}
+      maxWidthClass="max-w-md"
+    >
+      <div className="space-y-5">
+        <div className="flex items-start gap-3 rounded-lg border border-red-100 bg-red-50/70 p-4">
+          <span
+            aria-hidden
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-red-100"
+          >
+            <Icon name="trash" size={17} />
+          </span>
+          <Text className="pt-0.5">{message}</Text>
+        </div>
+        <div className="flex justify-end gap-3">
           <Button variant="outline" onClick={onCancel} disabled={loading}>
             {cancelLabel}
           </Button>
           <Button variant="danger" onClick={onConfirm} loading={loading}>
-            {loading ? <Spinner size="sm" className="border-white" /> : confirmLabel}
+            {confirmLabel}
           </Button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageBanner } from "@/components/fragments/PageBanner";
 import { Container } from "@/components/fragments/Container";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Icon } from "@/components/atoms/Icon";
 import { SocialLinks } from "@/components/molecules/SocialLinks";
@@ -41,9 +42,7 @@ export default async function AboutPage() {
 
       {error && (
         <Container className="pt-5">
-          <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 font-body text-body-sm text-red-700">
-            {error}
-          </p>
+          <StatusAlert tone="error">{error}</StatusAlert>
         </Container>
       )}
 

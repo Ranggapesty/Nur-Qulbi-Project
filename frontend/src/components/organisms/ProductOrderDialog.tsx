@@ -215,7 +215,7 @@ export function ProductOrderDialog({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16854A] px-5 py-3.5 font-label text-label-sm uppercase text-white shadow-[0_14px_30px_-14px_rgba(22,133,74,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#116D3D] hover:shadow-[0_18px_36px_-14px_rgba(22,133,74,.95)] active:scale-[.98]"
+                className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3.5 font-label text-label-sm uppercase text-white shadow-[0_14px_30px_-14px_rgba(0,112,74,.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-[0_18px_36px_-14px_rgba(0,112,74,.85)] active:scale-[.98]"
               >
                 <Icon name="whatsapp" size={18} />
                 Lanjutkan ke WhatsApp

@@ -15,6 +15,7 @@ export interface RevealProps extends HTMLAttributes<HTMLElement> {
   as?: ElementType;
   delay?: number;
   threshold?: number;
+  immediate?: boolean;
   children?: ReactNode;
 }
 
@@ -22,15 +23,21 @@ export function Reveal({
   as: Tag = "div",
   delay = 0,
   threshold = 0.12,
+  immediate = false,
   className,
   style,
   children,
   ...props
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(immediate);
 
   useEffect(() => {
+    if (immediate) {
+      setVisible(true);
+      return;
+    }
+
     const node = ref.current;
     if (!node) return;
 
@@ -51,7 +58,7 @@ export function Reveal({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, immediate]);
 
   return (
     <Tag

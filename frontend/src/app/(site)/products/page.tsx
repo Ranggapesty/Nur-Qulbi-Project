@@ -5,6 +5,7 @@ import { PageBanner } from "@/components/fragments/PageBanner";
 import { Container } from "@/components/fragments/Container";
 import { ProductGrid } from "@/components/organisms/ProductGrid";
 import { SearchBar } from "@/components/molecules/SearchBar";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { Icon } from "@/components/atoms/Icon";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { PUBLIC_PRODUCT_CATEGORIES, PUBLIC_PRODUCT_CATEGORY_VALUES } from "@/lib/constants";
@@ -156,11 +157,7 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        {error && (
-          <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 font-body text-body-sm text-red-700">
-            {error}
-          </p>
-        )}
+        {error && <StatusAlert tone="error" className="mb-5">{error}</StatusAlert>}
 
         <div key={category} className="animate-tab-in">
           <ProductGrid products={visibleProducts} loading={!ready || loading} />

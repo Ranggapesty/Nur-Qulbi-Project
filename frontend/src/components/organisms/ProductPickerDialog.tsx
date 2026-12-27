@@ -5,6 +5,7 @@ import { Icon } from "@/components/atoms/Icon";
 import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
 import { Modal } from "@/components/fragments/Modal";
 import { FoodIllustration } from "@/components/molecules/FoodIllustration";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import {
   PRODUCT_CATEGORIES,
   PUBLIC_PRODUCT_CATEGORY_VALUES,
@@ -227,14 +228,7 @@ export function ProductPickerDialog({
             </p>
           </div>
         )}
-        {!loading && error && (
-          <p
-            role="alert"
-            className="rounded-xl bg-red-50 px-4 py-3 font-body text-body-sm text-red-700"
-          >
-            {error}
-          </p>
-        )}
+        {!loading && error && <StatusAlert tone="error">{error}</StatusAlert>}
         {!loading && !error && filteredProducts.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-10 text-center">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600">

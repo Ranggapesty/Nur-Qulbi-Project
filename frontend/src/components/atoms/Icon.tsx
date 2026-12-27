@@ -3,9 +3,12 @@ import { cn } from "@/lib/utils";
 
 export type IconName =
   | "arrow-right"
+  | "arrow-left"
   | "arrow-down"
+  | "alert-circle"
   | "check"
   | "check-circle"
+  | "clock"
   | "chevron-left"
   | "chevron-right"
   | "close"
@@ -29,7 +32,11 @@ export type IconName =
   | "tiktok"
   | "linktree"
   | "map"
+  | "mail"
+  | "refresh"
+  | "shield"
   | "info"
+  | "key"
   | "chevron-down"
   | "chevron-up"
   | "inbox"
@@ -48,7 +55,20 @@ interface IconProps extends SVGProps<SVGSVGElement> {
 
 const paths: Record<IconName, JSX.Element> = {
   "arrow-right": <path d="M5 12h14m-6-6 6 6-6 6" />,
+  "arrow-left": <path d="M19 12H5m6-6-6 6 6 6" />,
+  "alert-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v5M12 16h.01" />
+    </>
+  ),
   check: <path d="m5 13 4 4L19 7" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
   close: <path d="M18 6 6 18M6 6l12 12" />,
   "external-link": (
     <>
@@ -176,10 +196,36 @@ const paths: Record<IconName, JSX.Element> = {
       <path d="M9 3v16M15 5v16" />
     </>
   ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  ),
+  refresh: (
+    <>
+      <path d="M20 11a8 8 0 0 0-14.9-3.8L3 10" />
+      <path d="M3 4v6h6" />
+      <path d="M4 13a8 8 0 0 0 14.9 3.8L21 14" />
+      <path d="M21 20v-6h-6" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3 5 6v6c0 4.5 2.9 7.9 7 9 4.1-1.1 7-4.5 7-9V6l-7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
   info: (
     <>
       <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5M12 8h.01" />
+      <path d="M12 11v6M12 7h.01" />
+    </>
+  ),
+  key: (
+    <>
+      <circle cx="8" cy="15" r="4" />
+      <path d="m11 12 9-9M17 6l2 2M14 9l2 2" />
     </>
   ),
   "chevron-down": <path d="m6 9 6 6 6-6" />,

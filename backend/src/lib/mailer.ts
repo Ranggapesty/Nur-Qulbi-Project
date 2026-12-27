@@ -1,9 +1,29 @@
 import nodemailer from "nodemailer";
 import { env } from "../config/env";
 import { logger } from "./logger";
+import { buildPasswordResetEmail } from "./passwordResetEmail";
 
 export function isEmailResetConfigured(): boolean {
   return Boolean(env.SMTP_USER && env.SMTP_PASS && (env.RESET_EMAIL_TO ?? env.SMTP_USER));
+}
+
+function isLocalHostname(hostname: string): boolean {
+  return ["localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]"].includes(hostname);
+}
+
+function resolveAppUrl(): string {
+  const candidates = env.CORS_ORIGIN.split(",")
+    .map((origin) => origin.trim())
+    .filter((origin) => {
+      if (!/^https?:\/\//i.test(origin) || origin.includes("*")) return false;
+      try {
+        return !isLocalHostname(new URL(origin).hostname);
+      } catch {
+        return false;
+      }
+    });
+
+  return (candidates[0] ?? "https://nurqulbicatering.web.id").replace(/\/+$/, "");
 }
 
 export async function sendPasswordResetEmail(code: string): Promise<void> {
@@ -21,23 +41,18 @@ export async function sendPasswordResetEmail(code: string): Promise<void> {
     auth: { user, pass },
   });
 
+  const resetEmail = buildPasswordResetEmail({ code, appUrl: resolveAppUrl() });
+  const fromAddress = env.SMTP_FROM ?? user;
+  const from = fromAddress.includes("<")
+    ? fromAddress
+    : `"Nur'Qulbi Catering" <${fromAddress}>`;
+
   await transporter.sendMail({
-    from: env.SMTP_FROM ?? user,
+    from,
     to,
-    subject: "Kode Reset Kata Sandi Admin — Nur'Qulbi Catering",
-    text: [
-      `Kode reset kata sandi admin Nur'Qulbi Catering: ${code}`,
-      "",
-      "Kode ini berlaku selama 10 menit dan hanya dapat dipakai sekali.",
-      "Masukkan kode tersebut di halaman login panel admin bersama password baru Anda.",
-      "Jika Anda tidak meminta reset kata sandi, abaikan email ini.",
-    ].join("\n"),
-    html: [
-      "<p>Kode reset kata sandi admin Nur'Qulbi Catering:</p>",
-      `<p style="font-size:24px;font-weight:bold;letter-spacing:4px">${code}</p>`,
-      "<p>Kode ini berlaku selama <strong>10 menit</strong> dan hanya dapat dipakai sekali. Masukkan kode tersebut di halaman login panel admin bersama password baru Anda.</p>",
-      "<p>Jika Anda tidak meminta reset kata sandi, abaikan email ini.</p>",
-    ].join(""),
+    subject: resetEmail.subject,
+    text: resetEmail.text,
+    html: resetEmail.html,
   });
 
   logger.info("Password reset code email sent");

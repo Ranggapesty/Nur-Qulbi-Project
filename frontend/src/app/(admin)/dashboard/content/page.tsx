@@ -1,9 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import Link from "next/link";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { Button } from "@/components/atoms/Button";
+import { ButtonLink } from "@/components/atoms/ButtonLink";
 import { Spinner } from "@/components/atoms/Spinner";
 import { Icon } from "@/components/atoms/Icon";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -166,26 +167,17 @@ export default function DashboardContentPage() {
         description="Semua informasi di halaman ini tampil di website publik. Perubahan langsung terlihat setelah disimpan."
         help="Isi data dengan ejaan yang rapi — nama usaha, alamat, dan kontak dipakai di halaman utama, footer, dan hasil pencarian Google."
         actions={
-          <Link href="/" target="_blank">
-            <Button variant="outline" size="sm">
-              <Icon name="external-link" size={14} />
-              Lihat website
-            </Button>
-          </Link>
+          <ButtonLink href="/" target="_blank" variant="outline" size="sm">
+            <Icon name="external-link" size={14} />
+            Lihat website
+          </ButtonLink>
         }
       />
 
       {message && (
-        <p
-          role="alert"
-          className={
-            message.type === "success"
-              ? "sticky top-20 z-20 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-body-sm text-emerald-800 shadow-soft"
-              : "sticky top-20 z-20 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-700 shadow-soft"
-          }
-        >
+        <StatusAlert tone={message.type} className="sticky top-20 z-20 shadow-soft">
           {message.text}
-        </p>
+        </StatusAlert>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-5 pb-20">
@@ -221,7 +213,7 @@ export default function DashboardContentPage() {
               value={form.aboutText}
               onChange={(e) => update("aboutText", e.target.value)}
               placeholder="Jelaskan produk dan keunggulan usaha Anda..."
-              hint="2“4 kalimat cukup. Hindari menyalin teks dari tempat lain."
+              hint="2–4 kalimat cukup. Hindari menyalin teks dari tempat lain."
             />
           </div>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -238,7 +230,7 @@ export default function DashboardContentPage() {
               name="operatingHours"
               value={form.operatingHours}
               onChange={(e) => update("operatingHours", e.target.value)}
-              placeholder="Senin“Sabtu, 08.00“17.00"
+              placeholder="Senin–Sabtu, 08.00–17.00"
               hint="Tulis dengan format yang mudah dibaca"
             />
           </div>

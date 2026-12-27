@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/fragments/EmptyState";
 import { ConfirmDialog } from "@/components/fragments/ConfirmDialog";
 import { Modal } from "@/components/fragments/Modal";
 import { FormField, FormTextareaField } from "@/components/molecules/FormField";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { FaqPayload, faqsApi } from "@/features/faqs/services/faqsApi";
 import { FaqItem } from "@/types/database";
@@ -156,23 +157,16 @@ export default function AdminFaqsPage() {
         title="FAQ"
         description="Kelola pertanyaan yang sering diajukan. FAQ juga membantu SEO melalui structured data."
         help="Tulis pertanyaan seperti yang dicari pelanggan, lalu jawab singkat dan jelas."
+        actions={
+          <Button onClick={openCreate}>
+            <Icon name="plus" size={16} />
+            Tambah FAQ
+          </Button>
+        }
       />
 
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-          {error}
-        </p>
-      )}
-      {notice && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-emerald-700">{notice}</p>
-      )}
-
-      <div>
-        <Button onClick={openCreate}>
-          <Icon name="plus" size={16} />
-          Tambah FAQ
-        </Button>
-      </div>
+      {error && <StatusAlert tone="error">{error}</StatusAlert>}
+      {notice && <StatusAlert tone="success">{notice}</StatusAlert>}
 
       {loading ? (
         <div className="flex justify-center py-16">
@@ -216,11 +210,7 @@ export default function AdminFaqsPage() {
 
       <Modal open={createOpen} title="Tambah FAQ" onClose={closeCreate}>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {createError && (
-            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-              {createError}
-            </p>
-          )}
+          {createError && <StatusAlert tone="error" className="mb-4">{createError}</StatusAlert>}
           <FormField
             label="Pertanyaan"
             name="question"
@@ -250,11 +240,7 @@ export default function AdminFaqsPage() {
 
       <Modal open={!!editId} title="Edit FAQ" onClose={closeEdit}>
         <form onSubmit={handleEditSubmit} className="space-y-4">
-          {editError && (
-            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-              {editError}
-            </p>
-          )}
+          {editError && <StatusAlert tone="error" className="mb-4">{editError}</StatusAlert>}
           <FormField
             label="Pertanyaan"
             name="edit-question"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
+import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { Spinner } from "@/components/atoms/Spinner";
 import { productsApi } from "@/features/products/services/productsApi";
@@ -69,9 +70,7 @@ export default function EditProductPage({ params }: Props) {
   if (error || !product) {
     return (
       <div className="mx-auto max-w-2xl">
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-body-sm text-red-700">
-          {error ?? "Produk tidak ditemukan"}
-        </p>
+        <StatusAlert tone="error">{error ?? "Produk tidak ditemukan"}</StatusAlert>
       </div>
     );
   }
