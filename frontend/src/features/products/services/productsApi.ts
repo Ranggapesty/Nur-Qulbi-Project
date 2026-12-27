@@ -1,11 +1,9 @@
 import { http, UPLOAD_TIMEOUT_MS } from "@/services/apiClient";
-import { parseRupiahInput } from "@/lib/utils";
 import { Product } from "@/types/database";
 
 export interface ProductPayload {
   name: string;
   category: string;
-  price: string;
   description: string;
   minOrder: string;
   isPublished: boolean;
@@ -16,8 +14,6 @@ function toFormData(payload: ProductPayload): FormData {
   const fd = new FormData();
   fd.append("name", payload.name);
   fd.append("category", payload.category);
-  const price = parseRupiahInput(payload.price);
-  if (price) fd.append("price", price);
   if (payload.description) fd.append("description", payload.description);
   if (payload.minOrder) fd.append("minOrder", payload.minOrder);
   fd.append("isPublished", String(payload.isPublished));

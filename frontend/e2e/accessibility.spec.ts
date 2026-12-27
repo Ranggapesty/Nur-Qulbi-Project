@@ -19,6 +19,8 @@ const PUBLIC_PAGES = [
   "/",
   "/products",
   "/products/paket-nasi-kotak-standar",
+  "/about",
+  "/gallery",
   "/contact",
   "/login",
   "/forgot-password",

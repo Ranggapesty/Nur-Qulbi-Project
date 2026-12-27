@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Badge } from "@/components/atoms/Badge";
 import { Icon } from "@/components/atoms/Icon";
 import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
-import { formatRupiah, getMediaUrl, getProductOrderUnit } from "@/lib/utils";
+import { getMediaUrl, getProductOrderUnit } from "@/lib/utils";
 import { Product } from "@/types/database";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
 import { FoodIllustration } from "@/components/molecules/FoodIllustration";
@@ -70,18 +70,16 @@ export function ProductCard({ product, onOrder }: ProductCardProps) {
           </p>
         )}
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-hairline pt-3">
-          <div className="min-w-0">
-            <p className="font-label text-label-sm uppercase text-ink-variant">Harga</p>
-            {product.minOrder != null && (
-              <p className="mt-0.5 font-body text-body-sm text-ink-variant">
-                Min. {product.minOrder} {orderUnit}
-              </p>
-            )}
-          </div>
-          <p className="shrink-0 font-headline text-headline-md font-bold tabular-nums leading-none text-brand-700">
-            {formatRupiah(product.price)}
-          </p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-hairline pt-3">
+          {product.minOrder != null ? (
+            <p className="font-body text-body-sm text-ink-variant">
+              Min. <span className="font-semibold text-ink">{product.minOrder}</span> {orderUnit}
+            </p>
+          ) : (
+            <p className="font-body text-body-sm text-ink-variant">
+              Konsultasi jumlah via WhatsApp
+            </p>
+          )}
         </div>
 
         <div className="mt-1 flex flex-wrap gap-2">

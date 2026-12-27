@@ -19,9 +19,10 @@ export const GALLERY_ASPECTS = [
 
 export interface GalleryMasonryProps {
   items: GalleryItem[];
+  priorityCount?: number;
 }
 
-export function GalleryMasonry({ items }: GalleryMasonryProps) {
+export function GalleryMasonry({ items, priorityCount = 0 }: GalleryMasonryProps) {
   const [index, setIndex] = useState<number | null>(null);
 
   const lightboxIndexById = useMemo(() => {
@@ -67,6 +68,7 @@ export function GalleryMasonry({ items }: GalleryMasonryProps) {
         {items.map((item, itemIndex) => {
           const imageUrl = getMediaUrl(item.imageUrl);
           const aspectClass = GALLERY_ASPECTS[itemIndex % GALLERY_ASPECTS.length];
+          const isPriority = itemIndex < priorityCount;
           return (
             <figure
               key={item.id}
@@ -91,7 +93,8 @@ export function GalleryMasonry({ items }: GalleryMasonryProps) {
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       alt={item.caption ?? "Foto galeri Nur'Qulbi"}
                       className={`${aspectClass} w-full object-cover transition-transform duration-700 ease-surface-enter group-hover:scale-[1.07]`}
-                      loading="lazy"
+                      loading={isPriority ? "eager" : "lazy"}
+                      fetchPriority={isPriority && itemIndex === 0 ? "high" : undefined}
                     />
                   ) : (
                     <div

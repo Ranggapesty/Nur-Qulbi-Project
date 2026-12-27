@@ -29,7 +29,6 @@ vi.mock("@/components/organisms/ProductForm", () => ({
     onSubmit: (data: {
       name: string;
       category: string;
-      price: string;
       description: string;
       minOrder: string;
       isPublished: boolean;
@@ -42,7 +41,6 @@ vi.mock("@/components/organisms/ProductForm", () => ({
         onSubmit({
           name: initial?.name ?? "Produk Baru",
           category: "snack",
-          price: "15000",
           description: "",
           minOrder: "",
           isPublished: true,

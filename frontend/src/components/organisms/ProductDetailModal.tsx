@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { Icon } from "@/components/atoms/Icon";
 import { ResponsiveImage } from "@/components/atoms/ResponsiveImage";
-import { formatRupiah, getMediaUrl } from "@/lib/utils";
+import { getMediaUrl } from "@/lib/utils";
 import { useDetailModal } from "@/features/showcase/detailModal";
 
 function toDishList(description: string | null): string[] {
@@ -87,9 +87,9 @@ export function ProductDetailModal() {
           ))}
         </div>
 
-        <div className="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
-          <span className="font-headline text-title-md md:text-headline-md tabular-nums text-brand-600">
-            Harga: {formatRupiah(product.price)}
+        <div className="flex items-center justify-between gap-3 pt-gutter-sm border-t border-outline-variant">
+          <span className="font-body text-body-sm text-ink-variant">
+            Ketersediaan dikonfirmasi admin via WhatsApp.
           </span>
           <button
             type="button"

@@ -143,6 +143,26 @@ describe("image storage", () => {
     await expect(deleteUploadFiles(["another-missing.webp"])).resolves.toBeUndefined();
   });
 
+  it("retries transient unlink failures and logs permanent ones", async () => {
+    const saved = await saveOptimizedImage(await createImage("png"), "retry.png");
+    const unlinkSpy = vi
+      .spyOn(fs.promises, "unlink")
+      .mockRejectedValueOnce(Object.assign(new Error("busy"), { code: "EBUSY" }))
+      .mockRejectedValueOnce(Object.assign(new Error("permission"), { code: "EPERM" }))
+      .mockRejectedValueOnce(Object.assign(new Error("denied"), { code: "EACCES" }));
+
+    try {
+      await deleteUploadFiles([saved.filename]);
+      expect(unlinkSpy).toHaveBeenCalledTimes(3);
+      expect(loggerMock.warn).toHaveBeenCalledWith("Failed to remove uploaded image", {
+        filename: saved.filename,
+        code: "EACCES",
+      });
+    } finally {
+      unlinkSpy.mockRestore();
+    }
+  });
+
   it("cleans up written files when processing fails after writing variants", async () => {
     const png = await createImage("png");
     const spy = vi

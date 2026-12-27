@@ -28,7 +28,6 @@ vi.mock("@/components/organisms/ProductForm", () => ({
     onSubmit: (data: {
       name: string;
       category: string;
-      price: string;
       description: string;
       minOrder: string;
       isPublished: boolean;
@@ -40,7 +39,6 @@ vi.mock("@/components/organisms/ProductForm", () => ({
         onSubmit({
           name: initial?.name ?? "Produk Baru",
           category: "snack",
-          price: "15000",
           description: "Deskripsi",
           minOrder: "5",
           isPublished: true,
@@ -96,7 +94,7 @@ describe("AdminProductsPage", () => {
     productsApiMock.remove.mockReset();
   });
 
-  it("renders product rows with category, price, and publication status", () => {
+  it("renders product rows with category and publication status without price", () => {
     mockProducts();
     render(<AdminProductsPage />);
 
@@ -106,7 +104,9 @@ describe("AdminProductsPage", () => {
     expect(screen.getByText("Draf")).toBeInTheDocument();
     expect(screen.getByText("Catering")).toBeInTheDocument();
     expect(screen.getByText("Snack")).toBeInTheDocument();
-    expect(screen.getAllByText(/25\.000/).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("columnheader", { name: "Harga" })).toBeNull();
+    expect(screen.queryByText(/25\.000/)).toBeNull();
+    expect(screen.queryByText(/45\.000/)).toBeNull();
   });
 
   it("shows loading, error, and empty states", () => {
@@ -137,7 +137,6 @@ describe("AdminProductsPage", () => {
       expect(productsApiMock.create).toHaveBeenCalledWith({
         name: "Produk Baru",
         category: "snack",
-        price: "15000",
         description: "Deskripsi",
         minOrder: "5",
         isPublished: true,
@@ -178,10 +177,10 @@ describe("AdminProductsPage", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Produk diperbarui.");
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    productsApiMock.update.mockRejectedValue(new ApiRequestError("Harga tidak valid", 400));
+    productsApiMock.update.mockRejectedValue(new ApiRequestError("Data produk tidak valid", 400));
     await user.click(screen.getAllByRole("button", { name: "Edit" })[0]);
     await user.click(screen.getByRole("button", { name: "mock-save-product" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Harga tidak valid");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Data produk tidak valid");
     expect(screen.getByRole("dialog", { name: "Edit Produk: Paket Nasi Kotak" })).toBeInTheDocument();
   });
 

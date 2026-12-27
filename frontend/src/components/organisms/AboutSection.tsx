@@ -8,9 +8,10 @@ import { getMediaUrl } from "@/lib/utils";
 export interface AboutSectionProps {
   content: Content | null;
   events: TimelineEvent[];
+  priority?: boolean;
 }
 
-export function AboutSection({ content, events }: AboutSectionProps) {
+export function AboutSection({ content, events, priority = false }: AboutSectionProps) {
   const photoUrl = getMediaUrl(content?.ownerPhotoUrl);
   const name = content?.ownerName;
   const message = content?.ownerMessage;
@@ -45,7 +46,11 @@ export function AboutSection({ content, events }: AboutSectionProps) {
 
         <div className="mt-8 grid gap-6 md:grid-cols-[.85fr_1.15fr] md:gap-7 lg:grid-cols-[.82fr_1.18fr] lg:gap-10">
           {hasOwner && (
-            <Reveal delay={80} className="lg:sticky lg:top-24 lg:self-start">
+            <Reveal
+              immediate={priority}
+              delay={priority ? 0 : 80}
+              className="lg:sticky lg:top-24 lg:self-start"
+            >
               <article
                 id="owner"
                 data-spotlight
@@ -60,7 +65,8 @@ export function AboutSection({ content, events }: AboutSectionProps) {
                       alt={name ? `Foto ${name}` : "Foto pemilik Nur'Qulbi"}
                       width={480}
                       height={560}
-                      loading="lazy"
+                      loading={priority ? "eager" : "lazy"}
+                      fetchPriority={priority ? "high" : undefined}
                       className="aspect-[6/7] w-full object-cover transition-transform duration-700 ease-surface-enter hover:scale-[1.05]"
                     />
                   ) : (

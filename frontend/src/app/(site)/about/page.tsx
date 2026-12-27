@@ -46,7 +46,7 @@ export default async function AboutPage() {
         </Container>
       )}
 
-      <AboutSection content={content} events={timeline.items} />
+      <AboutSection content={content} events={timeline.items} priority />
 
       <section className="bg-canvas">
         <div className="mx-auto max-w-7xl px-gutter-md py-10 md:px-gutter-lg md:py-14 lg:px-gutter-xl">

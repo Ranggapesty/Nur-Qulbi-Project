@@ -23,6 +23,15 @@ test.describe("public smoke", () => {
     );
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
 
+    const paketSection = page.locator("#paket");
+    await expect(paketSection).toBeVisible();
+    await expect(paketSection.locator("article").first()).toBeVisible();
+    expect(await paketSection.locator("article").count()).toBeLessThanOrEqual(6);
+    await expect(paketSection).not.toContainText(/Rp\s?\d/);
+    await expect(
+      paketSection.getByRole("link", { name: "Lihat katalog secara lengkap" }),
+    ).toBeVisible();
+
     await page.goto("/products");
     await expect(page.getByRole("heading", { name: "Katalog Produk" })).toBeVisible();
     await expect(

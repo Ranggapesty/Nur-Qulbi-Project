@@ -144,6 +144,24 @@ describe("http helpers", () => {
       expect((error as ApiRequestError).message.length).toBeGreaterThan(0);
     }
   });
+
+  it("converts request timeouts into a 500 ApiRequestError", async () => {
+    const timeoutError = Object.assign(new Error("timeout of 10ms exceeded"), {
+      isAxiosError: true,
+      code: "ECONNABORTED",
+    });
+    const getSpy = vi.spyOn(apiClient, "get").mockRejectedValueOnce(timeoutError);
+
+    try {
+      await http.get("/slow", { timeout: 10 });
+      throw new Error("Expected request to time out");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ApiRequestError);
+      expect(error).toMatchObject({ status: 500 });
+      expect((error as ApiRequestError).message.toLowerCase()).toContain("timeout");
+    }
+    expect(getSpy).toHaveBeenCalledWith("/slow", { timeout: 10 });
+  });
 });
 
 describe("401 response interceptor", () => {

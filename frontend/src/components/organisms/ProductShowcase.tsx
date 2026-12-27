@@ -13,6 +13,8 @@ import { PUBLIC_PRODUCT_CATEGORIES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Product } from "@/types/database";
 
+const MAX_HOME_PRODUCTS = 6;
+
 export interface ProductShowcaseProps {
   products: Product[];
   loading?: boolean;
@@ -86,6 +88,8 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
   );
 
   const hasActiveFilter = Boolean(keyword) || category !== "all";
+  const displayedProducts = visibleProducts.slice(0, MAX_HOME_PRODUCTS);
+  const hasMoreProducts = visibleProducts.length > MAX_HOME_PRODUCTS;
 
   function resetFilters() {
     setSearch("");
@@ -197,8 +201,23 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
                 aria-live="polite"
                 className="font-body text-body-sm text-ink-variant"
               >
-                {keyword ? (
+                {keyword && !hasMoreProducts ? (
                   <>
+                    <span className="font-semibold text-ink">
+                      {visibleProducts.length}
+                    </span>{" "}
+                    menu cocok dengan{" "}
+                    <span className="font-semibold text-brand-700">
+                      &ldquo;{search.trim()}&rdquo;
+                    </span>
+                  </>
+                ) : keyword ? (
+                  <>
+                    Menampilkan{" "}
+                    <span className="font-semibold text-ink">
+                      {displayedProducts.length}
+                    </span>{" "}
+                    dari{" "}
                     <span className="font-semibold text-ink">
                       {visibleProducts.length}
                     </span>{" "}
@@ -211,9 +230,9 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
                   <>
                     Menampilkan{" "}
                     <span className="font-semibold text-ink">
-                      {visibleProducts.length}
+                      {displayedProducts.length}
                     </span>{" "}
-                    dari {products.length} menu
+                    dari {visibleProducts.length} menu
                   </>
                 )}
               </p>
@@ -262,16 +281,27 @@ export function ProductShowcase({ products, loading, error }: ProductShowcasePro
             </button>
           </div>
         ) : (
-          <div
-            key={category}
-            className="mt-6 grid animate-tab-in gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
-          >
-            {visibleProducts.map((product, index) => (
-              <Reveal key={product.id} delay={Math.min(index * 55, 330)}>
-                <ProductCard product={product} onOrder={setSelectedProduct} />
-              </Reveal>
-            ))}
-          </div>
+          <>
+            <div
+              key={category}
+              className="mt-6 grid animate-tab-in gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+            >
+              {displayedProducts.map((product, index) => (
+                <Reveal key={product.id} delay={Math.min(index * 55, 330)}>
+                  <ProductCard product={product} onOrder={setSelectedProduct} />
+                </Reveal>
+              ))}
+            </div>
+            <Reveal delay={120} className="mt-8 flex justify-center md:mt-10">
+              <Link
+                href="/products"
+                className="focus-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-label text-label-sm uppercase text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-soft-lg active:scale-95 sm:w-auto"
+              >
+                Lihat katalog secara lengkap
+                <Icon name="arrow-right" size={15} />
+              </Link>
+            </Reveal>
+          </>
         )}
       </section>
 

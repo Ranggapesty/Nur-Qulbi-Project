@@ -55,6 +55,10 @@ describe("ProductPickerDialog", () => {
     expect(screen.getByText("Paket Nasi Kotak")).toBeInTheDocument();
     expect(screen.getByText("Kue Nastar")).toBeInTheDocument();
     expect(screen.queryByText("Produk Lama")).toBeNull();
+    expect(screen.queryByText(/25\.000/)).toBeNull();
+    expect(screen.queryByText(/65\.000/)).toBeNull();
+    expect(screen.getByText("Min. 20 porsi")).toBeInTheDocument();
+    expect(screen.getByText("Min. 5 box")).toBeInTheDocument();
 
     const all = screen.getByRole("button", { name: /^Semua/ });
     const cateringButton = screen.getByRole("button", { name: /^Catering/ });

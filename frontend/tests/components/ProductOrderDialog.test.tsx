@@ -37,7 +37,7 @@ beforeEach(() => {
 });
 
 describe("ProductOrderDialog", () => {
-  it("renders product details, minimum order, quick quantities, and a WhatsApp link", () => {
+  it("renders product details, minimum order, quick quantities, and a WhatsApp link without price", () => {
     const product = makeProduct({
       name: "Paket Nasi Kotak",
       category: "catering",
@@ -49,7 +49,8 @@ describe("ProductOrderDialog", () => {
 
     const dialog = screen.getByRole("dialog", { name: "Paket Nasi Kotak" });
     expect(dialog).toBeInTheDocument();
-    expect(screen.getAllByText(/25\.000/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/25\.000/)).toBeNull();
+    expect(screen.queryByText("Harga")).toBeNull();
     expect(screen.getAllByText("20 porsi").length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Jumlah (porsi)")).toHaveValue(20);
 
@@ -66,6 +67,8 @@ describe("ProductOrderDialog", () => {
     expect(message).toContain("Halo NurQulbi");
     expect(message).toContain("Produk: Paket Nasi Kotak");
     expect(message).toContain("Jumlah: 20 porsi");
+    expect(message).toContain("detail pesanan");
+    expect(message).not.toContain("total harga");
     expect(onClose).not.toHaveBeenCalled();
   });
 
@@ -101,16 +104,17 @@ describe("ProductOrderDialog", () => {
     expect(input).toHaveValue(20);
   });
 
-  it("falls back to box units, one minimum, and a contact price when values are missing", () => {
+  it("falls back to box units and one minimum when values are missing without showing price", () => {
     const product = makeProduct({
       name: "Kue Nastar",
       category: "snack",
-      price: null,
+      price: 65000,
       minOrder: null,
     });
     render(<ProductOrderDialog product={product} onClose={vi.fn()} />);
 
-    expect(screen.getAllByText("Hubungi kami").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/65\.000/)).toBeNull();
+    expect(screen.queryByText("Hubungi kami")).toBeNull();
     expect(screen.getAllByText("1 box").length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Jumlah (box)")).toHaveValue(1);
     expect(screen.getByRole("button", { name: "1 box" })).toBeInTheDocument();

@@ -100,13 +100,13 @@ export function InquirySection({ content }: InquirySectionProps) {
           </h2>
           <p className="mt-4 max-w-md font-body text-body-md leading-7 text-white/85">
             Isi formulir singkat di samping. Tim kami akan menghubungi Anda untuk konfirmasi
-            menu, jumlah, jadwal, dan total harga. Tidak ada pembayaran di muka.
+            menu, jumlah, jadwal, dan detail pesanan. Tidak ada pembayaran di muka.
           </p>
 
           <ul className="mt-6 space-y-3 font-body text-body-sm text-white/85">
             {[
               "Dibalas melalui WhatsApp pada jam kerja",
-              "Bisa konsultasi menu dan anggaran",
+              "Bisa konsultasi menu dan jumlah",
               "Langsung terhubung ke WhatsApp admin",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">

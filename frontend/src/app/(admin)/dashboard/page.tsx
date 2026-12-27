@@ -35,7 +35,7 @@ const GUIDE_STEPS = [
   },
   {
     title: "Publikasikan produk",
-    description: "Pastikan kategori, harga, dan status produk sudah benar agar tampil di katalog.",
+    description: "Pastikan kategori, deskripsi, dan status produk sudah benar agar tampil di katalog.",
     href: "/dashboard/products",
     cta: "Kelola produk",
     icon: "package" as const,

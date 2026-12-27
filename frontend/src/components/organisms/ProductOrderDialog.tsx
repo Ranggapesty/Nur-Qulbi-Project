@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { Icon } from "@/components/atoms/Icon";
 import { useContent } from "@/features/content/hooks/useContent";
 import { Product } from "@/types/database";
-import { formatRupiah, getProductOrderUnit, getWhatsAppUrl } from "@/lib/utils";
+import { getProductOrderUnit, getWhatsAppUrl } from "@/lib/utils";
 
 export function ProductOrderDialog({
   product,
@@ -17,6 +17,7 @@ export function ProductOrderDialog({
   const minimum = Math.max(1, product.minOrder ?? 1);
   const [quantity, setQuantity] = useState(String(minimum));
   const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
   const { content, loading, error } = useContent();
   const amount = Number(quantity);
   const validQuantity = Number.isSafeInteger(amount) && amount >= minimum;
@@ -35,11 +36,15 @@ export function ProductOrderDialog({
     `Produk: ${product.name}`,
     `Jumlah: ${new Intl.NumberFormat("id-ID").format(amount)} ${unit}`,
     "",
-    "Mohon informasi ketersediaan dan total harga. Terima kasih.",
+    "Mohon informasi ketersediaan dan detail pesanan. Terima kasih.",
   ].join("\n");
   const whatsappUrl = validQuantity
     ? getWhatsAppUrl(content?.whatsappNumber, message)
     : null;
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -47,7 +52,7 @@ export function ProductOrderDialog({
     closeRef.current?.focus({ preventScroll: true });
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") onCloseRef.current();
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -55,7 +60,7 @@ export function ProductOrderDialog({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [onClose]);
+  }, []);
 
   function setSafeQuantity(value: number) {
     setQuantity(String(Math.max(minimum, value)));
@@ -96,7 +101,7 @@ export function ProductOrderDialog({
                 {product.name}
               </h2>
               <p className="mt-1 font-body text-body-sm text-white/75">
-                {formatRupiah(product.price)} / {unit}
+                Isi jumlah pesanan, lalu lanjutkan ke WhatsApp.
               </p>
             </div>
             <button
@@ -115,22 +120,18 @@ export function ProductOrderDialog({
           <div className="flex items-center justify-between gap-4 rounded-xl border border-hairline bg-canvas/70 px-4 py-3">
             <div>
               <p className="font-label text-[10px] uppercase tracking-wide text-ink-variant">
-                Harga
-              </p>
-              <p className="mt-0.5 font-mono text-mono-sm font-semibold tabular-nums text-ink">
-                {formatRupiah(product.price)}
-                <span className="font-body text-body-sm font-normal text-ink-variant">
-                  {" "}
-                  / {unit}
-                </span>
-              </p>
-            </div>
-            <div className="text-right">
-              <p className="font-label text-[10px] uppercase tracking-wide text-ink-variant">
                 Minimal
               </p>
               <p className="mt-0.5 font-mono text-mono-sm font-semibold tabular-nums text-ink">
                 {minimum} {unit}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="font-label text-[10px] uppercase tracking-wide text-ink-variant">
+                Satuan
+              </p>
+              <p className="mt-0.5 font-mono text-mono-sm font-semibold tabular-nums text-ink">
+                Per {unit}
               </p>
             </div>
           </div>

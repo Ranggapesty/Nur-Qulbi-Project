@@ -68,6 +68,7 @@ export function createApp(): express.Application {
       req.method === "GET" &&
       /^\/(products|gallery|content|timeline|certificates|testimonials|faqs)(\/|$)/.test(req.path) &&
       !req.path.startsWith("/products/admin/") &&
+      !req.path.startsWith("/testimonials/admin") &&
       req.path !== "/products/catalog-version"
     ) {
       res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");

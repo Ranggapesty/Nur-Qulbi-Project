@@ -55,8 +55,7 @@ describe("ProductForm", () => {
       target: { value: "  Paket Nasi  " },
     });
     fireEvent.change(screen.getByLabelText("Kategori"), { target: { value: "snack" } });
-    fireEvent.change(screen.getByLabelText("Harga (Rp)"), { target: { value: "25000" } });
-    expect(screen.getByLabelText("Harga (Rp)")).toHaveValue("25.000");
+    expect(screen.queryByLabelText("Harga (Rp)")).toBeNull();
     fireEvent.change(screen.getByLabelText("Deskripsi"), {
       target: { value: "  Deskripsi singkat  " },
     });
@@ -68,7 +67,6 @@ describe("ProductForm", () => {
     expect(onSubmit).toHaveBeenCalledWith({
       name: "Paket Nasi",
       category: "snack",
-      price: "25000",
       description: "Deskripsi singkat",
       minOrder: "20",
       isPublished: false,
@@ -93,7 +91,7 @@ describe("ProductForm", () => {
 
     expect(screen.getByLabelText(/^Nama produk/)).toHaveValue("Paket Lama");
     expect(screen.getByLabelText("Kategori")).toHaveValue("snack");
-    expect(screen.getByLabelText("Harga (Rp)")).toHaveValue("45.000");
+    expect(screen.queryByLabelText("Harga (Rp)")).toBeNull();
     expect(screen.getByLabelText("Deskripsi")).toHaveValue("Deskripsi lama");
     expect(screen.getByLabelText(/^Minimal Pesanan/)).toHaveValue(20);
     expect(screen.queryByLabelText(/^Kalori/)).toBeNull();
@@ -113,7 +111,6 @@ describe("ProductForm", () => {
     expect(onSubmit).toHaveBeenCalledWith({
       name: "Paket Lama",
       category: "snack",
-      price: "45000",
       description: "Deskripsi lama",
       minOrder: "20",
       isPublished: false,
@@ -196,6 +193,25 @@ describe("ProductForm", () => {
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(onSubmit.mock.calls[0][0].image).toBe(compressed);
+  });
+
+  it("falls back to the original compressed image when preview adjustment fails", async () => {
+    const original = new File(["x"], "foto.png", { type: "image/png" });
+    const compressed = new File(["x"], "foto.jpg", { type: "image/jpeg" });
+    compressMock.mockResolvedValue({ file: compressed, compressed: true });
+    applyMock.mockRejectedValueOnce(new Error("filter gagal"));
+    render(<ProductForm onSubmit={vi.fn()} />);
+
+    fireEvent.change(screen.getByLabelText("Foto Produk"), {
+      target: { files: [original] },
+    });
+
+    await waitFor(() => expect(applyMock).toHaveBeenCalled());
+    await waitFor(
+      () => expect(screen.getByAltText("Pratinjau foto produk")).toBeInTheDocument(),
+      { timeout: 1500 },
+    );
+    expect(URL.createObjectURL).toHaveBeenCalledWith(compressed);
   });
 
   it("shows a compression error and does not attach an image", async () => {

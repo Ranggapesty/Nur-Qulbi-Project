@@ -99,7 +99,7 @@ export async function update(id: string, data: ProductInput, imageFilename?: str
       name: data.name,
       slug,
       category: data.category ?? null,
-      price: data.price ?? null,
+      price: data.price === undefined ? existing.price : data.price,
       description: data.description ?? null,
       minOrder: data.minOrder ?? null,
       sortOrder: data.sortOrder ?? existing.sortOrder,

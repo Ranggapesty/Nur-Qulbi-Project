@@ -12,7 +12,6 @@ import {
 } from "@/lib/constants";
 import {
   cn,
-  formatRupiah,
   getMediaUrl,
   getProductOrderUnit,
 } from "@/lib/utils";
@@ -318,10 +317,14 @@ export function ProductPickerDialog({
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-body-sm text-ink-variant">
                             <span>{categoryLabel(product.category)}</span>
-                            <span aria-hidden>·</span>
-                            <span className="font-mono text-mono-sm text-brand-700">
-                              {formatRupiah(product.price)}
-                            </span>
+                            {product.minOrder != null && (
+                              <>
+                                <span aria-hidden>·</span>
+                                <span>
+                                  Min. {product.minOrder} {unit}
+                                </span>
+                              </>
+                            )}
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">

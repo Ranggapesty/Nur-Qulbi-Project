@@ -13,7 +13,7 @@ import { StatusAlert } from "@/components/molecules/StatusAlert";
 import { ProductForm, ProductFormData } from "@/components/organisms/ProductForm";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { productsApi } from "@/features/products/services/productsApi";
-import { formatRupiah, getMediaUrl } from "@/lib/utils";
+import { getMediaUrl } from "@/lib/utils";
 import { ApiRequestError } from "@/services/apiClient";
 import { Product } from "@/types/database";
 
@@ -131,12 +131,11 @@ export default function AdminProductsPage() {
 
       {!loading && products.length > 0 && (
         <div className="surface-card overflow-x-auto">
-          <table className="w-full min-w-[760px] divide-y divide-outline-variant/40 text-body-sm">
+          <table className="w-full min-w-[640px] divide-y divide-outline-variant/40 text-body-sm">
             <thead className="bg-white/60">
               <tr>
                 <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Produk</th>
                 <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Kategori</th>
-                <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Harga</th>
                 <th className="px-4 py-3 text-left font-label text-label-sm uppercase text-ink-variant">Status</th>
                 <th className="px-4 py-3 text-right font-label text-label-sm uppercase text-ink-variant">Aksi</th>
               </tr>
@@ -170,9 +169,6 @@ export default function AdminProductsPage() {
                     </td>
                     <td className="px-4 py-3 capitalize text-ink-variant">
                       {product.category === "catering" ? "Catering" : product.category === "snack" ? "Snack" : (product.category?.replace("-", " ") ?? "—")}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-mono-sm tabular-nums text-ink">
-                      {formatRupiah(product.price)}
                     </td>
                     <td className="px-4 py-3">
                       <Badge tone={product.isPublished ? "success" : "neutral"}>

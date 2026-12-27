@@ -16,7 +16,7 @@ import {
   hasAdjustments,
   type FoodPhotoFilterPreset,
 } from "@/lib/imageFilters";
-import { formatRupiahInput, getMediaUrl, parseRupiahInput } from "@/lib/utils";
+import { getMediaUrl } from "@/lib/utils";
 import { Product } from "@/types/database";
 
 export interface ProductFormProps {
@@ -30,7 +30,6 @@ export interface ProductFormProps {
 export interface ProductFormData {
   name: string;
   category: string;
-  price: string;
   description: string;
   minOrder: string;
   isPublished: boolean;
@@ -40,7 +39,6 @@ export interface ProductFormData {
 export function ProductForm({ initial, submitting, onSubmit, onCancel, embedded = false }: ProductFormProps) {
   const [name, setName] = useState(initial?.name ?? "");
   const [category, setCategory] = useState(initial?.category ?? "catering");
-  const [price, setPrice] = useState(formatRupiahInput(initial?.price));
   const [description, setDescription] = useState(initial?.description ?? "");
   const [minOrder, setMinOrder] = useState(initial?.minOrder != null ? String(initial.minOrder) : "");
   const [isPublished, setIsPublished] = useState(initial?.isPublished ?? true);
@@ -107,7 +105,6 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel, embedded 
   function validate(): boolean {
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = "Nama produk wajib diisi";
-    if (price && !parseRupiahInput(price)) next.price = "Harga harus berupa angka yang valid";
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -172,7 +169,6 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel, embedded 
     onSubmit({
       name: name.trim(),
       category,
-      price: parseRupiahInput(price),
       description: description.trim(),
       minOrder: minOrder.trim(),
       isPublished,
@@ -198,33 +194,18 @@ export function ProductForm({ initial, submitting, onSubmit, onCancel, embedded 
         placeholder="Contoh: Paket Nasi Kotak"
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <SelectField
-          label="Kategori"
-          name="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          {PRODUCT_CATEGORIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
-            </option>
-          ))}
-        </SelectField>
-
-        <FormField
-          label="Harga (Rp)"
-          name="price"
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          value={price}
-          onChange={(e) => setPrice(formatRupiahInput(e.target.value))}
-          error={errors.price}
-          placeholder="25.000"
-          hint="Kosongkan jika ingin menampilkan 'Hubungi kami'"
-        />
-      </div>
+      <SelectField
+        label="Kategori"
+        name="category"
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+      >
+        {PRODUCT_CATEGORIES.map((c) => (
+          <option key={c.value} value={c.value}>
+            {c.label}
+          </option>
+        ))}
+      </SelectField>
 
       <FormTextareaField
         label="Deskripsi"

@@ -10,7 +10,7 @@ import { ProductCard } from "@/components/molecules/ProductCard";
 import { FoodIllustration } from "@/components/molecules/FoodIllustration";
 import { ProductDetailActions } from "@/components/organisms/ProductDetailActions";
 import { productsApi } from "@/features/products/services/productsApi";
-import { formatRupiah, getMediaUrl, getProductOrderUnit } from "@/lib/utils";
+import { getMediaUrl, getProductOrderUnit } from "@/lib/utils";
 import {
   PRODUCT_CATEGORIES,
   PUBLIC_PRODUCT_CATEGORY_VALUES,
@@ -128,7 +128,7 @@ export default async function ProductDetailPage({ params }: Props) {
     },
     {
       title: "Konfirmasi admin",
-      description: "Admin mengonfirmasi ketersediaan, jadwal, dan total harga pesanan Anda.",
+      description: "Admin mengonfirmasi ketersediaan, jadwal, dan detail pesanan Anda.",
     },
   ];
 
@@ -139,17 +139,6 @@ export default async function ProductDetailPage({ params }: Props) {
     description: product.description ?? undefined,
     category: categoryLabel,
     ...(imageUrl ? { image: imageUrl } : {}),
-    ...(product.price != null
-      ? {
-          offers: {
-            "@type": "Offer",
-            price: product.price,
-            priceCurrency: "IDR",
-            availability: "https://schema.org/InStock",
-            url: `${SITE.url}/products/${product.slug}`,
-          },
-        }
-      : {}),
   };
 
   return (
@@ -268,19 +257,16 @@ export default async function ProductDetailPage({ params }: Props) {
                     {product.name}
                   </h1>
 
-                  <div className="mt-3.5 flex flex-wrap items-end gap-x-3 gap-y-1">
-                    <span className="font-mono text-headline-md font-semibold tabular-nums text-brand-700">
-                      {formatRupiah(product.price)}
-                    </span>
-                    <span className="pb-0.5 font-body text-body-sm text-ink-variant">
-                      / {orderUnit}
-                    </span>
-                    {product.minOrder != null && (
-                      <span className="ml-auto rounded-full bg-brand-50 px-3 py-1 font-label text-[11px] uppercase text-brand-700">
+                  {product.minOrder != null && (
+                    <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-brand-50 px-3 py-1 font-label text-[11px] uppercase text-brand-700">
                         Min. {product.minOrder} {orderUnit}
                       </span>
-                    )}
-                  </div>
+                      <span className="font-body text-body-sm text-ink-variant">
+                        Ketersediaan dikonfirmasi admin via WhatsApp
+                      </span>
+                    </div>
+                  )}
 
                   {product.description && (
                     <p className="mt-4 whitespace-pre-line font-body text-body-md leading-7 text-ink-variant text-pretty">

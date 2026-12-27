@@ -126,6 +126,32 @@ Halaman utama menggabungkan profil usaha, produk yang sudah diterbitkan, tautan 
 | PUT  | `/api/content` | admin | Ubah profil |
 | GET  | `/api/health` | publik | Pemeriksaan kesehatan |
 
+## Pengujian dan QA
+
+Laporan QA lengkap beserta matriks pengujian, hasil coverage, temuan, dan hasil Lighthouse tersedia di [`Docs/QA_REPORT.md`](Docs/QA_REPORT.md).
+
+```bash
+# Backend
+cd backend
+npm ci
+npx prisma generate
+npm run lint
+npm run test:coverage
+
+# Frontend
+cd ../frontend
+npm ci
+npm run typecheck
+npm run test:coverage
+npm run build
+
+# E2E browser terisolasi (embedded PostgreSQL + Mailpit + Playwright)
+cd ../backend
+npm run test:e2e:browser
+```
+
+E2E browser membutuhkan Docker untuk Mailpit, browser Playwright Chromium, dan menjalankan suite 3x secara default (`E2E_REPEAT=3`). Workflow CI tersedia di `.github/workflows/ci.yml`.
+
 ## Konvensi Arsitektur
 
 ### Frontend

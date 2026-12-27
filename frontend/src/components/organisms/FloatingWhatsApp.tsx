@@ -37,7 +37,7 @@ export function FloatingWhatsApp({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const topics = ["Menu & harga", "Pesanan acara", "Konsultasi jumlah"];
+  const topics = ["Menu & ketersediaan", "Pesanan acara", "Konsultasi jumlah"];
 
   return (
     <div className="fixed bottom-4 right-4 z-40 sm:bottom-5 sm:right-5">
@@ -94,7 +94,7 @@ export function FloatingWhatsApp({
               Ada yang bisa dibantu?
             </p>
             <p className="mt-1.5 font-body text-body-sm leading-5 text-ink-variant">
-              Tanyakan menu, estimasi harga, atau kebutuhan acara langsung
+              Tanyakan menu, ketersediaan, atau kebutuhan acara langsung
               kepada admin kami.
             </p>
 

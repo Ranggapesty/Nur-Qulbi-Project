@@ -164,6 +164,7 @@ describe("products service", () => {
     expect(updateCall.where).toEqual({ id: "p1" });
     expect(updateCall.data).toMatchObject({
       slug: "paket-nasi",
+      price: "45000",
       sortOrder: 7,
       isPublished: false,
     });
